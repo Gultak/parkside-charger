@@ -162,6 +162,7 @@ cov_tab_win = [5, 6];   // finger/screwdriver window next to each spring tab (X,
 tab_z      = [-32, -24];     // spring tabs rising from the floor near the rear corners
 tab_l      = 8;      // their length along Y
 hook       = 0.8;    // hook height (into the side-wall grooves)
+tab_root   = 2;      // the tabs' inner face flares out by this much towards the floor (stronger root)
 
 /* [Controller box (controller board 112 x 64 mm, rev B)] */
 ctl_pcb  = [112, 64];
@@ -526,7 +527,10 @@ module slot_cover() {
             // spring tabs with hooks (lead-in on top, 45 deg latch face below: prints without
             // overhang, and lets go with a firm pull)
             for (m = [0, 1]) mirror([m, 0, 0]) {
-                translate([w2 - cov_t, cov_tab_y(), -bay_h]) cube([cov_t, tab_l, tab_z[1] + bay_h]);
+                // tab: cov_t at the top, its inner face flaring out to cov_t + tab_root at the floor
+                translate([0, cov_tab_y() + tab_l, 0]) rotate([90, 0, 0]) linear_extrude(tab_l) polygon([
+                    [w2, -bay_h], [w2, tab_z[1]], [w2 - cov_t, tab_z[1]], [w2 - cov_t - tab_root, -bay_h + cov_t],
+                    [w2 - cov_t - tab_root, -bay_h]]);
                 translate([w2 - eps, cov_tab_y(), 0]) rotate([90, 0, 0]) mirror([0, 0, 1])
                     linear_extrude(tab_l) polygon([[0, tab_z[1] - 2 - cov_cl - hook], [cov_cl + hook, tab_z[1] - 2],
                                                    [cov_cl + hook, tab_z[1] - 1.4], [0, tab_z[1]]]);
