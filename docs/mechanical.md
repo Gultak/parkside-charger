@@ -17,8 +17,8 @@
 
 - **One printed module per battery** (85.6 mm wide, 132 mm deep from the nose tip to the rear
   face, 44 mm tall; the XT30 plugs and the chain cable need about 25 mm more behind it). Modules
-  sit side by side at an **86 mm pitch** (batteries measured at 85 mm or less; you take them out
-  from below, so no finger room is needed): a row of 8 needs **68.8 cm** of shelf. The controller drives up to 16 slots
+  sit side by side at an **90 mm pitch** (batteries measured at 85 mm or less; you take them out
+  from below, so no finger room is needed): a row of 8 needs **72.0 cm** of shelf. The controller drives up to 16 slots
   through two 24 V outputs, for example **two rows of 8** on two shelves, one chain each.
 - **Neighbouring modules slot into each other** with a **sliding dovetail** that runs along the
   full length of each side. Every module has a tongue on its right edge and a groove on its left
@@ -76,7 +76,7 @@
 | Tongue width (above the grooves) | 46.3 mm | `chan_w` = 46.9 |
 | Groove depth / height | 4.5 / 5.4 mm | `lip_in` = 4.2, `lip_t` = 5.0 |
 | Tongue top → groove | 4.8 mm | `lip_gap` = 5.1 |
-| Battery body width | ≤ 85 mm (measured) | `pitch` = 86 |
+| Battery body width | ≤ 85 mm (measured) | `pitch` = 90 |
 | Rail length | 64 mm, tongue end (release button) to the contact face | `rail_len` = 64 |
 | Latch tooth | Measured: 4 mm from the tongue end, 29 mm wide, 4 mm long, sticks up about as far as the top surface (4–5 mm) | The pocket copies the reference holder: `latch_w` = 25, profile `latch_prof` (5 mm deep, open at the nose tip) |
 | Front end | From the reference holder: lips start 28.6 mm in front of the contact face; walls slope away at 45° and reach the plate face 43 mm in front of it; frame front 45.5 mm, nose tip 55 mm in front of it | `lip_l`, `lead_in`, `slope_l`, `front_l`, `nose_l`, `nose_w` |

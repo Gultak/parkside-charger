@@ -17,7 +17,7 @@ to 16 slots, in a hot press (airing cupboard) in Ireland.
 
 - **Slot modules** (3D printed, PETG / PETG V-0): one per battery, screwed under a shelf, packs
   slide in from the front on rails like on a tool. Modules interlock with a sliding dovetail.
-  86 mm pitch. Each has its own **slot board** (LTC4162-LAD charger, PCA9554 I/O expander).
+  90 mm pitch. Each has its own **slot board** (LTC4162-LAD charger, PCA9554 I/O expander).
 - **Controller box** (printed): Mean Well **LOP-300-24** open-frame PSU in a mains compartment,
   plus the **controller board** (ESP32-C6 D1 module, 2 × TCA9548A I²C muxes, 24 V bus switch,
   5 V regulator, buzzer, fan driver, NTC).
@@ -338,7 +338,8 @@ measurement):
   blade slot (no 0.15 mm steps).
 - **Contact block:** `cblock_ch` 0.8 mm chamfer (the original charger has a square block; 4 mm was
   too much).
-- **Slot pitch** 86 mm (packs measured ≤ 85 mm): 8 slots = 68.8 cm. The user has 69.4 cm per row.
+- **Slot pitch** 90 mm (Peter, 2026-11-29; was 86, packs measured ≤ 85 mm): 8 slots = 72.0 cm. The user
+  had 69.4 cm per row, so a row of 8 no longer fits that space (7 = 63.0 cm).
 - **Slot module:** 132 mm deep (nose 9 to rear 141.1), 44 mm tall.
 
 **Controller box** (124.8 × 179 × 50.4 mm with LOP-300 + gland):
@@ -376,7 +377,7 @@ measurement):
   locking-lance tabs. Pocket geometry from their measurements.
 - **Dovetail clearance 0.10 per side, tip 9 mm** (was 0.15 / 7 mm, which still felt loose). The user clarified the clearance meant
   the dovetail, not the rail channel; the channel narrowing was reverted.
-- **86 mm pitch**, so 8 fit in the user's 69.4 cm.
+- **90 mm pitch** (was 86 so that 8 fit the user's 69.4 cm; widened on request 2026-11-29).
 - **Snap-in lid** with tapered tabs: the user asked for no screws. Tapering stops the tabs
   snapping off at the root. Pry slots + chamfers make it removable without breaking anything.
 - **Blind snap pockets** for a smooth outside. Prying through the lid slots replaced pressing the

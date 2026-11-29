@@ -87,7 +87,7 @@ barrel_w    = 5.0;  // pocket for the crimped barrel + wire, across the tab plan
 tab_vertical = true; // blade plane vertical (the pockets assume this)
 
 /* [Module frame] */
-pitch    = 86;    // module width = slot spacing (battery bodies measured <= 85 mm; grabbed from below)
+pitch    = 90;    // module width = slot spacing (battery bodies measured <= 85 mm; 86 until 2026-11-29)
 plate_t  = 10;    // mounting plate thickness (carries the dovetail and the LED; as on the reference holder)
 wall_t   = 5;     // rail wall thickness
 stop_t   = 8;     // end wall thickness (behind the prong tips)
