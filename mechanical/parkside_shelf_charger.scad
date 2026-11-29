@@ -105,9 +105,9 @@ joint_right = true;   // tongue on the right edge (false for the rightmost modul
 jt_gap   = 0.4;       // gap between neighbouring plates
 jt_d     = 5;         // dovetail depth
 jt_root  = 5;         // dovetail height at the root (narrow end)
-jt_tip   = 7;         // dovetail height at the tip (wide end)
+jt_tip   = 9;         // dovetail height at the tip (wide end); 7 gave ~5x clearance of sideways play, 9 ~2.5x
 jt_zc    = (keep_z + plate_t) / 2;   // dovetail centre height (0 = channel ceiling)
-jt_clear = 0.15;      // clearance per side (0.2 test-fitted loose; raise to 0.2-0.25 if it binds)
+jt_clear = 0.10;      // clearance per side (0.2 and 0.15 test-fitted loose; raise to 0.15 if it binds)
 jt_front = 3;         // closed front end of the groove (front-edge alignment stop)
 jt_r     = 1.0;       // radius on the tongue's edges (groove follows with r + clearance)
 // The tongue's front end and the groove's closed end are both bevelled at 45 deg

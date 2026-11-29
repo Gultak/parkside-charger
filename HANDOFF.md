@@ -313,8 +313,9 @@ xvfb-run -a openscad -D 'part="controller_lid_check"' -o /tmp/x.stl parkside_she
 measurement):
 - **Rail:** `chan_w` 46.9 (a narrower 46.8 was tried and reverted), `lip_in` 4.2, `lip_t` 5.0,
   `lip_gap` 5.1, `rail_len` 64.
-- **Dovetail:** `jt_clear` 0.15 per side (0.2 printed loose; "the gap can easily be 0.1 mm
-  smaller").
+- **Dovetail:** `jt_clear` 0.10 per side, `jt_tip` 9 (2026-11-29: 0.2 and then 0.15 both felt
+  loose). The old 5→7 mm profile had flanks at 1:5, so sideways play was about 5× the clearance
+  plus the tip gap (~0.9 mm at 0.15); 5→9 mm with 0.10 gives ~0.35 mm. Not yet test-printed.
 - **Contacts:** 6.3 mm FASTON-style male crimp tabs with a locking lance, pushed tip first into
   pockets in the contact block.
   - Tab: `tab_w` 6.2, `tab_t` 0.7, `tab_flat` 14, lance 9–13 mm standing 2 mm off the blade.
@@ -359,7 +360,7 @@ measurement):
 **Mechanics**
 - **Contacts: FASTON crimp tabs** instead of brass strip or plate. The user has about 50
   locking-lance tabs. Pocket geometry from their measurements.
-- **Dovetail clearance 0.15 per side** from gauge prints. The user clarified the clearance meant
+- **Dovetail clearance 0.10 per side, tip 9 mm** (was 0.15 / 7 mm, which still felt loose). The user clarified the clearance meant
   the dovetail, not the rail channel; the channel narrowing was reverted.
 - **86 mm pitch**, so 8 fit in the user's 69.4 cm.
 - **Snap-in lid** with tapered tabs: the user asked for no screws. Tapering stops the tabs
