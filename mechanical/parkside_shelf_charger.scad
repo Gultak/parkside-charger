@@ -464,10 +464,10 @@ module slot_module() {
             groove45(-tongue_w / 2 - 0.4, tongue_w + 0.8, y_bay0 - 1.7, y_bay0 - 0.1, -wall_h - eps, tongue_h + 0.3 + eps, "-z");
             for (f = slot_fills()) translate([f[0], y_bay0 - 5, -wall_h - 1]) cube([f[1] - f[0], 6, tongue_h + 2]);
         }
-        // windows through the side walls for the cover's spring-tab hooks (press the hooks in
-        // from outside to release the cover)
+        // rectangular windows through the side walls for the cover's spring-tab hooks, as for the
+        // controller lid's snaps with snap_skin = 0 (press the hooks in from outside to release)
         for (m = [0, 1]) mirror([m, 0, 0])
-            groove45(bay_x - eps, bay_wall + 1, cov_tab_y() - 0.3, cov_tab_y() + tab_l + 0.3, tab_z[1] - 3.4, 3.9, "-x");
+            translate([bay_x - eps, cov_tab_y() - 0.5, tab_z[1] - 3.4]) cube([bay_wall + 1, tab_l + 1, 3.9]);
         // locating groove in the plate for the cover's back face; open to the rear (the cover is
         // pushed forward onto the XT30 noses) and 1 mm longer at the front for the tilt
         groove45(-bay_x, 2 * bay_x, cov_back_y() - 1.2, total_l + 1, -eps, 1.2, "-z");
