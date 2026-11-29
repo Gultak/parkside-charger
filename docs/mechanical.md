@@ -15,7 +15,7 @@
 
 ## Concept
 
-- **One printed module per battery** (85.6 mm wide, 132 mm deep from the nose tip to the rear
+- **One printed module per battery** (89.6 mm wide, 132 mm deep from the nose tip to the rear
   face, 44 mm tall; the XT30 plugs and the chain cable need about 25 mm more behind it). Modules
   sit side by side at an **90 mm pitch** (batteries measured at 85 mm or less; you take them out
   from below, so no finger room is needed): a row of 8 needs **72.0 cm** of shelf. The controller drives up to 16 slots
