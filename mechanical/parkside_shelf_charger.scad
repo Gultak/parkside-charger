@@ -464,7 +464,11 @@ module slot_module() {
         // (left solid across the switch's screw holes and the contact-tab pockets, slot_fills();
         // short bits stay at the edges and between them)
         difference() {
-            groove45(-tongue_w / 2 - 0.4, tongue_w + 0.8, y_bay0 - 1.7, y_bay0 - 0.1, -wall_h - eps, tongue_h + 0.3 + eps, "-z");
+            // (z, y) profile: 1.6 mm wide, with a 45 deg V roof for the fingers' pointed edges
+            translate([tongue_w / 2 + 0.4, 0, 0]) rotate([0, -90, 0]) linear_extrude(tongue_w + 0.8) polygon([
+                [-wall_h - eps, y_bay0 - 1.7], [-wall_h - eps, y_bay0 - 0.1],
+                [-wall_h + tongue_h + 0.3 - 0.8, y_bay0 - 0.1], [-wall_h + tongue_h + 0.3, y_bay0 - 0.9],
+                [-wall_h + tongue_h + 0.3 - 0.8, y_bay0 - 1.7]]);
             for (f = slot_fills()) translate([f[0], y_bay0 - 5, -wall_h - 1]) cube([f[1] - f[0], 6, tongue_h + 2]);
         }
         // rectangular windows through the side walls for the cover's spring-tab hooks, as for the
@@ -536,7 +540,11 @@ module slot_cover() {
                 polygon([[-wall_h - 0.2, y_bay0 - 1.5], [-wall_h - 0.2, yf + cov_t],
                          [-wall_h - 0.6 - (yf + cov_t - y_bay0 + 1.5), yf + cov_t],
                          [-wall_h - 0.6 - (yf - y_bay0 + 1.5), yf], [-wall_h - 0.6, y_bay0 - 1.5]]);
-            translate([-tongue_w / 2, y_bay0 - 1.5, -wall_h - 0.4]) cube([tongue_w, 1.2, tongue_h + 0.4]);
+            // fingers up into the slot, with a 45 deg pointed edge like the back face's
+            translate([tongue_w / 2, 0, 0]) rotate([0, -90, 0]) linear_extrude(tongue_w) polygon([   // (z, y)
+                [-wall_h - 0.4, y_bay0 - 1.5], [-wall_h - 0.4, y_bay0 - 0.3],
+                [-wall_h + tongue_h - 0.6, y_bay0 - 0.3], [-wall_h + tongue_h, y_bay0 - 0.9],
+                [-wall_h + tongue_h - 0.6, y_bay0 - 1.5]]);
             // floor
             translate([-w2, yf, -bay_h]) cube([2 * w2, cov_back_y() + cov_t - yf, cov_t]);
             // back face, its top edge a 45 deg point that seats in the plate's V furrow
