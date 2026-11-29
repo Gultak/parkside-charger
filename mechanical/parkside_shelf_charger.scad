@@ -162,6 +162,7 @@ cov_i2c     = [13, 27.5, 17, 26];   // closed hole for the JST-XH cable: X range
 tab_z      = [-32, -24];     // spring tabs rising from the floor near the rear corners
 tab_l      = 8;      // their length along Y
 hook       = 0.8;    // hook height (into the side-wall grooves)
+tab_back   = 10;     // spring tabs start this far behind the end wall (room for the side wall to flex)
 tab_root   = 2;      // the tabs' inner face flares out by this much towards the floor (stronger root)
 
 /* [Controller box (controller board 112 x 64 mm, rev B)] */
@@ -502,7 +503,7 @@ module slot_module() {
     }
 }
 function cov_back_y() = total_l - 0.8 - cov_t;          // inner face of the cover's back face
-function cov_tab_y() = y_bay0 + 0.2 + cov_t + 2;        // start of the spring tabs along Y (front corners)
+function cov_tab_y() = y_bay0 + tab_back;              // start of the spring tabs along Y (front corners)
 
 // Clip-on U-shaped bay cover: front face + floor + back face. Fit it after the module is
 // screwed on and the I2C cable is threaded through its hole and plugged in: rear first - push
