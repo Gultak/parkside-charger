@@ -340,10 +340,10 @@ measurement):
   blade slot (no 0.15 mm steps).
 - **Contact block:** `cblock_ch` 0.8 mm chamfer (the original charger has a square block; 4 mm was
   too much).
-- **Slot pitch** 90 mm (Peter, 2026-11-29; was 86, packs measured ≤ 85 mm): 8 slots = 72.0 cm. The user
-  had 69.4 cm per row, so a row of 8 no longer fits that space (7 = 63.0 cm). Peter, 2026-11-29: the
-  usable width is less than the full shelf, because a door at one edge restricts the space; the
-  usable length is still to be measured (then: modules per row = floor(usable / 90 mm)).
+- **Slot pitch** 90 mm (Peter, 2026-11-29; was 86, packs measured ≤ 85 mm): **2 rows of 7 = 14 slots**, 63.0 cm
+  per row (Peter, 2026-11-29: the usable shelf width is less than the 69.4 cm, because of a door at
+  one edge; 7 fit, 8 = 72.0 cm don't). Each row uses `slot_end_left` + 5 × `slot` +
+  `slot_end_right`, so no tongue sticks out. Controller/firmware still support up to 16.
 - **Slot module:** 132 mm deep (nose 9 to rear 141.1), 44 mm tall.
 
 **Controller box** (124.8 × 179 × 50.4 mm with LOP-300 + gland):

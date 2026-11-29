@@ -18,8 +18,8 @@
 - **One printed module per battery** (89.6 mm wide, 132 mm deep from the nose tip to the rear
   face, 44 mm tall; the XT30 plugs and the chain cable need about 25 mm more behind it). Modules
   sit side by side at an **90 mm pitch** (batteries measured at 85 mm or less; you take them out
-  from below, so no finger room is needed): a row of 8 needs **72.0 cm** of shelf. The controller drives up to 16 slots
-  through two 24 V outputs, for example **two rows of 8** on two shelves, one chain each.
+  from below, so no finger room is needed): a row of 7 needs **63.0 cm** of shelf (with the end modules, nothing sticks out). The controller drives up to 16 slots
+  through two 24 V outputs; the build here is **two rows of 7** (14 slots) on two shelves, one chain each.
 - **Neighbouring modules slot into each other** with a **sliding dovetail** that runs along the
   full length of each side. Every module has a tongue on its right edge and a groove on its left
   edge. The groove is closed for the first 3 mm at the front, so a module slid onto its neighbour
@@ -140,9 +140,9 @@ For the end modules, add `-D joint_left=false` (leftmost, no groove) or `-D join
 
 | Part | Qty | Orientation | Notes |
 |---|---|---|---|
-| `slot.stl` | 6 per row of 8 | **Rear face on the bed** (as exported) | **No supports.** Every layer contains the full rail and dovetail profile, so the lips that carry the battery are as strong as possible. Small spots to expect: the 14 mm bridge over the switch pocket, and the 3 mm, 53° catch face of the latch pocket. Use a brim, 4 walls, 30–40 % gyroid, 0.2 mm layers |
+| `slot.stl` | 5 per row of 7 | **Rear face on the bed** (as exported) | **No supports.** Every layer contains the full rail and dovetail profile, so the lips that carry the battery are as strong as possible. Small spots to expect: the 14 mm bridge over the switch pocket, and the 3 mm, 53° catch face of the latch pocket. Use a brim, 4 walls, 30–40 % gyroid, 0.2 mm layers |
 | `slot_end_left.stl` | 1 per row | same | Leftmost module (no groove). Optional: a normal `slot.stl` works too |
-| `slot_end_right.stl` | 1 per row | same | Rightmost module (no protruding tongue). Optional |
+| `slot_end_right.stl` | 1 per row | same | Rightmost module (no protruding tongue). Use it, so the row stays within 63.0 cm |
 | `joint_gauge.stl` | 1 | as exported | Tests the dovetail fit |
 | `gauge.stl`, `end_gauge.stl` | 1 each | as exported (rear face down) | Test the front end + latch, and the channel end + contacts |
 | `slot_cover.stl` | 1 per slot | floor on the bed (as exported) | Clip-on bay cover. Print it in **PETG (V-0)**: the spring tabs need its flexibility |
