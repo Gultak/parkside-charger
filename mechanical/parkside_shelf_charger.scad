@@ -152,9 +152,13 @@ cov_t      = 1.8;    // wall thickness
 cov_cl     = 0.3;    // clearance to the side walls (per side)
 tongue_h   = 2.5;    // the cover's front tongue goes this far up into a slot under the end wall
 tongue_w   = 54;     // its width (the end wall is 2 * outer_x wide)
-cov_notch_bot = 24;  // cable cut-outs in the back face reach down to this depth below the plate
-cov_notch_l = [-34.9, 11];   // X range: 24 V IN/OUT XT30s (left; their noses reach through)
-cov_notch_r = [14, 29];      // X range: I2C plug (right)
+// Back face: closed except for the XT30 noses and the I2C cable (2026-11-29: was two wide cut-outs)
+cov_xt30    = [[-35.35, -20.95], [-1.7, 12.7]];   // X ranges of J1 / J6 (XT30PW courtyards, board x - 36)
+cov_xt30_bot = 19.5; // XT30 cut-outs (open at the top) reach down to this depth below the plate:
+                    // PCB underside at 10.6 + about 8 mm of XT30 body + 1  CHECK on your part
+cov_i2c     = [13, 27.5, 17, 26];   // closed hole for the JST-XH cable: X range, Z range below the plate;
+                    // big enough to pass the 4-pin plug (12.4 x 6 mm) with its wires
+cov_tab_win = [5, 6];   // finger/screwdriver window next to each spring tab (X, Z), to release it
 tab_z      = [-32, -24];     // spring tabs rising from the floor near the rear corners
 tab_l      = 8;      // their length along Y
 hook       = 0.8;    // hook height (into the side-wall grooves)
@@ -232,6 +236,9 @@ cage_l   = total_l - y_bay0;         // bay walls run to the rear edge (module p
 sw_body  = [14, 9];                  // pocket for the microswitch body in the end-wall bevel (X, Z)
 sw_fill  = [sw_x - 5, sw_x + sw_body[0] / 2 + 0.5];   // X range where the cover-tongue slot is left solid
                                      // (the switch's screw holes); the cover's tongue is cut away there
+// all X ranges where the slot is left solid: the switch and the contact-tab pockets
+function slot_fills() = concat([sw_fill], [for (i = [0 : len(contact_x) - 1]) if (contact_used[i])
+                                           [contact_x[i] - barrel_w, contact_x[i] + barrel_w]]);
 // One screw front, one rear, both on the centre line: the dovetail joint
 // carries the sideways and twisting loads between neighbouring modules.
 front_screw_y = y_lip + 2;           // flat-head screw in the channel ceiling
@@ -450,10 +457,11 @@ module slot_module() {
                 polygon([[eps, y_bay0 - 3 * eps], [eps, y_bay0 + wall_h], [-wall_h, y_bay0 - 3 * eps]]);
         }
         // slot in the end wall's underside for the cover's front tongue
-        // (left solid across the switch's screw holes, sw_fill; a short bit stays at the left edge)
+        // (left solid across the switch's screw holes and the contact-tab pockets, slot_fills();
+        // short bits stay at the edges and between them)
         difference() {
             groove45(-tongue_w / 2 - 0.4, tongue_w + 0.8, y_bay0 - 1.7, y_bay0 - 0.1, -wall_h - eps, tongue_h + 0.3 + eps, "-z");
-            translate([sw_fill[0], y_bay0 - 5, -wall_h - 1]) cube([sw_fill[1] - sw_fill[0], 6, tongue_h + 2]);
+            for (f = slot_fills()) translate([f[0], y_bay0 - 5, -wall_h - 1]) cube([f[1] - f[0], 6, tongue_h + 2]);
         }
         // grooves in the side walls for the cover's spring-tab hooks
         for (m = [0, 1]) mirror([m, 0, 0])
@@ -524,14 +532,18 @@ module slot_cover() {
                                                    [cov_cl + hook, tab_z[1] - 1.4], [0, tab_z[1]]]);
             }
         }
-        // tongue cut away where the slot is left solid (switch screw holes)
-        translate([sw_fill[0] - 0.5, y_bay0 - 2, -wall_h - 0.5]) cube([sw_fill[1] - sw_fill[0] + 1, 2, tongue_h + 1]);
-        // gaps in the tongue where the contact blades pass through the end wall
-        for (i = [0 : len(contact_x) - 1]) if (contact_used[i])
-            translate([contact_x[i] - barrel_w - 0.5, y_bay0 - 2, -wall_h - 0.5]) cube([2 * barrel_w + 1, 2, tongue_h + 1]);
-        // cable cut-outs, open at the top
-        for (n = [cov_notch_l, cov_notch_r])
-            translate([n[0], cov_back_y() - eps, -cov_notch_bot]) cube([n[1] - n[0], cov_t + 2 * eps, cov_notch_bot + 2]);
+        // tongue cut away where the slot is left solid (switch screw holes, contact-tab pockets)
+        for (f = slot_fills())
+            translate([f[0] - 0.5, y_bay0 - 2, -wall_h - 0.5]) cube([f[1] - f[0] + 1, 2, tongue_h + 1]);
+        // XT30 cut-outs, open at the top (the noses reach through; the cover swings up past them)
+        for (n = cov_xt30)
+            translate([n[0] - 0.3, cov_back_y() - eps, -cov_xt30_bot]) cube([n[1] - n[0] + 0.6, cov_t + 2 * eps, cov_xt30_bot + 2]);
+        // closed hole for the I2C cable: thread the plug through before plugging it in
+        translate([cov_i2c[0], cov_back_y() - eps, -cov_i2c[3]]) cube([cov_i2c[1] - cov_i2c[0], cov_t + 2 * eps, cov_i2c[3] - cov_i2c[2]]);
+        // windows next to the spring tabs, to push them inwards with a finger or screwdriver
+        for (m = [0, 1]) mirror([m, 0, 0])
+            translate([w2 - cov_t - cov_tab_win[0], cov_back_y() - eps, tab_z[1] - 1 - cov_tab_win[1]])
+                cube([cov_tab_win[0], cov_t + 2 * eps, cov_tab_win[1]]);
     }
 }
 

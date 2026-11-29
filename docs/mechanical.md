@@ -186,22 +186,25 @@ For the end modules, add `-D joint_left=false` (leftmost, no groove) or `-D join
 
 ## Cabling: everything plugs in with the enclosures closed
 
-No cable has to be threaded through a part before it is connected.
+Only the slot's I²C plug has to be threaded through a part (the cover's back face) before it is connected.
 
 **Slot module.** The slot board's connectors all face down.
 - **Open bay:** without its cover the bay is open at the bottom and the rear. You reach the
   **24 V IN (J1) / OUT (J6)** XT30s at the rear edge and the **JST-XH I²C plug (J2)** from below.
 - **Clip-on cover** (front face, floor and back face in one U-shaped part, no screws):
-  1. Plug in all cables.
-  2. Put the cover's front **tongue** up into the slot under the end wall (it has gaps where the
-     contact tabs' pockets pass).
-  3. Swing the rear of the cover up. The cables drop into the two **cut-outs in the back face,
-     which are open at the top** (left: 24 V IN/OUT, right: I²C).
+  1. Thread the I²C cable's plug through the **hole** in the cover's back face
+     (it passes the JST-XH plug with its wires), then plug in all cables.
+  2. Put the cover's front **tongue** up into the slot under the end wall. The slot is solid
+     across the switch's screw holes and the contact-tab pockets, so the tongue is three short
+     pieces.
+  3. Swing the rear of the cover up. The XT30s sit in two **cut-outs in the back face, open at
+     the top**, just as wide as the connectors; the rest of the back face is closed.
   4. Push until the two **spring tabs** near the rear corners click into the grooves in the side
      walls. The back face's top edge sits in a groove in the plate, and the back face keeps the
      board in its card guides.
 
-  To take it off, push the two tabs inwards (through the cable cut-outs) and swing the rear down.
+  To take it off, push the two tabs inwards through the small windows next to them in the back
+  face, and swing the rear down.
 - **Internal wiring:** the battery contacts, microswitch and LED connect to the front of the
   board (J3/J4/J5). Wire these once, before you slide the board in.
 
@@ -209,7 +212,7 @@ No cable has to be threaded through a part before it is connected.
 - Each slot's 24 V OUT (J6, XT30 female) goes to the next slot's IN (J1, XT30 male) with a short
   cable: a pre-made XT30 male-female extension, 16 AWG, 20 cm (about 8 cm of free wire is needed; tuck the slack behind the module). XT30s
   are polarised and gendered, so a cable can't be plugged in reversed or OUT to OUT. The XT30s
-  stick out of the board's rear edge into the cover's left cable cut-out.
+  stick out of the board's rear edge into the cover's XT30 cut-outs.
 - The controller's OUT A feeds the first slot of row 1, and OUT B the first slot of row 2.
 - One JST-XH 4-pin cable per slot runs to the controller, wired 1:1 (5V, GND, SDA, SCL). Run them
   in a cable duct along the rear.

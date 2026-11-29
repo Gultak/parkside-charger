@@ -325,8 +325,12 @@ measurement):
     blades didn't reach far enough to catch between the battery's contacts; 9.0 not yet test-printed).
   - `ear_w` 8.0 is not measured (CHECK).
 - **Cover-tongue slot** under the end wall is left solid across the switch's screw holes
-  (`sw_fill`, x −23.5…−11); the cover's tongue is cut away there, a 3 mm piece stays at the
-  left edge (2026-11-29, for printability). The ear slit and barrel pocket are flush with the
+  (`sw_fill`, x −23.5…−11) and the contact-tab pockets (`slot_fills()`); the cover's tongue is
+  cut away there and is three pieces: x −27…−24, 1.5…6.5, 17.5…27 (2026-11-29, for printability).
+- **Cover back face** (2026-11-29): closed except XT30 cut-outs open at the top (`cov_xt30`, from
+  the J1/J6 courtyards, down to `cov_xt30_bot` 19.5 below the plate, XT30 height not measured),
+  a closed hole for the I²C plug + wires (`cov_i2c`, 14.5 × 9 mm; thread the plug through first)
+  and small windows to release the spring tabs (`cov_tab_win`). The ear slit and barrel pocket are flush with the
   blade slot (no 0.15 mm steps).
 - **Contact block:** `cblock_ch` 0.8 mm chamfer (the original charger has a square block; 4 mm was
   too much).
