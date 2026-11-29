@@ -521,6 +521,16 @@ module slot_cover() {
         union() {
             // front face, a web forward under the end wall, and the tongue up into its slot
             translate([-w2, yf, -bay_h]) cube([2 * w2, cov_t, bay_h - wall_h - 0.2]);
+            // its top edge follows the end wall's 45 deg bevel (0.2 mm off it), except where the
+            // switch body and the crimp barrels sit in the bevel
+            difference() {
+                translate([w2, 0, 0]) rotate([0, -90, 0]) linear_extrude(2 * w2) polygon([   // (z, y)
+                    [-wall_h - 0.2 - eps, yf], [-wall_h - 0.2 - eps, yf + cov_t],
+                    [-wall_h - 0.3 + (yf + cov_t - y_bay0), yf + cov_t], [-wall_h - 0.3 + (yf - y_bay0), yf]]);
+                translate([sw_x - sw_body[0] / 2 - 0.5, yf - 1, -wall_h - 0.2]) cube([sw_body[0] + 1, cov_t + 2, 5]);
+                for (i = [0 : len(contact_x) - 1]) if (contact_used[i])
+                    translate([contact_x[i] - barrel_w - 0.5, yf - 1, -wall_h - 0.2]) cube([2 * barrel_w + 1, cov_t + 2, 5]);
+            }
             // web: its underside slopes at 45 deg from the front face (prints without overhang)
             translate([tongue_w / 2, 0, 0]) rotate([0, -90, 0]) linear_extrude(tongue_w)    // (z, y) polygon
                 polygon([[-wall_h - 0.2, y_bay0 - 1.5], [-wall_h - 0.2, yf + cov_t],
