@@ -316,11 +316,13 @@ measurement):
 - **Dovetail:** `jt_clear` 0.10 per side, `jt_tip` 9 (2026-11-29: 0.2 and then 0.15 both felt
   loose). The old 5→7 mm profile had flanks at 1:5, so sideways play was about 5× the clearance
   plus the tip gap (~0.9 mm at 0.15); 5→9 mm with 0.10 gives ~0.35 mm. Not yet test-printed.
-- **Contacts:** 6.3 mm FASTON-style male crimp tabs with a locking lance, pushed tip first into
-  pockets in the contact block.
+- **Contacts:** 6.3 mm FASTON-style male crimp tabs, pushed tip first into pockets in the
+  contact block until the ears stop them, then **glued** (2026-11-29: the lance gets pressed flat
+  and doesn't spring, so `lance_window` = false and there is no lance window any more).
   - Tab: `tab_w` 6.2, `tab_t` 0.7, `tab_flat` 14, lance 9–13 mm standing 2 mm off the blade.
   - Placement: `contact_x` [-12, -4, 4, 12] (seen from the front: +, ID, T, −; T unused),
-    `contact_z` 5.5, `contact_len` 6.5.
+    `contact_z` 5.5, `contact_len` 9.0 (6.5 fitted the slots without play but the
+    blades didn't reach far enough to catch between the battery's contacts; 9.0 not yet test-printed).
   - `ear_w` 8.0 is not measured (CHECK).
 - **Contact block:** `cblock_ch` 0.8 mm chamfer (the original charger has a square block; 4 mm was
   too much).

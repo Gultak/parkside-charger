@@ -71,7 +71,8 @@ latch_prof = [[nose_l + 0.2, 1.7], [52.9, 1.8], [50.5, 5], [49.5, 5], [front_l, 
 contact_x   = [-12, -4, 4, 12];   // measured: 8 mm pitch; seen from the front: +, ID, T, - (T not used)
 contact_z   = 5.5;  // tab centre below the plate face
 contact_used = [true, true, false, true];   // + ID T -: T needs no tab
-contact_len = 6.5;  // how far the tab tip sticks out of the contact face (battery slots are 9.8 deep)
+contact_len = 9.0;  // how far the tab tip sticks out of the contact face (battery slots are 9.8 deep;
+                    // 6.5 test-fitted too short to catch between the battery's contacts)
 tab_w       = 6.2;  // tab width            (measured on the user's 6.3 mm housing-lock tabs)
 tab_t       = 0.7;  // tab thickness
 tab_flat    = 14;   // flat tab length, tip to where the side ears widen it
@@ -79,6 +80,8 @@ ear_w       = 8.0;  // width across the side ears (the forward stop)  CHECK on y
 lance_root  = 9;    // locking lance: root, measured from the tip
 lance_end   = 13;   // free end of the lance from the tip (measured 12.5-13: use the far value)
 lance_h     = 2;    // how far the lance end stands off the blade
+lance_window = false; // false: no window for the lance, the tab is glued in (the lance
+                    // gets pressed flat in the slot and doesn't spring back)
 barrel_w    = 5.0;  // pocket for the crimped barrel + wire, across the tab plane (the tab is vertical);
                     // barrel and lance sit on the same side of the tab plane: fit them facing inwards
 tab_vertical = true; // blade plane vertical (the pockets assume this)
@@ -397,8 +400,9 @@ module slot_module() {
         // the locking lance springs into, then a 45 deg taper where the side ears sit
         // (forward stop) and the pocket for the barrel and wire straight back into the bay;
         // a slit in the tab plane lets the ears through.
-        // Pushed in from the bay, the lance clicks in behind the ledge and holds the tab
-        // against the battery pushing it back.
+        // Pushed in from the bay until the ears sit on the taper; the battery pushes it
+        // against that stop. With lance_window = false the tab is glued in from the bay side
+        // (the lance only gets pressed flat); otherwise the lance clicks in behind a ledge.
         for (i = [0 : len(contact_x) - 1]) if (contact_used[i]) let (x = contact_x[i], zc = -contact_z,
                 ya = y_stop - contact_len + tab_flat, h = tab_w + 0.3, ts = tab_t + 0.15,
                 he = ear_w + 0.4,
@@ -410,7 +414,7 @@ module slot_module() {
                 yl1 = y_stop - contact_len + lance_end + 0.15,           // ... to the ledge it catches on
                 lw = lance_h + 0.4) {
             translate([x - ts / 2, y_stop - cblock_ch - eps, zc - h / 2]) cube([ts, ya - y_stop + cblock_ch + eps, h]);
-            hull() {                                                       // lance window (wedge: no overhang)
+            if (lance_window) hull() {                                     // lance window (wedge: no overhang)
                 translate([xf - (sd > 0 ? eps : 0), yl0, zc - h / 2]) cube([eps, eps, h]);
                 translate([sd > 0 ? xf - eps : xf - lw, yl1 - eps, zc - h / 2]) cube([lw + eps, eps, h]);
             }
