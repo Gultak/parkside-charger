@@ -230,6 +230,8 @@ rear_tab = 0;                        // (no plate extension: the rear screw sits
 total_l  = mod_l + rear_tab;
 cage_l   = total_l - y_bay0;         // bay walls run to the rear edge (module prints standing on it)
 sw_body  = [14, 9];                  // pocket for the microswitch body in the end-wall bevel (X, Z)
+sw_fill  = [sw_x - 5, sw_x + sw_body[0] / 2 + 0.5];   // X range where the cover-tongue slot is left solid
+                                     // (the switch's screw holes); the cover's tongue is cut away there
 // One screw front, one rear, both on the centre line: the dovetail joint
 // carries the sideways and twisting loads between neighbouring modules.
 front_screw_y = y_lip + 2;           // flat-head screw in the channel ceiling
@@ -408,7 +410,7 @@ module slot_module() {
                 he = ear_w + 0.4,
                 sd = x < 0 ? 1 : -1,                                     // barrel/lance side: towards the centre
                 xf = x + sd * ts / 2,                                    // blade face on that side
-                x0 = sd > 0 ? x - ts / 2 - 0.15 : x + ts / 2 + 0.15 - barrel_w, // pocket [x0, x0 + barrel_w]
+                x0 = sd > 0 ? x - ts / 2 : x + ts / 2 - barrel_w,         // pocket [x0, x0 + barrel_w], flush with the slot
                 yb = ya + barrel_w - ts - 0.15,                          // end of the 45 deg taper
                 yl0 = y_stop - contact_len + lance_root - 0.3,           // lance window: root ...
                 yl1 = y_stop - contact_len + lance_end + 0.15,           // ... to the ledge it catches on
@@ -425,7 +427,8 @@ module slot_module() {
             translate([x0, yb, zc - h / 2]) cube([barrel_w, y_bay0 + wall_h + 1 - yb, h]);
             // slit for the side ears in the tab plane, behind the stop; open at the bottom
             // (the ears reach to 0.4 mm above the block's underside: no skin worth keeping)
-            translate([x - ts / 2 - 0.15, ya, -wall_h - 1]) cube([ts + 0.3, y_bay0 + wall_h + 1 - ya, wall_h + 1 - contact_z + he / 2]);
+            // (same width as the blade slot and flush with the barrel pocket: no thin steps)
+            translate([x - ts / 2, ya, -wall_h - 1]) cube([ts, y_bay0 + wall_h + 1 - ya, wall_h + 1 - contact_z + he / 2]);
         }
 
         // microswitch lever window + 2x M2 pilot holes (switch screwed to the
@@ -447,7 +450,11 @@ module slot_module() {
                 polygon([[eps, y_bay0 - 3 * eps], [eps, y_bay0 + wall_h], [-wall_h, y_bay0 - 3 * eps]]);
         }
         // slot in the end wall's underside for the cover's front tongue
-        groove45(-tongue_w / 2 - 0.4, tongue_w + 0.8, y_bay0 - 1.7, y_bay0 - 0.1, -wall_h - eps, tongue_h + 0.3 + eps, "-z");
+        // (left solid across the switch's screw holes, sw_fill; a short bit stays at the left edge)
+        difference() {
+            groove45(-tongue_w / 2 - 0.4, tongue_w + 0.8, y_bay0 - 1.7, y_bay0 - 0.1, -wall_h - eps, tongue_h + 0.3 + eps, "-z");
+            translate([sw_fill[0], y_bay0 - 5, -wall_h - 1]) cube([sw_fill[1] - sw_fill[0], 6, tongue_h + 2]);
+        }
         // grooves in the side walls for the cover's spring-tab hooks
         for (m = [0, 1]) mirror([m, 0, 0])
             groove45(bay_x - eps, hook + 0.2, cov_tab_y() - 0.3, cov_tab_y() + tab_l + 0.3, tab_z[1] - 3.4, 3.9, "-x");
@@ -517,6 +524,8 @@ module slot_cover() {
                                                    [cov_cl + hook, tab_z[1] - 1.4], [0, tab_z[1]]]);
             }
         }
+        // tongue cut away where the slot is left solid (switch screw holes)
+        translate([sw_fill[0] - 0.5, y_bay0 - 2, -wall_h - 0.5]) cube([sw_fill[1] - sw_fill[0] + 1, 2, tongue_h + 1]);
         // gaps in the tongue where the contact blades pass through the end wall
         for (i = [0 : len(contact_x) - 1]) if (contact_used[i])
             translate([contact_x[i] - barrel_w - 0.5, y_bay0 - 2, -wall_h - 0.5]) cube([2 * barrel_w + 1, 2, tongue_h + 1]);

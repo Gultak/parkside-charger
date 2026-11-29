@@ -324,6 +324,10 @@ measurement):
     `contact_z` 5.5, `contact_len` 9.0 (6.5 fitted the slots without play but the
     blades didn't reach far enough to catch between the battery's contacts; 9.0 not yet test-printed).
   - `ear_w` 8.0 is not measured (CHECK).
+- **Cover-tongue slot** under the end wall is left solid across the switch's screw holes
+  (`sw_fill`, x −23.5…−11); the cover's tongue is cut away there, a 3 mm piece stays at the
+  left edge (2026-11-29, for printability). The ear slit and barrel pocket are flush with the
+  blade slot (no 0.15 mm steps).
 - **Contact block:** `cblock_ch` 0.8 mm chamfer (the original charger has a square block; 4 mm was
   too much).
 - **Slot pitch** 86 mm (packs measured ≤ 85 mm): 8 slots = 68.8 cm. The user has 69.4 cm per row.
