@@ -1,9 +1,9 @@
 Item #,Designator,Qty,Manufacturer,Mfg Part #,Description / Value,Package/Footprint,Type,Your Instructions / Notes
 1,C1,1,Nichicon,UUD1V470MCL1GS,"Capacitor aluminium electrolytic 47 uF 35 V, 6.3 x 7.7 mm (47u 35V)",CP_Elec_6.3x7.7,SMD,
 2,"C2,C5,C11,C13,C14,C16",6,Murata,GRT188R71H104KE13D,Capacitor 100 nF 50 V X7R 0603 (100n 50V / 100n),C_0603_1608Metric,SMD,
-3,"C3,C4,C7,C8",4,Samsung,CL31B106KBHNNNE,Capacitor 10 uF 50 V X7R 1206 (10u 50V),C_1206_3216Metric,SMD,
+3,"C3,C4,C7,C8",4,Taiyo Yuden,UMK316BBJ106ML-T,Capacitor 10 uF 50 V X5R 1206 (10u 50V),C_1206_3216Metric,SMD,
 4,C6,1,Samsung,CL10B223KB8NNNC,Capacitor 22 nF 50 V X7R 0603 (22n),C_0603_1608Metric,SMD,
-5,"C9,C12,C15",3,Murata,GRM188R6YA475KE15D,Capacitor 4.7 uF 35 V X5R 0603 (4u7 10V),C_0603_1608Metric,SMD,
+5,"C9,C12,C15",3,Samsung,CL10A475KL8NRNC,Capacitor 4.7 uF 35 V X5R 0603 (4u7 10V),C_0603_1608Metric,SMD,
 6,C10,1,Samsung,CL10B105KP8NNNC,Capacitor 1 uF 10 V X7R 0603 (1u 10V),C_0603_1608Metric,SMD,
 7,D1,1,Vishay,SMB10J26A-E3/52,"TVS diode 26 V unidirectional, SMB (SMBJ26A)",D_SMB,SMD,
 8,"F1,F2",2,Bel Fuse,C1Q 5,Fuse 5 A fast 1206 (5A fast),Fuse_1206_3216Metric,SMD,

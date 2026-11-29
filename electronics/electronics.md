@@ -132,7 +132,7 @@ faults, and the firmware stops charging when it does.
 | F_IN | 5 A fast SMD fuse (Littelfuse 0451005 / 1206 type) | Slot input from the 24 V bus |
 | D_TVS | SMBJ26A | Input transient clamp |
 | F_BAT | **5 A fast fuse right at the B+ wire** | A Li-ion pack can supply hundreds of amps into a fault. This fuse is mandatory |
-| C_in | 2 × 10 µF/50 V X7R + 47 µF/35 V polymer | Per datasheet. The main-board bus switch soft-starts to limit inrush |
+| C_in | 2 × 10 µF/50 V X5R/X7R (1206) + 47 µF/35 V electrolytic | Per datasheet. The main-board bus switch soft-starts to limit inrush |
 
 ### 3.3 I/O expander: PCA9554 (or PCA9554A / TCA9554) at 0x20
 

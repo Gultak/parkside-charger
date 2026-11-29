@@ -2,7 +2,7 @@ Item #,Designator,Qty,Manufacturer,Mfg Part #,Description / Value,Package/Footpr
 1,C1,1,Nichicon,UUD1V470MCL1GS,"Capacitor aluminium electrolytic 47 uF 35 V, 6.3 x 7.7 mm (47u 35V)",CP_Elec_6.3x7.7,SMD,
 2,C2,1,NIC Components,NMC1206X7R105K50TRPLPF,Capacitor 1 uF 50 V X7R 1206 (1u 50V),C_1206_3216Metric,SMD,
 3,"C3,C4,C8,C9,C10",5,Murata,GRT188R71H104KE13D,Capacitor 100 nF 50 V X7R 0603 (100n),C_0603_1608Metric,SMD,
-4,C5,1,Samsung,CL31B106KBHNNNE,Capacitor 10 uF 50 V X7R 1206 (10u 50V),C_1206_3216Metric,SMD,
+4,C5,1,Taiyo Yuden,UMK316BBJ106ML-T,Capacitor 10 uF 50 V X5R 1206 (10u 50V),C_1206_3216Metric,SMD,
 5,"C6,C7",2,Samsung,CL31B226KPHNNNE,Capacitor 22 uF 10 V X7R 1206 (22u 10V),C_1206_3216Metric,SMD,
 6,D1,1,Vishay,SMB10J26A-E3/52,"TVS diode 26 V unidirectional, SMB (SMBJ26A)",D_SMB,SMD,
 7,D2,1,onsemi,MMSZ5242BT1G,Zener 12 V SOD-123 (BZT52C12),D_SOD-123,SMD,

@@ -13,6 +13,7 @@ ISSUE = {
  "crimp": "⚠️ check the crimp contact against the wire (SXH-001T-P0.6N: 26-22 AWG, insulation 1.3-1.9 mm)",
  "minor": "electrolytic instead of hybrid polymer: fine (input bulk / damping)",
  "x5r": "X5R 35 V instead of X7R 10 V: fine (less DC-bias loss, rated to 85 °C)",
+ "x5r10u": "X5R instead of X7R (no 10 µF 50 V X7R 1206 from a major maker in stock at DigiKey, Nov 2026): fine, rated to 85 °C",
  "led": "check the lead order against the Kingbright when wiring; brightness may differ",
  "psu": "firmware budget still set for the LOP-400: change to 7 A / 10 A",
 }

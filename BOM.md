@@ -35,7 +35,7 @@ Prices are DigiKey line totals including VAT, from the sheets. DigiKey ships fre
 | 1 | Buzzer 12 mm, 5 V, active | Same Sky | CMI-1275-05TH | 🛒 DigiKey | 2223-CMI-1275-05TH-ND | 1.51 | BZ1 |
 | 1 | Capacitor 47 µF 35 V, aluminium electrolytic, 6.3 × 7.7 mm | Nichicon | UUD1V470MCL1GS | 🛒 DigiKey | 493-2287-1-ND | 0.63 | C1; electrolytic instead of hybrid polymer: fine (input bulk / damping) |
 | 1 | Capacitor 1 µF 50 V X7R, 1206 | NIC Components | NMC1206X7R105K50TRPLPF | 🛒 DigiKey | 4988-NMC1206X7R105K50TRPLPFCT-ND | 0.43 | C2 |
-| 1 | Capacitor 10 µF 50 V X7R, 1206 | Samsung | CL31B106KBHNNNE | 🛒 DigiKey | 1276-6767-1-ND | 0.46 | C5 |
+| 1 | Capacitor 10 µF 50 V X5R, 1206 | Taiyo Yuden | UMK316BBJ106ML-T | 🛒 DigiKey | 587-3248-1-ND | 0.39 | C5; X5R instead of X7R (no 10 µF 50 V X7R 1206 from a major maker in stock at DigiKey, Nov 2026): fine, rated to 85 °C |
 | 2 | Capacitor 22 µF 10 V X7R, 1206 | Samsung | CL31B226KPHNNNE | 🛒 DigiKey | 1276-2769-1-ND | 1.08 | C6,C7 |
 | 5 | Capacitor 100 nF 50 V X7R, 0603 | Murata | GRT188R71H104KE13D | 🛒 DigiKey | 490-GRT188R71H104KE13DCT-ND | 1.54 | C3,C4,C8,C9,C10 |
 | 1 | NTC 10 kΩ B3380, 0603 (enclosure temperature) | Murata | NCP18XH103F03RB | 🛒 DigiKey | 490-4800-1-ND | 0.20 | RT1 |
@@ -76,7 +76,7 @@ Prices are DigiKey line totals including VAT, from the sheets. DigiKey ships fre
 | 1 | Steel or aluminium sheet, 0.5–1 mm | generic | – | ✅ at hand |  |  |  |
 | – | Filament PETG / PETG V-0 | generic | – | ✅ at hand |  |  |  |
 
-DigiKey total: **€103.18**
+DigiKey total: **€103.11**
 
 ## 10 charger slots
 
@@ -97,9 +97,9 @@ DigiKey total: **€103.18**
 | 30 | Fuse 5 A fast, 1206 (20 + 10 spare) | Bel Fuse | C1Q 5 | 🛒 DigiKey | 5923-C1Q5CT-ND | 11.21 | F1,F2 |
 | 20 | Resistor 100 Ω 2 W, axial | Vishay | PR02000201000JR500 | 🛒 DigiKey | 56-PR02000201000JR500CT-ND | 5.68 | R13,R14 |
 | 10 | Capacitor 47 µF 35 V, aluminium electrolytic, 6.3 × 7.7 mm | Nichicon | UUD1V470MCL1GS | 🛒 DigiKey | 493-2287-1-ND | 3.95 | C1; electrolytic instead of hybrid polymer: fine (input bulk / damping) |
-| 40 | Capacitor 10 µF 50 V X7R, 1206 | Samsung | CL31B106KBHNNNE | 🛒 DigiKey | 1276-6767-1-ND | 11.12 | C3,C4,C7,C8 |
+| 40 | Capacitor 10 µF 50 V X5R, 1206 | Taiyo Yuden | UMK316BBJ106ML-T | 🛒 DigiKey | 587-3248-1-ND | 9.25 | C3,C4,C7,C8; X5R instead of X7R (no 10 µF 50 V X7R 1206 from a major maker in stock at DigiKey, Nov 2026): fine, rated to 85 °C |
 | 60 | Capacitor 100 nF 50 V X7R, 0603 | Murata | GRT188R71H104KE13D | 🛒 DigiKey | 490-GRT188R71H104KE13DCT-ND | 7.65 | C2,C5,C11,C13,C14,C16 |
-| 30 | Capacitor 4.7 µF 35 V X5R, 0603 | Murata | GRM188R6YA475KE15D | 🛒 DigiKey | 490-7205-1-ND | 4.91 | C9,C12,C15; X5R 35 V instead of X7R 10 V: fine (less DC-bias loss, rated to 85 °C) |
+| 30 | Capacitor 4.7 µF 35 V X5R, 0603 | Samsung | CL10A475KL8NRNC | 🛒 DigiKey | 1276-6794-1-ND | 9.96 | C9,C12,C15; X5R 35 V instead of X7R 10 V: fine (less DC-bias loss, rated to 85 °C) |
 | 10 | Capacitor 1 µF 10 V X7R, 0603 | Samsung | CL10B105KP8NNNC | 🛒 DigiKey | 1276-1946-1-ND | 0.44 | C10 |
 | 10 | Capacitor 22 nF 50 V X7R, 0603 | Samsung | CL10B223KB8NNNC | 🛒 DigiKey | 1276-1104-1-ND | 0.39 | C6 |
 | 30 | Resistor 10 kΩ 1%, 0603 | Panasonic | ERJ-3EKF1002V | 🛒 DigiKey | P10.0KHCT-ND | 0.95 | R5,R15,R17 |
@@ -127,4 +127,4 @@ DigiKey total: **€103.18**
 | 10 | Wood screw 4 × 25, countersunk | generic | – | ✅ at hand |  |  |  |
 | 10 | Wood screw 4 × 25, pan head | generic | – | ✅ at hand |  |  |  |
 
-DigiKey total: **€229.50** for 10 slots (€22.95 per slot)
+DigiKey total: **€232.68** for 10 slots (€23.27 per slot)
