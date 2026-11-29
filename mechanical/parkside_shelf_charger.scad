@@ -157,6 +157,8 @@ cov_xt30_x  = [-28.15, 5.5];   // X centres of the J1 / J6 XT30 noses (courtyard
 xt30_nose   = [10.2, 5.2, 1.2];  // XT30 nose: width, height, corner chamfer (on the side away from the PCB)  CHECK
 xt30_gap    = 2.6;  // nose centre below the PCB's component side (10.6 below the plate)  CHECK
 xt30_cl     = 0.3;  // clearance around the nose in the cover's hole
+cov_drop    = cov_t / 2 + 0.3;   // the holes reach this much further down: the back face slides onto the
+                    // noses this far below its seat, then rises into the V furrow
 cov_i2c     = [13, 27.5, 17, 26];   // closed hole for the JST-XH cable: X range, Z range below the plate;
                     // big enough to pass the 4-pin plug (12.4 x 6 mm) with its wires
 tab_z      = [-32, -24];     // spring tabs rising from the floor near the rear corners
@@ -469,9 +471,10 @@ module slot_module() {
         // controller lid's snaps with snap_skin = 0 (press the hooks in from outside to release)
         for (m = [0, 1]) mirror([m, 0, 0])
             translate([bay_x - eps, cov_tab_y() - 0.5, tab_z[1] - 3.4]) cube([bay_wall + 1, tab_l + 1, 3.9]);
-        // locating groove in the plate for the cover's back face; open to the rear (the cover is
-        // pushed forward onto the XT30 noses) and 1 mm longer at the front for the tilt
-        groove45(-bay_x, 2 * bay_x, cov_back_y() - 1.2, total_l + 1, -eps, 1.2, "-z");
+        // 45 deg V furrow in the plate for the cover's pointed back edge (0.3 mm clearance)
+        translate([bay_x, 0, 0]) rotate([0, -90, 0]) linear_extrude(2 * bay_x) polygon([   // (z, y)
+            [-eps, cov_back_y() - 0.3 - eps], [-eps, cov_back_y() + cov_t + 0.3 + eps],
+            [cov_t / 2 + 0.3, cov_back_y() + cov_t / 2]]);
         // card guides for the PCB (stop 4 mm short of the end stop)
         for (m = [0, 1]) mirror([m, 0, 0])
             groove45(bay_x - eps, 1.2, y_bay0 + 4.4, y_bay0 + cage_l + 1, -pcb_z - pcb_t - 0.2, pcb_t + 0.4, "-x");
@@ -526,8 +529,10 @@ module slot_cover() {
             translate([-tongue_w / 2, y_bay0 - 1.5, -wall_h - 0.4]) cube([tongue_w, 1.2, tongue_h + 0.4]);
             // floor
             translate([-w2, yf, -bay_h]) cube([2 * w2, cov_back_y() + cov_t - yf, cov_t]);
-            // back face, up into the plate groove
-            translate([-w2, cov_back_y(), -bay_h]) cube([2 * w2, cov_t, bay_h + 1.0]);
+            // back face, its top edge a 45 deg point that seats in the plate's V furrow
+            translate([-w2, cov_back_y(), -bay_h]) cube([2 * w2, cov_t, bay_h + eps]);
+            translate([w2, 0, 0]) rotate([0, -90, 0]) linear_extrude(2 * w2) polygon([   // (z, y)
+                [0, cov_back_y()], [0, cov_back_y() + cov_t], [cov_t / 2, cov_back_y() + cov_t / 2]]);
             // spring tabs with hooks (lead-in on top, 45 deg latch face below: prints without
             // overhang, and lets go with a firm pull)
             for (m = [0, 1]) mirror([m, 0, 0]) {
@@ -547,7 +552,7 @@ module slot_cover() {
         for (x = cov_xt30_x) let (w = xt30_nose[0] / 2 + xt30_cl, h = xt30_nose[1] / 2 + xt30_cl,
                                   c = xt30_nose[2], zc = -pcb_z - pcb_t - xt30_gap)
             translate([x, cov_back_y() - eps, zc]) rotate([-90, 0, 0]) linear_extrude(cov_t + 2 * eps)
-                polygon([[-w, -h], [w, -h], [w, h - c], [w - c, h], [-w + c, h], [-w, h - c]]);
+                let (hb = h + cov_drop) polygon([[-w, -h], [w, -h], [w, hb - c], [w - c, hb], [-w + c, hb], [-w, hb - c]]);
         // closed hole for the I2C cable: thread the plug through before plugging it in
         translate([cov_i2c[0], cov_back_y() - eps, -cov_i2c[3]]) cube([cov_i2c[1] - cov_i2c[0], cov_t + 2 * eps, cov_i2c[3] - cov_i2c[2]]);
     }

@@ -331,7 +331,9 @@ measurement):
   holes in the XT30 nose outline (`cov_xt30_x`, `xt30_nose` 10.2 × 5.2 with 1.2 chamfers on the
   side away from the PCB, centre `xt30_gap` 2.6 below the PCB; all CHECK on the part) and a
   closed hole for the I²C plug + wires (`cov_i2c`, 14.5 × 9 mm). Goes on rear first: back face
-  pushed forward onto the XT30 noses (plate groove open to the rear), then the front swings up
+  pushed forward onto the XT30 noses about 1 mm low (holes `cov_drop` 1.2 mm taller below the
+  nose), then lifted so its 45° pointed top edge seats in a 45° V furrow in the plate (Peter's
+  choice; side ridges were tried and reverted), then the front swings up
   into the tongue slot; spring tabs moved to the front corners (`cov_tab_y()`, `tab_back` 10 mm behind the end wall so
   the side wall can flex); their rectangular windows go
   through the side walls, so the hooks are pressed in from outside to release the cover. Tabs flare to cov_t + `tab_root` 2 mm at the floor. The ear slit and barrel pocket are flush with the
