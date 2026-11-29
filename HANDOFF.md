@@ -332,8 +332,8 @@ measurement):
   side away from the PCB, centre `xt30_gap` 2.6 below the PCB; all CHECK on the part) and a
   closed hole for the I²C plug + wires (`cov_i2c`, 14.5 × 9 mm). Goes on rear first: back face
   pushed forward onto the XT30 noses (plate groove open to the rear), then the front swings up
-  into the tongue slot; spring tabs moved to the front corners (`cov_tab_y()`), released via
-  floor windows (`cov_tab_win`). Tabs flare to cov_t + `tab_root` 2 mm at the floor. The ear slit and barrel pocket are flush with the
+  into the tongue slot; spring tabs moved to the front corners (`cov_tab_y()`); their grooves go
+  through the side walls, so the hooks are pressed in from outside to release the cover. Tabs flare to cov_t + `tab_root` 2 mm at the floor. The ear slit and barrel pocket are flush with the
   blade slot (no 0.15 mm steps).
 - **Contact block:** `cblock_ch` 0.8 mm chamfer (the original charger has a square block; 4 mm was
   too much).
