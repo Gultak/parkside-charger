@@ -196,12 +196,13 @@ Only the slot's I²C plug has to be threaded through a part (the cover's back fa
      (it passes the JST-XH plug with its wires) and plug it in. Leave the XT30 cables off.
   2. **Rear first:** hold the cover with its front tilted down a few millimetres, so the front
      tongue is below the end wall. Lift the back face into place just behind the board and push
-     the cover forward: the back face's top slides into the plate groove (open to the rear) and
-     its two **XT30-shaped holes** go over the XT30 noses.
+     the cover forward: the **45° ridges** on the back face's side edges slide into V grooves in
+     the side walls (open to the rear), the back face's top slides into the plate groove and its
+     two **XT30-shaped holes** go over the XT30 noses.
   3. Swing the front up: the **tongue** goes up into the slot under the end wall (three short
      pieces; the slot is solid at the switch screws and the contact pockets) and the two
-     **spring tabs** at the front corners click into the windows in the side walls. The XT30
-     noses now hold the back face, and the back face keeps the board in its card guides.
+     **spring tabs** at the front corners click into the windows in the side walls. The ridges
+     carry the back end (the XT30 noses only locate it), and the back face keeps the board in its card guides.
   4. Plug in the XT30 cables from behind.
 
   To take it off, unplug the XT30s, press the two hooks in through the windows in the side walls
