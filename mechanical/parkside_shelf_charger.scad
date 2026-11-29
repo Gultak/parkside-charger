@@ -162,8 +162,6 @@ cov_i2c     = [13, 27.5, 17, 26];   // closed hole for the JST-XH cable: X range
 tab_z      = [-32, -24];     // spring tabs rising from the floor near the rear corners
 tab_l      = 8;      // their length along Y
 hook       = 0.8;    // hook height (into the side-wall grooves)
-cov_ridge  = [1.2, -17];   // 45 deg ridges on the back face's side edges: how far they reach into the
-                          // side walls, and their height (Z) below the plate; they slide into V grooves
 tab_back   = 10;     // spring tabs start this far behind the end wall (room for the side wall to flex)
 tab_root   = 2;      // the tabs' inner face flares out by this much towards the floor (stronger root)
 
@@ -471,11 +469,6 @@ module slot_module() {
         // controller lid's snaps with snap_skin = 0 (press the hooks in from outside to release)
         for (m = [0, 1]) mirror([m, 0, 0])
             translate([bay_x - eps, cov_tab_y() - 0.5, tab_z[1] - 3.4]) cube([bay_wall + 1, tab_l + 1, 3.9]);
-        // V grooves in the side walls, open to the rear, that the ridges on the cover's back face
-        // slide into: they carry the back end (rear-first fitting) and act as the hinge
-        for (m = [0, 1]) mirror([m, 0, 0]) let (d = cov_ridge[0] + 0.3, z = cov_ridge[1])
-            translate([0, cov_back_y() - 0.3, 0]) rotate([-90, 0, 0]) linear_extrude(total_l - cov_back_y() + 1.3)
-                polygon([[bay_x - eps, -(z - d - 0.3)], [bay_x + d, -z], [bay_x - eps, -(z + d + 0.3)]]);
         // locating groove in the plate for the cover's back face; open to the rear (the cover is
         // pushed forward onto the XT30 noses) and 1 mm longer at the front for the tilt
         groove45(-bay_x, 2 * bay_x, cov_back_y() - 1.2, total_l + 1, -eps, 1.2, "-z");
@@ -535,10 +528,6 @@ module slot_cover() {
             translate([-w2, yf, -bay_h]) cube([2 * w2, cov_back_y() + cov_t - yf, cov_t]);
             // back face, up into the plate groove
             translate([-w2, cov_back_y(), -bay_h]) cube([2 * w2, cov_t, bay_h + 1.0]);
-            // 45 deg ridges on the back face's side edges (into the side walls' V grooves)
-            for (m = [0, 1]) mirror([m, 0, 0]) let (r = cov_ridge[0] + cov_cl, z = cov_ridge[1])
-                translate([0, cov_back_y(), 0]) rotate([-90, 0, 0]) linear_extrude(cov_t)
-                    polygon([[w2 - eps, -(z - r)], [w2 + r, -z], [w2 - eps, -(z + r)]]);
             // spring tabs with hooks (lead-in on top, 45 deg latch face below: prints without
             // overhang, and lets go with a firm pull)
             for (m = [0, 1]) mirror([m, 0, 0]) {
