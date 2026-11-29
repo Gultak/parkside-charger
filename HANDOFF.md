@@ -327,10 +327,13 @@ measurement):
 - **Cover-tongue slot** under the end wall is left solid across the switch's screw holes
   (`sw_fill`, x −23.5…−11) and the contact-tab pockets (`slot_fills()`); the cover's tongue is
   cut away there and is three pieces: x −27…−24, 1.5…6.5, 17.5…27 (2026-11-29, for printability).
-- **Cover back face** (2026-11-29): closed except XT30 cut-outs open at the top (`cov_xt30`, from
-  the J1/J6 courtyards, down to `cov_xt30_bot` 19.5 below the plate, XT30 height not measured),
-  a closed hole for the I²C plug + wires (`cov_i2c`, 14.5 × 9 mm; thread the plug through first)
-  and small windows to release the spring tabs (`cov_tab_win`). The ear slit and barrel pocket are flush with the
+- **Cover** (2026-11-29, Peter's choice "rear first, tabs at front"): back face closed except
+  holes in the XT30 nose outline (`cov_xt30_x`, `xt30_nose` 10.2 × 5.2 with 1.2 chamfers on the
+  side away from the PCB, centre `xt30_gap` 2.6 below the PCB; all CHECK on the part) and a
+  closed hole for the I²C plug + wires (`cov_i2c`, 14.5 × 9 mm). Goes on rear first: back face
+  pushed forward onto the XT30 noses (plate groove open to the rear), then the front swings up
+  into the tongue slot; spring tabs moved to the front corners (`cov_tab_y()`), released via
+  floor windows (`cov_tab_win`). Tabs flare to cov_t + `tab_root` 2 mm at the floor. The ear slit and barrel pocket are flush with the
   blade slot (no 0.15 mm steps).
 - **Contact block:** `cblock_ch` 0.8 mm chamfer (the original charger has a square block; 4 mm was
   too much).

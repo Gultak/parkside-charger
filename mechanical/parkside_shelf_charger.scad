@@ -153,12 +153,13 @@ cov_cl     = 0.3;    // clearance to the side walls (per side)
 tongue_h   = 2.5;    // the cover's front tongue goes this far up into a slot under the end wall
 tongue_w   = 54;     // its width (the end wall is 2 * outer_x wide)
 // Back face: closed except for the XT30 noses and the I2C cable (2026-11-29: was two wide cut-outs)
-cov_xt30    = [[-35.35, -20.95], [-1.7, 12.7]];   // X ranges of J1 / J6 (XT30PW courtyards, board x - 36)
-cov_xt30_bot = 19.5; // XT30 cut-outs (open at the top) reach down to this depth below the plate:
-                    // PCB underside at 10.6 + about 8 mm of XT30 body + 1  CHECK on your part
+cov_xt30_x  = [-28.15, 5.5];   // X centres of the J1 / J6 XT30 noses (courtyard centres, board x - 36)
+xt30_nose   = [10.2, 5.2, 1.2];  // XT30 nose: width, height, corner chamfer (on the side away from the PCB)  CHECK
+xt30_gap    = 2.6;  // nose centre below the PCB's component side (10.6 below the plate)  CHECK
+xt30_cl     = 0.3;  // clearance around the nose in the cover's hole
 cov_i2c     = [13, 27.5, 17, 26];   // closed hole for the JST-XH cable: X range, Z range below the plate;
                     // big enough to pass the 4-pin plug (12.4 x 6 mm) with its wires
-cov_tab_win = [5, 6];   // finger/screwdriver window next to each spring tab (X, Z), to release it
+cov_tab_win = [5, 2];   // window in the floor inboard of each spring tab (X, extra Y), to lever it free
 tab_z      = [-32, -24];     // spring tabs rising from the floor near the rear corners
 tab_l      = 8;      // their length along Y
 hook       = 0.8;    // hook height (into the side-wall grooves)
@@ -467,8 +468,9 @@ module slot_module() {
         // grooves in the side walls for the cover's spring-tab hooks
         for (m = [0, 1]) mirror([m, 0, 0])
             groove45(bay_x - eps, hook + 0.2, cov_tab_y() - 0.3, cov_tab_y() + tab_l + 0.3, tab_z[1] - 3.4, 3.9, "-x");
-        // locating groove in the plate for the cover's back face
-        groove45(-bay_x, 2 * bay_x, cov_back_y() - 0.2, cov_back_y() + cov_t + 0.2, -eps, 1.2, "-z");
+        // locating groove in the plate for the cover's back face; open to the rear (the cover is
+        // pushed forward onto the XT30 noses) and 1 mm longer at the front for the tilt
+        groove45(-bay_x, 2 * bay_x, cov_back_y() - 1.2, total_l + 1, -eps, 1.2, "-z");
         // card guides for the PCB (stop 4 mm short of the end stop)
         for (m = [0, 1]) mirror([m, 0, 0])
             groove45(bay_x - eps, 1.2, y_bay0 + 4.4, y_bay0 + cage_l + 1, -pcb_z - pcb_t - 0.2, pcb_t + 0.4, "-x");
@@ -500,13 +502,14 @@ module slot_module() {
     }
 }
 function cov_back_y() = total_l - 0.8 - cov_t;          // inner face of the cover's back face
-function cov_tab_y() = cov_back_y() - tab_l - 2;        // start of the spring tabs along Y
+function cov_tab_y() = y_bay0 + 0.2 + cov_t + 2;        // start of the spring tabs along Y (front corners)
 
 // Clip-on U-shaped bay cover: front face + floor + back face. Fit it after the module is
-// screwed on and all cables are plugged in: put the front tongue up into the slot under the
-// end wall, swing the rear up - the cables drop into the cut-outs, which are open at the top -
-// until the two spring tabs click into the side walls. To remove it, push the tabs
-// inwards through the cable cut-outs. Print with the floor on the bed.
+// screwed on and the I2C cable is threaded through its hole and plugged in: rear first - push
+// the back face forward onto the XT30 noses with the front tilted down, then swing the front up
+// until the tongue is in the slot under the end wall and the two spring tabs at the front
+// corners click into the side walls. To remove it, lever the tabs inwards through the floor
+// windows. Print with the floor on the bed.
 module slot_cover() {
     w2 = bay_x - cov_cl;            // half width (fits between the side walls)
     yf = y_bay0 + 0.2;              // front face, just behind the end wall
@@ -539,15 +542,17 @@ module slot_cover() {
         // tongue cut away where the slot is left solid (switch screw holes, contact-tab pockets)
         for (f = slot_fills())
             translate([f[0] - 0.5, y_bay0 - 2, -wall_h - 0.5]) cube([f[1] - f[0] + 1, 2, tongue_h + 1]);
-        // XT30 cut-outs, open at the top (the noses reach through; the cover swings up past them)
-        for (n = cov_xt30)
-            translate([n[0] - 0.3, cov_back_y() - eps, -cov_xt30_bot]) cube([n[1] - n[0] + 0.6, cov_t + 2 * eps, cov_xt30_bot + 2]);
+        // closed holes in the XT30 noses' outline: the cover is pushed forward onto the noses
+        for (x = cov_xt30_x) let (w = xt30_nose[0] / 2 + xt30_cl, h = xt30_nose[1] / 2 + xt30_cl,
+                                  c = xt30_nose[2], zc = -pcb_z - pcb_t - xt30_gap)
+            translate([x, cov_back_y() - eps, zc]) rotate([-90, 0, 0]) linear_extrude(cov_t + 2 * eps)
+                polygon([[-w, -h], [w, -h], [w, h - c], [w - c, h], [-w + c, h], [-w, h - c]]);
         // closed hole for the I2C cable: thread the plug through before plugging it in
         translate([cov_i2c[0], cov_back_y() - eps, -cov_i2c[3]]) cube([cov_i2c[1] - cov_i2c[0], cov_t + 2 * eps, cov_i2c[3] - cov_i2c[2]]);
-        // windows next to the spring tabs, to push them inwards with a finger or screwdriver
+        // windows in the floor inboard of the spring tabs: a screwdriver levers the tab inwards
         for (m = [0, 1]) mirror([m, 0, 0])
-            translate([w2 - cov_t - cov_tab_win[0], cov_back_y() - eps, tab_z[1] - 1 - cov_tab_win[1]])
-                cube([cov_tab_win[0], cov_t + 2 * eps, cov_tab_win[1]]);
+            translate([w2 - cov_t - tab_root - 0.5 - cov_tab_win[0], cov_tab_y() - cov_tab_win[1] / 2, -bay_h - eps])
+                cube([cov_tab_win[0], tab_l + cov_tab_win[1], cov_t + 2 * eps]);
     }
 }
 

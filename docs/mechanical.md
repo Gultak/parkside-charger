@@ -193,18 +193,20 @@ Only the slot's I²C plug has to be threaded through a part (the cover's back fa
   **24 V IN (J1) / OUT (J6)** XT30s at the rear edge and the **JST-XH I²C plug (J2)** from below.
 - **Clip-on cover** (front face, floor and back face in one U-shaped part, no screws):
   1. Thread the I²C cable's plug through the **hole** in the cover's back face
-     (it passes the JST-XH plug with its wires), then plug in all cables.
-  2. Put the cover's front **tongue** up into the slot under the end wall. The slot is solid
-     across the switch's screw holes and the contact-tab pockets, so the tongue is three short
-     pieces.
-  3. Swing the rear of the cover up. The XT30s sit in two **cut-outs in the back face, open at
-     the top**, just as wide as the connectors; the rest of the back face is closed.
-  4. Push until the two **spring tabs** near the rear corners click into the grooves in the side
-     walls. The back face's top edge sits in a groove in the plate, and the back face keeps the
-     board in its card guides.
+     (it passes the JST-XH plug with its wires) and plug it in. Leave the XT30 cables off.
+  2. **Rear first:** hold the cover with its front tilted down a few millimetres, so the front
+     tongue is below the end wall. Lift the back face into place just behind the board and push
+     the cover forward: the back face's top slides into the plate groove (open to the rear) and
+     its two **XT30-shaped holes** go over the XT30 noses.
+  3. Swing the front up: the **tongue** goes up into the slot under the end wall (three short
+     pieces; the slot is solid at the switch screws and the contact pockets) and the two
+     **spring tabs** at the front corners click into the grooves in the side walls. The XT30
+     noses now hold the back face, and the back face keeps the board in its card guides.
+  4. Plug in the XT30 cables from behind.
 
-  To take it off, push the two tabs inwards through the small windows next to them in the back
-  face, and swing the rear down.
+  To take it off, unplug the XT30s, put a small screwdriver up through the window in the floor
+  next to each spring tab and lever the tab inwards, swing the front down, then pull the cover
+  back off the noses.
 - **Internal wiring:** the battery contacts, microswitch and LED connect to the front of the
   board (J3/J4/J5). Wire these once, before you slide the board in.
 
