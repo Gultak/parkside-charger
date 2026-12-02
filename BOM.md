@@ -23,9 +23,9 @@ Prices are DigiKey line totals including VAT, from the sheets. DigiKey ships fre
 | 2 | Female header 1×8, 2.54 mm (ESP32 socket) | Sullins | PPTC081LFBN-RC | ✅ at hand |  |  | U2 |
 | 2 | I²C multiplexer, 8 channels, TSSOP-24 | NXP | PCA9548APW,118 | 🛒 DigiKey | 568-10297-1-ND | 3.32 | U3,U4 |
 | 8 | Resistor array 4 × 4.7 kΩ, 0603 convex | Panasonic | EXB-38V472JV | 🛒 DigiKey | Y9472CT-ND | 0.89 | RN1-RN8 |
-| 1 | 5 V regulator module, 1 A, SIP-3 | TRACO Power | TSR 1-2450E | 🛒 DigiKey | 1951-TSR1-2450E-ND | 4.11 | U1 |
+| 1 | 5 V regulator module, 1 A, SIP-3 | TRACO Power | TSR 1-2450 | 🛒 DigiKey | 1951-2747-ND | 6.85 | U1 |
 | 1 | P-MOSFET −40 V, TO-252 | Alpha & Omega | AOD4185 | 🛒 DigiKey | 785-1222-1-ND | 1.51 | Q1 |
-| 3 | N-MOSFET 60 V, SOT-23 | Diotec | 2N7002 | 🛒 DigiKey | 4878-2N7002CT-ND | 0.52 | Q2,Q3,Q4 |
+| 3 | N-MOSFET 60 V, SOT-23 | Diodes Inc. | 2N7002K-7 | 🛒 DigiKey | 2N7002K-7DICT-ND | 0.74 | Q2,Q3,Q4 |
 | 1 | TVS 26 V, SMB | Vishay | SMB10J26A-E3/52 | 🛒 DigiKey | 112-SMB10J26A-E3/52CT-ND | 1.17 | D1 |
 | 1 | Zener 12 V, SOD-123 | onsemi | MMSZ5242BT1G | 🛒 DigiKey | MMSZ5242BT1GOSCT-ND | 0.18 | D2 |
 | 1 | Diode, SOD-123 | onsemi | MMSD4148T1G | 🛒 DigiKey | MMSD4148T1GOSCT-ND | 0.16 | D3 |
@@ -43,8 +43,8 @@ Prices are DigiKey line totals including VAT, from the sheets. DigiKey ships fre
 | 5 | Resistor 10 kΩ 1%, 0603 | Panasonic | ERJ-3EKF1002V | 🛒 DigiKey | P10.0KHCT-ND | 0.55 | R6,R8,R11,R16,R18 |
 | 2 | Resistor 4.7 kΩ 1%, 0603 | Vishay | CRCW06034K70FKEA | 🛒 DigiKey | 541-4.70KHCT-ND | 0.22 | R9,R10 |
 | 3 | Resistor 100 Ω 1%, 0603 | KOA Speer | RK73H1JTTD1000F | 🛒 DigiKey | 2019-RK73H1JTTD1000FCT-ND | 0.33 | R3,R12,R14 |
-| 1 | Resistor 47 kΩ 1%, 0603 | Yageo | RC0603FR-0747KL | 🛒 DigiKey | 311-47.0KHRCT-ND | 0.11 | R2 |
-| 1 | Resistor 330 Ω 1%, 0603 | Yageo | RC0603FR-07330RL | 🛒 DigiKey | 311-330HRCT-ND | 0.11 | R17 |
+| 1 | Resistor 47 kΩ 1%, 0603 | Panasonic | ERJ-3EKF4702V | 🛒 DigiKey | P47.0KHCT-ND | 0.11 | R2 |
+| 1 | Resistor 330 Ω 1%, 0603 | Panasonic | ERJ-3EKF3300V | 🛒 DigiKey | P330HCT-ND | 0.11 | R17 |
 | 16 | JST-XH header 4-pin, vertical | JST | B4B-XH-A(LF)(SN) | 🛒 DigiKey | 455-B4B-XH-A-ND | 2.52 | J101-J116 |
 | 1 | 4-pin PC fan header | Molex | 0470531000 | 🛒 DigiKey | WM4330-ND | 0.55 | J7 |
 | 1 | JST-VH header 6-pin | JST | B6P-VH | ✅ at hand |  |  | J1 |
@@ -76,7 +76,7 @@ Prices are DigiKey line totals including VAT, from the sheets. DigiKey ships fre
 | 1 | Steel or aluminium sheet, 0.5–1 mm | generic | – | ✅ at hand |  |  |  |
 | – | Filament PETG / PETG V-0 | generic | – | ✅ at hand |  |  |  |
 
-DigiKey total: **€103.11**
+DigiKey total: **€106.07**
 
 ## 10 charger slots
 
@@ -91,8 +91,8 @@ DigiKey total: **€103.11**
 | 10 | NTC 10 kΩ B3380, 0603 | Murata | NCP18XH103F03RB | 🛒 DigiKey | 490-4800-1-ND | 1.56 | RT1 |
 | 10 | I/O expander, TSSOP-16, address 0x20 | Texas Instruments | TCA9554PWR | 🛒 DigiKey | 296-30135-1-ND | 13.70 | U2 |
 | 10 | Comparator, SOT-23-5 | Texas Instruments | TLV7031DBVR | 🛒 DigiKey | 296-TLV7031DBVRCT-ND | 8.99 | U4 |
-| 10 | ESD protection, SOT-23 | Nexperia | PESD5V2S2UT,215 | 🛒 DigiKey | 1727-PESD5V2S2UT,215CT-ND | 2.96 | U3 |
-| 10 | N-MOSFET 60 V, SOT-23 | Diotec | 2N7002 | 🛒 DigiKey | 4878-2N7002CT-ND | 1.09 | Q3 |
+| 10 | ESD protection, SOT-23 | Nexperia | PESD5V2S2UT-QR | 🛒 DigiKey | 1727-PESD5V2S2UT-QRCT-ND | 3.06 | U3 |
+| 10 | N-MOSFET 60 V, SOT-23 | Diodes Inc. | 2N7002K-7 | 🛒 DigiKey | 2N7002K-7DICT-ND | 1.51 | Q3 |
 | 10 | TVS 26 V, SMB | Vishay | SMB10J26A-E3/52 | 🛒 DigiKey | 112-SMB10J26A-E3/52CT-ND | 7.26 | D1 |
 | 30 | Fuse 5 A fast, 1206 (20 + 10 spare) | Bel Fuse | C1Q 5 | 🛒 DigiKey | 5923-C1Q5CT-ND | 11.21 | F1,F2 |
 | 20 | Resistor 100 Ω 2 W, axial | Vishay | PR02000201000JR500 | 🛒 DigiKey | 56-PR02000201000JR500CT-ND | 5.68 | R13,R14 |
@@ -127,4 +127,4 @@ DigiKey total: **€103.11**
 | 10 | Wood screw 4 × 25, countersunk | generic | – | ✅ at hand |  |  |  |
 | 10 | Wood screw 4 × 25, pan head | generic | – | ✅ at hand |  |  |  |
 
-DigiKey total: **€232.68** for 10 slots (€23.27 per slot)
+DigiKey total: **€233.20** for 10 slots (€23.32 per slot)
