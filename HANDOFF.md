@@ -224,7 +224,7 @@ cd electronics/controller-board && /usr/bin/python3 tools/build.py
   - **Workflow:** read the sheets, update `bom_data.py`, run
     `python3 procurement/tools/gen_bom.py`, which writes `BOM.md` and the three CSVs (table and
     CSV formatting from `tools/agent-tools/bom/bomgen.py`). Check that
-    the € totals match the sheets' subtotal rows (currently €106.07 controller, €233.20 for 10
+    the € totals match the sheets' subtotal rows (currently €106.07 controller, €233.25 for 10
     slots).
 - **Board-level BOM vs order BOM:** each board's `design.py` has `NOT_IN_ORDER_BOM` (parts at hand
   or mounting holes). `electronics/pcl_lib.py` (`MPN`, `PCBWAY_NOTES`) has the MPN map for the PCBWay assembly files.
@@ -257,7 +257,7 @@ cd electronics/controller-board && /usr/bin/python3 tools/build.py
     went out of stock with no ETA, Nov 2026; every major-brand 10 µF 50 V X7R 1206 was at 0)
   - Dec 2026 out-of-stock swaps (all pin-compatible, same footprints): Traco TSR 1-2450 for the
     TSR 1-2450E (cheaper in-stock option: RECOM R-78K5.0-1.0, 6.5-36 V), Diodes 2N7002K-7 for
-    Diotec 2N7002, Panasonic ERJ-3EKF4702V / ERJ-3EKF3300V for the Yageo 47 k / 330 Ω, Nexperia
+    Diotec 2N7002, Panasonic ERJ-3EKF4702V / ERJ-3EKF3300V for the Yageo 47 k / 330 Ω, KOA RK73H1JTTD1003F for the Yageo 100 k, Nexperia
     PESD5V2S2UT-QR (AEC-Q101 version) for PESD5V2S2UT,215
   - Honeywell 2455R--00820195 70 °C NC thermostat as the "KSD301" thermal cut-out
   - JST SXH-001T-P0.6N XH crimp: 26–22 AWG, insulation OD 1.3–1.9 mm; the user still has to

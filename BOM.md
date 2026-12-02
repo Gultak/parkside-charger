@@ -39,7 +39,7 @@ Prices are DigiKey line totals including VAT, from the sheets. DigiKey ships fre
 | 2 | Capacitor 22 µF 10 V X7R, 1206 | Samsung | CL31B226KPHNNNE | 🛒 DigiKey | 1276-2769-1-ND | 1.08 | C6,C7 |
 | 5 | Capacitor 100 nF 50 V X7R, 0603 | Murata | GRT188R71H104KE13D | 🛒 DigiKey | 490-GRT188R71H104KE13DCT-ND | 1.54 | C3,C4,C8,C9,C10 |
 | 1 | NTC 10 kΩ B3380, 0603 (enclosure temperature) | Murata | NCP18XH103F03RB | 🛒 DigiKey | 490-4800-1-ND | 0.20 | RT1 |
-| 6 | Resistor 100 kΩ 1%, 0603 | Yageo | RC0603FR-07100KL | 🛒 DigiKey | 311-100KHRCT-ND | 0.66 | R1,R4,R5,R7,R13,R15 |
+| 6 | Resistor 100 kΩ 1%, 0603 | KOA Speer | RK73H1JTTD1003F | 🛒 DigiKey | 2019-RK73H1JTTD1003FCT-ND | 0.66 | R1,R4,R5,R7,R13,R15 |
 | 5 | Resistor 10 kΩ 1%, 0603 | Panasonic | ERJ-3EKF1002V | 🛒 DigiKey | P10.0KHCT-ND | 0.55 | R6,R8,R11,R16,R18 |
 | 2 | Resistor 4.7 kΩ 1%, 0603 | Vishay | CRCW06034K70FKEA | 🛒 DigiKey | 541-4.70KHCT-ND | 0.22 | R9,R10 |
 | 3 | Resistor 100 Ω 1%, 0603 | KOA Speer | RK73H1JTTD1000F | 🛒 DigiKey | 2019-RK73H1JTTD1000FCT-ND | 0.33 | R3,R12,R14 |
@@ -103,7 +103,7 @@ DigiKey total: **€106.07**
 | 10 | Capacitor 1 µF 10 V X7R, 0603 | Samsung | CL10B105KP8NNNC | 🛒 DigiKey | 1276-1946-1-ND | 0.44 | C10 |
 | 10 | Capacitor 22 nF 50 V X7R, 0603 | Samsung | CL10B223KB8NNNC | 🛒 DigiKey | 1276-1104-1-ND | 0.39 | C6 |
 | 30 | Resistor 10 kΩ 1%, 0603 | Panasonic | ERJ-3EKF1002V | 🛒 DigiKey | P10.0KHCT-ND | 0.95 | R5,R15,R17 |
-| 30 | Resistor 100 kΩ 1%, 0603 | Yageo | RC0603FR-07100KL | 🛒 DigiKey | 311-100KHRCT-ND | 0.60 | R12,R16,R18 |
+| 30 | Resistor 100 kΩ 1%, 0603 | KOA Speer | RK73H1JTTD1003F | 🛒 DigiKey | 2019-RK73H1JTTD1003FCT-ND | 0.65 | R12,R16,R18 |
 | 30 | Resistor 100 Ω 1%, 0603 | KOA Speer | RK73H1JTTD1000F | 🛒 DigiKey | 2019-RK73H1JTTD1000FCT-ND | 0.65 | R6,R7,R11 |
 | 20 | Resistor 270 Ω 1%, 0603 | Yageo | RC0603FR-07270RL | 🛒 DigiKey | 311-270HRCT-ND | 0.54 | R9,R10 |
 | 10 | Resistor 560 Ω 1%, 0603 | Yageo | RC0603FR-07560RL | 🛒 DigiKey | 311-560HRCT-ND | 0.31 | R8 |
@@ -127,4 +127,4 @@ DigiKey total: **€106.07**
 | 10 | Wood screw 4 × 25, countersunk | generic | – | ✅ at hand |  |  |  |
 | 10 | Wood screw 4 × 25, pan head | generic | – | ✅ at hand |  |  |  |
 
-DigiKey total: **€233.20** for 10 slots (€23.32 per slot)
+DigiKey total: **€233.25** for 10 slots (€23.32 per slot)

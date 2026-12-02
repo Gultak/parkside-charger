@@ -17,7 +17,7 @@ Item #,Designator,Qty,Manufacturer,Mfg Part #,Description / Value,Package/Footpr
 16,"R6,R7,R11",3,KOA Speer,RK73H1JTTD1000F,Resistor 100 Ohm 1% 0603 (100),R_0603_1608Metric,SMD,
 17,R8,1,Yageo,RC0603FR-07560RL,Resistor 560 Ohm 1% 0603 (560),R_0603_1608Metric,SMD,
 18,"R9,R10",2,Yageo,RC0603FR-07270RL,Resistor 270 Ohm 1% 0603 (270),R_0603_1608Metric,SMD,
-19,"R12,R16,R18",3,Yageo,RC0603FR-07100KL,Resistor 100 k 1% 0603 (100k),R_0603_1608Metric,SMD,
+19,"R12,R16,R18",3,KOA Speer,RK73H1JTTD1003F,Resistor 100 k 1% 0603 (100k),R_0603_1608Metric,SMD,
 20,RT1,1,Murata,NCP18XH103F03RB,NTC thermistor 10 k B3380 1% 0603 (10k NTC B3380),R_0603_1608Metric,SMD,
 21,U1,1,Analog Devices,LTC4162EUFD-LAD#PBF,"Li-ion charger, I2C, QFN-28 4x5 (must be the -LAD) (LTC4162EUFD-LAD)",QFN-28-1EP_4x5mm_P0.5mm_EP2.65x3.65mm_ThermalVias,SMD,Must be the -LAD version; no substitute
 22,U2,1,Texas Instruments,TCA9554PWR,8-bit I2C I/O expander TSSOP-16 (PCA9554PW),TSSOP-16_4.4x5mm_P0.65mm,SMD,

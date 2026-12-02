@@ -189,7 +189,7 @@ MPN = {
     ("10k 0.1%", "R_0603_1608Metric"): ("Bourns", "CRT0603-BY-1002ELF", "Resistor 10 k 0.1% 25 ppm 0603"),
     ("63k4 1%", "R_0603_1608Metric"): ("Vishay", "CRCW060363K4FKEA", "Resistor 63.4 k 1% 0603"),
     ("10k", "R_0603_1608Metric"): ("Panasonic", "ERJ-3EKF1002V", "Resistor 10 k 1% 0603"),
-    ("100k", "R_0603_1608Metric"): ("Yageo", "RC0603FR-07100KL", "Resistor 100 k 1% 0603"),
+    ("100k", "R_0603_1608Metric"): ("KOA Speer", "RK73H1JTTD1003F", "Resistor 100 k 1% 0603"),
     ("47k", "R_0603_1608Metric"): ("Panasonic", "ERJ-3EKF4702V", "Resistor 47 k 1% 0603"),
     ("4k7", "R_0603_1608Metric"): ("Vishay", "CRCW06034K70FKEA", "Resistor 4.7 k 1% 0603"),
     ("100", "R_0603_1608Metric"): ("KOA Speer", "RK73H1JTTD1000F", "Resistor 100 Ohm 1% 0603"),
