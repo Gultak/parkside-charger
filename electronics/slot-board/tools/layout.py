@@ -109,7 +109,8 @@ ROUTE_ORDER_LAST = ["VCC2P5"]
 LABELS = [
     ("PARKSIDE X20V SLOT rev C", 57.0, 46.0, 0.9), ("FRONT (battery side)", 20.0, 1.3, 0.9),
     ("24V IN", 10.0, 45.6, 0.8), ("24V OUT", 41.0, 45.6, 0.8),
-    ("ID", 34.0, 1.9, 0.8), ("GND", 39.0, 1.9, 0.8), ("B+", 44.0, 1.9, 0.8), ("SCL SDA GND 5V", 56.2, 37.6, 0.8),
+    # J3 pin labels inside its 1.5 mm band (y 1.3-2.8)
+    ("ID", 34.0, 2.05, 0.8), ("GND", 39.0, 2.05, 0.8), ("B+", 44.0, 2.05, 0.8), ("SCL SDA GND 5V", 56.2, 37.6, 0.8),
     ("GND SW", 53.0, 6.6, 0.8), ("G GND R B", 63.5, 6.6, 0.8),
 ]
 
@@ -172,9 +173,13 @@ SCH_TEXTS.append(("TEST POINTS", 20, 250))
 URL = "github.com/Gultak/parkside-charger"
 # board ID and project URL on the bottom too (mirrored, reads from below)
 LABELS += [("PARKSIDE X20V SLOT rev C", 18.0, 19.0, 1.0, "B"), (URL, 18.0, 21.0, 0.8, "B")]
-LABELS.append((URL, 56.6, 24.0, 0.8))   # top: under the bleed resistors' bodies
+# top: at 1.0 mm (JLCPCB minimum) the URL is 28 mm long and no free strip is that wide; two lines
+# in the free area above the 24 V input fuse, left of J6
+LABELS += [("github.com/Gultak/", 25.0, 43.9, 0.8), ("parkside-charger", 25.0, 45.6, 0.8)]
 CORNER_R = 1.5               # rounded corners
 MASK_EDGE_SETBACK = 0.5      # solder mask 0.5 mm back from the edge (no chipping)
+FAB_RULES = "jlcpcb"         # JLCPCB custom DRC rules (labtroll/KiCad-DesignRules) in the .kicad_dru; refs + labels >= 1.0 mm
+COPPER_OZ = 1                # 1 oz outer copper (JLCPCB 4-layer default)
 RETURN_VIAS = True           # GND via next to every signal via
 VIA_IN_PAD_OK = {"U1.29"}    # the LTC4162's exposed pad keeps its 12 thermal vias (Peter, 2026-12-04)
 # pads that had their via on the pad before 2026-12-04: they get a stub + via next to the pad

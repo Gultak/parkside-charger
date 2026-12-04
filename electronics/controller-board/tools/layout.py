@@ -96,14 +96,17 @@ ROUTE_ORDER_LAST = []
 
 LABELS = [
     ("PARKSIDE CHARGER CONTROLLER rev C", ESP_X, 38.0, 1.0),
-    ("PSU 24V DC: +V +V +V -V -V -V", 27.4, 53.4, 0.8), ("OUT A: +24V GND", 74.5, 62.9, 0.8),
-    ("OUT B: +24V GND", 90.0, 62.9, 0.8), ("10 A", 48.1, 50.2, 0.8),
+    ("PSU 24V DC", 21.5, 52.15, 0.8), ("OUT A: +24V GND", 74.5, 62.9, 0.8),
+    ("OUT B: +24V GND", 90.0, 62.9, 0.8), ("10 A", 48.1, 50.4, 0.8),
     ("NTC", 33.0, 9.8, 0.8), ("FAN", 86.2, 7.6, 0.8), ("LED", 25.7, 6.4, 0.8),
-    ("EXP: 3V3 GND IO5 IO6 IO7 TX RX", 85.0, 1.0, 0.8),
+    ("EXP:3V3 GND IO5 IO6 IO7 TX RX", 85.1, 1.3, 0.8),   # between J6's pin-1 mark and J109
 ]
+# PSU input J1: one "+V"/"-V" over each pin (x of J1's pads), the PSU label above them
+LABELS += [(_t, 17.5 + 3.96 * _i, 53.45, 0.8) for _i, _t in enumerate(["+V", "+V", "+V", "-V", "-V", "-V"])]
+LABELS.append(("|", 27.4, 53.45, 0.8))   # +V | -V divider; also keeps J1's reference out of the pin-label row
 for i in range(8):
-    LABELS.append((f"S{1 + i}", 15.2, 3.5 + 7.0 * i + 0.5, 0.9))
-    LABELS.append((f"S{9 + i}", 96.6, 4.5 + 7.0 * i + 0.5, 0.9))
+    LABELS.append((f"S{1 + i}", 15.1, 3.5 + 7.0 * i + 0.5, 0.9))
+    LABELS.append((f"S{9 + i}", 96.6 if i == 0 else 96.35, 4.5 + 7.0 * i + 0.5, 0.9))   # clear of J1xx outlines
 LABELS.append(("5V GND SDA SCL", 8.0, 57.2, 0.8))
 # J9 (PSU +12 V) sits where the S10 label would go: put that one at the top edge of its connector
 LABELS[:] = [(t, x, 8.9, sz) if t == "S10" else (t, x, y, sz) for t, x, y, sz in LABELS]
@@ -160,6 +163,8 @@ LABELS += [("PARKSIDE CHARGER CONTROLLER rev C", 56.0, 36.0, 1.0, "B"), (URL, 56
 VIA_FIELDS = [("+24V_SW", (60.2, 53.2, 69.6, 61.2), 1.2)]
 CORNER_R = 1.5               # rounded corners
 MASK_EDGE_SETBACK = 0.5      # solder mask 0.5 mm back from the edge (no chipping)
+FAB_RULES = "jlcpcb"         # JLCPCB custom DRC rules (labtroll/KiCad-DesignRules) in the .kicad_dru; refs + labels >= 1.0 mm
+COPPER_OZ = 1                # 1 oz outer copper (JLCPCB 4-layer default)
 RETURN_VIAS = True           # GND via next to every signal via
 # pads that had their via on the pad before 2026-12-04: they get a stub + via next to the pad
 FANOUT = ["C3.2", "C9.2", "R13.2", "R5.1", "R11.1", "R18.1", "U3.24", "R9.1", "R17.1", "RN7.5", "RN2.5", "RN8.5", "RN6.8", "F2.2",

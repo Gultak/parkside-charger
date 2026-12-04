@@ -138,16 +138,29 @@ cd electronics/controller-board && /usr/bin/python3 tools/build.py
   - Must run in the board folder with the real file name, or the project's `pcl` library table
     isn't loaded.
   - **Current result (2026-12-04):**
-    - Controller: 0 unconnected, 0 parity issues, via-in-pad 0; 1 silkscreen overlap (TP7 reference
-      touches the board title).
-    - Slot board: 0 unconnected, 0 parity issues, via-in-pad 0; only silkscreen warnings (XT30
-      bodies of J1/J6 overhang the rear edge on purpose, URL near the screwdriver hole, connector
-      outlines over pads).
+    - Controller (JLCPCB rules): 0 errors, 0 unconnected, 0 parity issues, via-in-pad 0; only the
+      7 library test-point circles (0.14 mm from their pads, rule 0.15).
+    - Slot board (JLCPCB rules): 0 errors, 0 unconnected, 0 parity issues, via-in-pad 0; only
+      silkscreen warnings (XT30 bodies of J1/J6 overhang the rear edge on purpose, connector outlines
+      over pads, and the library test-point circles sit 0.14 mm from their pads, rule 0.15).
   - **Build times now:** slot board about 3 routing attempts (~5 min), controller 3 attempts
     (~20 min); the net promotion converges, `ROUTE_ATTEMPTS` (slot board 12) gives it room.
 - Reference designators are placed automatically (`place_references`) next to each part where
   they overlap nothing (courtyards, labels, the part's own silkscreen). If no spot is free, the
-  reference goes to F.Fab only. Currently that happens for J1, J108 and J109 on the controller.
+  reference goes to F.Fab only (assembly drawing). Since the 1.0 mm JLCPCB text minimum
+  (2026-12-04) that happens for C2, C5 and TP1 on the slot board and for J1, J7, C4, D3, R8, TP2, TP5 and 12 of the
+  J101-J116 slot connectors on the controller (those carry S1-S16 labels).
+- **Fab rules (2026-12-04, Peter's request):** each board's `.kicad_dru` holds the JLCPCB custom
+  rules from [labtroll/KiCad-DesignRules](https://github.com/labtroll/KiCad-DesignRules) (copied
+  into agent-tools `drc/`, combined by `pcbtools/dru.py`) plus the thermal-spoke rule. Turned on by
+  `FAB_RULES = "jlcpcb"`, `COPPER_OZ = 1` in `layout.py`; the generator then also keeps tracks
+  0.2 mm from other-net pads (QFN-size pins excepted, the DRC still checks them) and makes all
+  silkscreen text at least 1.0 mm high / 0.15 mm stroke. The repo has one JLCPCB set (1 oz outer,
+  inner-layer rules for 4 layers), which matches both boards. Label positions in `layout.py` were
+  moved to fit the bigger text (slot: J3 pin labels, top URL now two lines above the 24 V fuse;
+  controller: S9-S16, one "+V"/"-V" over each J1 pin, EXP label). The ESP32 socket footprint's
+  pin names in `pcl_lib.py` are 1.0 mm too. Peter was asked (2026-12-04) whether 1.0 mm text
+  everywhere is wanted; the build follows that until he says otherwise.
 
 ### Board facts
 

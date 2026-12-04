@@ -1,12 +1,36 @@
 ** Drc report for controller_board.kicad_pcb **
-** Created on 2026-12-04T13:32:37+0000 **
+** Created on 2026-12-04T18:20:29+0000 **
 ** Report includes: Errors, Warnings, Exclusions **
 
-** Found 1 DRC violations **
-[silk_overlap]: Silkscreen overlap
-    Rule: board setup constraints silk; warning
-    @(156.0000 mm, 138.0000 mm): PCB text 'PARKSIDE CHARGER CONTROLLER rev C' on F.Silkscreen
-    @(171.3310 mm, 137.5000 mm): Reference field of TP7
+** Found 7 DRC violations **
+[silk_overlap]: Silkscreen overlap (Pad to Silkscreen clearance 0.1500 mm; actual 0.1400 mm)
+    Rule: Pad to Silkscreen; warning
+    @(173.5000 mm, 127.0000 mm): Circle of TP1 on F.Silkscreen
+    @(173.5000 mm, 127.0000 mm): Pad 1 [/GND] of TP1 on F.Cu
+[silk_overlap]: Silkscreen overlap (Pad to Silkscreen clearance 0.1500 mm; actual 0.1400 mm)
+    Rule: Pad to Silkscreen; warning
+    @(173.5000 mm, 130.5000 mm): Circle of TP2 on F.Silkscreen
+    @(173.5000 mm, 130.5000 mm): Pad 1 [/+5V] of TP2 on F.Cu
+[silk_overlap]: Silkscreen overlap (Pad to Silkscreen clearance 0.1500 mm; actual 0.1400 mm)
+    Rule: Pad to Silkscreen; warning
+    @(178.5000 mm, 127.0000 mm): Circle of TP4 on F.Silkscreen
+    @(178.5000 mm, 127.0000 mm): Pad 1 [/SDA] of TP4 on F.Cu
+[silk_overlap]: Silkscreen overlap (Pad to Silkscreen clearance 0.1500 mm; actual 0.1400 mm)
+    Rule: Pad to Silkscreen; warning
+    @(178.5000 mm, 130.5000 mm): Circle of TP5 on F.Silkscreen
+    @(178.5000 mm, 130.5000 mm): Pad 1 [/SCL] of TP5 on F.Cu
+[silk_overlap]: Silkscreen overlap (Pad to Silkscreen clearance 0.1500 mm; actual 0.1400 mm)
+    Rule: Pad to Silkscreen; warning
+    @(178.5000 mm, 134.0000 mm): Circle of TP6 on F.Silkscreen
+    @(178.5000 mm, 134.0000 mm): Pad 1 [/BUS_EN] of TP6 on F.Cu
+[silk_overlap]: Silkscreen overlap (Pad to Silkscreen clearance 0.1500 mm; actual 0.1400 mm)
+    Rule: Pad to Silkscreen; warning
+    @(173.5000 mm, 137.5000 mm): Circle of TP7 on F.Silkscreen
+    @(173.5000 mm, 137.5000 mm): Pad 1 [/MUX_RST] of TP7 on F.Cu
+[silk_overlap]: Silkscreen overlap (Pad to Silkscreen clearance 0.1500 mm; actual 0.1400 mm)
+    Rule: Pad to Silkscreen; warning
+    @(173.5000 mm, 134.0000 mm): Circle of TP3 on F.Silkscreen
+    @(173.5000 mm, 134.0000 mm): Pad 1 [/+3V3] of TP3 on F.Cu
 
 ** Found 0 unconnected pads **
 

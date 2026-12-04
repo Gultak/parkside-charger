@@ -121,9 +121,9 @@ def _esp32_c6_d1_socket():
     for i in range(8):
         y = -8.89 + 2.54 * i
         labels.append(f'  (fp_text user "{names_l[i]}" (at -8.2 {y:.2f}) (layer "F.SilkS") '
-                      f'(effects (font (size 0.8 0.8) (thickness 0.12))))')   # centred: stays clear of the pads when rotated
+                      f'(effects (font (size 1 1) (thickness 0.15))))')   # centred: stays clear of the pads when rotated; 1.0 mm = JLCPCB minimum
         labels.append(f'  (fp_text user "{names_r[i]}" (at 8.2 {y:.2f}) (layer "F.SilkS") '
-                      f'(effects (font (size 0.8 0.8) (thickness 0.12))))')
+                      f'(effects (font (size 1 1) (thickness 0.15))))')
     x0, y0, x1, y1 = -13.5, -18.1, 13.5, 17.9
     ys = y0 + 4.3   # the antenna end overhangs the board edge by 3.5 mm: no silkscreen there or on the
                     # mask-free strip along the edge (outline on F.Fab)
@@ -139,8 +139,8 @@ def _esp32_c6_d1_socket():
   (fp_rect (start {x0} {y0}) (end {x1} {y1}) (stroke (width 0.1) (type solid)) (fill none) (layer "F.Fab"))
   (fp_rect (start {x0 - 0.25} {y0 - 0.25}) (end {x1 + 0.25} {y1 + 0.25}) (stroke (width 0.05) (type solid)) (fill none) (layer "F.CrtYd"))
   (fp_line (start {x0} -12.0) (end {x1} -12.0) (stroke (width 0.12) (type dash)) (layer "F.SilkS"))
-  (fp_text user "ANTENNA: no copper below" (at 0 -13.2) (layer "F.SilkS") (effects (font (size 0.8 0.8) (thickness 0.12))))
-  (fp_text user "USB-C (plug goes here)" (at 0 16.6) (layer "F.SilkS") (effects (font (size 0.8 0.8) (thickness 0.12))))
+  (fp_text user "ANTENNA: no copper below" (at 0 -13.2) (layer "F.SilkS") (effects (font (size 1 1) (thickness 0.15))))
+  (fp_text user "USB-C (plug goes here)" (at 0 16.6) (layer "F.SilkS") (effects (font (size 1 1) (thickness 0.15))))
 {chr(10).join(labels)}
 {chr(10).join(pads)}
 )

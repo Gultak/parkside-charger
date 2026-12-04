@@ -20,6 +20,7 @@ so it isn't worth the risk.
 | File | |
 |---|---|
 | `slot_board.kicad_pro / .kicad_sch / .kicad_pcb` | KiCad 9 project: open with KiCad 9 or newer |
+| `slot_board.kicad_dru` | Custom DRC rules: JLCPCB (labtroll/KiCad-DesignRules) + thermal spokes, generated |
 | `pcl.kicad_sym`, `sym-lib-table` | Custom symbols (LTC4162-LAD, PCA9554, Power33 MOSFET, ESD array, ...) |
 | `slot_board_schematic.pdf` | Schematic |
 | `fab/slot_board_gerbers.zip` | Gerbers + Excellon drill, ready to upload (e.g. JLCPCB: 4 layers, 1.6 mm, 1 oz) |
@@ -94,11 +95,12 @@ The layout follows the LTC4162 datasheet's *PCB Layout Considerations*:
 - **Edges:** 1.5 mm rounded corners; the solder mask stops 0.5 mm short of the edge (no chipping
   when the panel is cut), copper keeps 0.6 mm away.
 
-**DRC** (2026-12-04, with `--schematic-parity`): no errors, 0 unconnected items, 0 parity
-issues, via-in-pad check 0. What remains are silkscreen warnings: the XT30 outlines that overhang
-the rear edge on purpose, the project URL close to the screwdriver hole, and connector outlines the
-fab house clips at the pads; plus `lib_footprint_issues` warnings. Those appear only because the
-generator runs without the global library table; KiCad's GUI doesn't show them.
+**DRC** (2026-12-04, with `--schematic-parity`, JLCPCB custom rules from
+[labtroll/KiCad-DesignRules](https://github.com/labtroll/KiCad-DesignRules) in
+`slot_board.kicad_dru`): no errors, 0 unconnected items, 0 parity issues, via-in-pad check 0.
+What remains are silkscreen warnings: the XT30 outlines that overhang the rear edge on purpose,
+connector outlines the fab house clips at the pads, and the KiCad library test-point circles
+(0.14 mm from their pads, the rule asks 0.15). All silkscreen text is at least 1.0 mm high.
 
 ## Regenerating
 
