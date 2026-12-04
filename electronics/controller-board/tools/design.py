@@ -141,8 +141,15 @@ NET_WIDTH = {"+5V": 0.6, "+5V_SLOT": 0.5, "+3V3": 0.4, "+24V": 0.6, "MUX_RST": 0
 # fmt: on
 
 
+# test points (bare 1.5 mm pads on the top, for probes and clips while debugging; no part to buy)
+TEST_POINTS = ['GND', '+5V', '+3V3', 'SDA', 'SCL', 'BUS_EN', 'MUX_RST']
+for _i, _n in enumerate(TEST_POINTS, 1):
+    PARTS[f"TP{_i}"] = (_n, "Connector:TestPoint", "TestPoint:TestPoint_Pad_D1.5mm", {"1": _n}, f"test point {_n}")
+
+
 # left out of fab/controller_board_bom.csv (the DigiKey order list); listed in fab/controller_board_bom_all.csv
 NOT_IN_ORDER_BOM = {
+    **{f"TP{_i}": "test point (bare pad)" for _i in range(1, len(TEST_POINTS) + 1)},
     "J1": "at hand (JST B6P-VH)", "U2": "at hand (ESP32-C6 D1 + headers)",
     "J6": "at hand (2.54 mm pin header)",
     "J8": "at hand (2.54 mm pin header)",

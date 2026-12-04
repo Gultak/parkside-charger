@@ -64,7 +64,7 @@ The layout follows the LTC4162 datasheet's *PCB Layout Considerations*:
   between their pads straight into L1, which keeps the hot loop minimal.
 - **Kelvin traces:** CLP/CLN go to the RSNSI pads, and CSP/CSN/BATSENS+ go to the RSNSB pads.
 - The INTVCC, VCC2P5 and VOUTA capacitors sit next to their pins. Every GND pad has its own via
-  to the planes, and the exposed pad has 9 thermal vias.
+  to the planes, and the exposed pad has 12 thermal vias.
 - The input parts (TVS, bulk capacitor, fuse) sit in the left column next to the input FET, so
   the 24 V terminals and the I²C connector are as far forward as possible.
 - The pack-ID circuit (R15–R18, C15, C16, comparator U4) sits in the front-left corner next to
@@ -77,8 +77,27 @@ The layout follows the LTC4162 datasheet's *PCB Layout Considerations*:
 - The board's long edges ride in the card guides of the printed bay, so parts keep 2 mm away
   from them.
 
-**DRC:** no errors or unconnected items. What remains are 5 silkscreen cosmetics, which the fab
-house clips at the pads, and `lib_footprint_issues` warnings. Those appear only because the
+### Board finish (2026-12-04)
+
+- **No vias on SMD pads** (solder would wick into them). The router keeps every via at least
+  0.1 mm off any SMD pad; pins that are boxed in by their neighbours get a short stub to a via of
+  their own (`FANOUT`, and hand-placed escapes for U1 pins 7, 17/18, 22 in `layout.py`). The only
+  vias in a pad are the 12 thermal vias of the LTC4162's exposed pad, which the datasheet asks for
+  (kept on purpose). The build prints `via-in-pad: 0` after the DRC.
+- **Thermal relief** on all through-hole pads in pours (easier hand soldering): 4 spokes per layer,
+  1.0 mm wide on +24V / VIN (XT30 chain current up to 10 A), 0.8 mm on GND and BAT_F, SMD pads solid.
+- **GND return vias:** every via of another net has a GND via within 2 mm, so a signal that
+  changes layer keeps its return path in the inner GND planes.
+- **Test points** (bare 1.5 mm pads, net name beside each): GND, BMS (pack ID) , VIN, VOUT at the
+  left; BAT above the screwdriver hole.
+- **Silkscreen:** board name + revision and the project URL on the top and the bottom.
+- **Edges:** 1.5 mm rounded corners; the solder mask stops 0.5 mm short of the edge (no chipping
+  when the panel is cut), copper keeps 0.6 mm away.
+
+**DRC** (2026-12-04, with `--schematic-parity`): no errors, 0 unconnected items, 0 parity
+issues, via-in-pad check 0. What remains are silkscreen warnings: the XT30 outlines that overhang
+the rear edge on purpose, the project URL close to the screwdriver hole, and connector outlines the
+fab house clips at the pads; plus `lib_footprint_issues` warnings. Those appear only because the
 generator runs without the global library table; KiCad's GUI doesn't show them.
 
 ## Regenerating

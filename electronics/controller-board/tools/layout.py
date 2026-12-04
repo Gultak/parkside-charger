@@ -1,7 +1,7 @@
 """Controller board layout. Board coordinates in mm (x right, y down), 112 x 64.
 
-Top edge: ESP32-C6 D1 with its USB-C at the edge (antenna points into the board,
-with a copper-free keepout below it), headers left/right of it.
+Top edge: ESP32-C6 D1 with its antenna over the board edge (copper-free keepout on the strip
+that is still over the board), USB-C pointing into the board, headers left/right of it.
 Left / right edges: slot connectors 1-8 / 9-16.  Bottom edge: 24 V power.
 """
 
@@ -12,14 +12,17 @@ BW, BH = 112.0, 64.0
 EDGE_KEEP = 0.5
 GND_VIA_SKIP = {("U3", "12"), ("U3", "21"), ("U4", "12"), ("U4", "2")}   # these get the fixed vias below
 
-ESP_X, ESP_Y = 56.0, 13.9          # header centre; rotated 180 deg: USB at the top edge. The
-# module's USB-C mouth is 17.88 mm from its header centre (xyzroe Gerbers), so it ends at
-# board y = -3.98: the inside face of the box wall (4 mm gap), and sits in the wall's hole
+ESP_X, ESP_Y = 56.0, 14.6          # header centre; not rotated: antenna end at the top edge. The
+# module's antenna end is 18.1 mm from its header centre, so it ends at board y = -3.5, 0.5 mm
+# short of the box wall's inside face (4 mm gap): the antenna (module y -18.1 .. -12) sticks out
+# 3.5 mm over the edge, its last 2.6 mm are over the board (keepout below). The USB-C mouth
+# (+17.88) is at board y 32.5, facing into the board: the area in front of it stays free of
+# parts (USB_CLEAR) so a plug fits with the lid off.
 
 # Compact layout (rev B): slot connectors at a 7 mm pitch down both sides, the ESP32 at the
 # top centre with the headers beside it, the 24 V power band along the bottom edge.
 PLACE = {
-    "U2": (ESP_X, ESP_Y, 180),
+    "U2": (ESP_X, ESP_Y, 0),
     # left of the module: mounting hole, enclosure NTC, I2C pull-ups, buzzer
     "H3": (36.5, 4.0, 0), "RT1": (33.0, 12.0, 0), "R18": (33.0, 14.5, 0), "C10": (33.0, 17.0, 0),
     "R9": (36.5, 23.4, 0), "R10": (36.5, 25.2, 0),
@@ -71,11 +74,20 @@ FIXED_TRACKS = [("GND", "F", 0.3, [(21.625, 25.14), (21.625, 23.4)]),    # U3 (r
                 ("GND", "F", 0.2, [(83.075, 30.86), (83.075, 33.4)]),    # U4 pin 2 (A1), between two signals
                 ("GND", "F", 0.2, [(26.875, 30.913), (26.875, 32.7)])]   # U3 pin 21, between two signals
 FIXED_VIAS = [("GND", (21.625, 23.4)), ("GND", (89.575, 32.6)), ("GND", (83.075, 33.4)), ("GND", (26.875, 32.7))]
-# no copper under the ESP antenna (module rotated: antenna at y = ESP_Y + 12 .. + 18)
-# the ESP module overhangs the top edge (its USB-C reaches into the box wall)
+# the ESP module's antenna end overhangs the top edge; no copper (any layer) under the part of the
+# antenna that is still over the board (antenna at y = ESP_Y - 18.1 .. - 12, plus 1 mm)
 OVERHANG = {"U2"}
-KEEPOUTS = [[(ESP_X - 15.0, ESP_Y + 11.0), (ESP_X + 15.0, ESP_Y + 11.0),
-             (ESP_X + 15.0, ESP_Y + 21.0), (ESP_X - 15.0, ESP_Y + 21.0)]]
+KEEPOUTS = [[(ESP_X - 15.0, 0.0), (ESP_X + 15.0, 0.0),
+             (ESP_X + 15.0, ESP_Y - 11.0), (ESP_X - 15.0, ESP_Y - 11.0)]]
+# USB-C plug in front of the module's mouth (overmold ~12.5 x 6.5 mm, its underside ~11 mm above the
+# board): no part in a 15 x 9.5 mm box in front of the mouth, so fingers and the plug get in. Further
+# out the plug passes high over the low SMD parts (bus switch). The build checks the box
+# (x0, y0, x1, y1, "allowed refs: why").
+PART_KEEPOUTS = [(ESP_X - 7.5, ESP_Y + 18.2, ESP_X + 7.5, ESP_Y + 27.7, "U2: USB-C plug of the ESP32 module")]
+# thermal relief on through-hole pads in every pour (easier hand soldering); the 24 V pours carry
+# up to 10 A through the XT30 / VH pins, so their spokes are wider (4 x 1.0 mm per layer, F + B)
+ZONE_PAD_CONNECTION = "tht_thermal"
+THERMAL_SPOKE_NET = {"+24V_IN": 1.0, "+24V": 1.0, "+24V_SW": 1.0, "GND": 0.8}
 KELVIN = [("Q1", "1", "D2", "2")]
 # slot pairs in physical order (outermost connector first), then the shared nets
 ROUTE_ORDER_FIRST = [f"S{s}_{l}" for s in (1, 8, 2, 7, 3, 6, 4, 5, 9, 16, 10, 15, 11, 14, 12, 13)
@@ -84,8 +96,8 @@ ROUTE_ORDER_LAST = []
 
 LABELS = [
     ("PARKSIDE CHARGER CONTROLLER rev C", ESP_X, 38.0, 1.0),
-    ("PSU IN: +V +V +V -V -V -V", 27.4, 53.4, 0.8), ("OUT A: +24V GND", 74.5, 63.2, 0.8),
-    ("OUT B: +24V GND", 90.0, 63.2, 0.8), ("10 A", 48.1, 50.2, 0.8),
+    ("PSU 24V DC: +V +V +V -V -V -V", 27.4, 53.4, 0.8), ("OUT A: +24V GND", 74.5, 62.9, 0.8),
+    ("OUT B: +24V GND", 90.0, 62.9, 0.8), ("10 A", 48.1, 50.2, 0.8),
     ("NTC", 33.0, 9.8, 0.8), ("FAN", 86.2, 7.6, 0.8), ("LED", 25.7, 6.4, 0.8),
     ("EXP: 3V3 GND IO5 IO6 IO7 TX RX", 85.0, 1.0, 0.8),
 ]
@@ -129,3 +141,29 @@ SCH_TEXTS = [
     ("SLOTS 1-8: TCA9548A 0x70 + 4.7k PULL-UPS TO 5V_SLOT (level shift)", 20, 185),
     ("SLOTS 9-16: TCA9548A 0x71", 330, 185),
 ]
+
+# ------------------------------------------- 2026-12-04: board finish (Peter's PCB checklist) --
+# test points: 2 columns of 1.5 mm pads right of the ESP32, net name beside each
+_TP_NETS = ["GND", "+5V", "+3V3", "SDA", "SCL", "BUS_EN", "MUX_RST"]   # = design.TEST_POINTS
+_TP_XY = [(73.5, 27.0), (73.5, 30.5), (73.5, 34.0), (78.5, 27.0), (78.5, 30.5), (78.5, 34.0), (73.5, 37.5)]
+for _i, ((_x, _y), _n) in enumerate(zip(_TP_XY, _TP_NETS), 1):
+    PLACE[f"TP{_i}"] = (_x, _y, 0)
+    LABELS.append((_n, _x, _y + 1.65, 0.8))
+    SCH_PLACE[f"TP{_i}"] = (420 + 20 * (_i - 1), 170)
+SCH_TEXTS.append(("TEST POINTS", 410, 155))
+URL = "github.com/Gultak/parkside-charger"
+LABELS.append((URL, ESP_X, 39.7, 0.8))
+# board ID and project URL on the bottom too (mirrored, reads from below)
+LABELS += [("PARKSIDE CHARGER CONTROLLER rev C", 56.0, 36.0, 1.0, "B"), (URL, 56.0, 38.0, 0.8, "B")]
+# thermal vias around the bus switch Q1 (AOD4185, up to 10 A): its drain tab (+24V_SW) to the
+# B.Cu copy of the pour; they go round the tab, never into it
+VIA_FIELDS = [("+24V_SW", (60.2, 53.2, 69.6, 61.2), 1.2)]
+CORNER_R = 1.5               # rounded corners
+MASK_EDGE_SETBACK = 0.5      # solder mask 0.5 mm back from the edge (no chipping)
+RETURN_VIAS = True           # GND via next to every signal via
+# pads that had their via on the pad before 2026-12-04: they get a stub + via next to the pad
+FANOUT = ["C3.2", "C9.2", "R13.2", "R5.1", "R11.1", "R18.1", "U3.24", "R9.1", "R17.1", "RN7.5", "RN2.5", "RN8.5", "RN6.8", "F2.2",
+          "RN6.5", "RN5.5", "C7.1", "R3.2", "R4.1", "R3.1", "R13.1", "R12.2", "R12.1", "Q3.3", "R15.1",
+          "Q4.1", "R11.2", "RN5.3", "U4.16", "RN6.2", "RN7.1", "RN7.3", "U4.8", "RN8.1", "U4.6", "RN8.4",
+          "RN8.3", "RN1.2", "RN1.3", "RN2.1", "RN2.3", "U3.10", "RN3.1", "RN3.4", "RN3.3", "U3.15", "RN4.2",
+          "U3.17", "RN5.2", "U4.20", "R10.2", "R7.2", "R8.1", "R5.2", "R6.1"]

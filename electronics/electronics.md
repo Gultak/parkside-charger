@@ -169,7 +169,7 @@ up to **16 slots**.
 
 | Function | Part | Connection |
 |---|---|---|
-| MCU | **xyzroe ESP32-C6 D1** (ESP32-C6-MINI-1-N4, Wemos D1 form factor), plugged into **2 × 1×8 female Dupont headers** soldered into the board (holes 1.0 mm, rows 22.86 mm apart). USB-C points at the box wall | 5 V pin from the regulator. Its own 3.3 V LDO feeds the I²C side |
+| MCU | **xyzroe ESP32-C6 D1** (ESP32-C6-MINI-1-N4, Wemos D1 form factor), plugged into **2 × 1×8 female Dupont headers** soldered into the board (holes 1.0 mm, rows 22.86 mm apart). antenna end over the board edge towards the box's front wall, USB-C towards the board centre (plug in with the lid off) | 5 V pin from the regulator. Its own 3.3 V LDO feeds the I²C side |
 | 24 V input | J1 (**JST B6P-VH**: pins 1-3 +V, 4-6 −V, the same pinout as the LOP-300 output), **10 A mini blade fuse**, SMBJ26A, 47 µF | From the PSU: with a LOP-300 a 1:1 VH cable; with a LOP-400 (screw output) a VH plug on this end and ring lugs on the PSU end, 3 × 0.75 mm² per pole |
 | 24 V bus switch | AOD4185 P-MOSFET (−40 V/−40 A, TO-252). 12 V gate zener, 100 k gate pull-up, 2N7002 driver from **GPIO19**, 47 k + 1 µF soft start (about 50 ms) | Default off. Switches **OUT A (J2)** and **OUT B (J3)**, vertical XT30 females (XT30UPB-F): two slot daisy chains, e.g. one per shelf row |
 | 5 V | TRACO TSR 1-2450 (or RECOM R-78E5.0-1.0), 3-pin SIP, 1 A | Always on. Feeds the ESP and, via a 500 mA PTC, the **5V_SLOT** rail |

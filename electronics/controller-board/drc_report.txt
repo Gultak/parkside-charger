@@ -1,8 +1,12 @@
 ** Drc report for controller_board.kicad_pcb **
-** Created on 2026-11-25T00:18:18+0000 **
+** Created on 2026-12-04T13:32:37+0000 **
 ** Report includes: Errors, Warnings, Exclusions **
 
-** Found 0 DRC violations **
+** Found 1 DRC violations **
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(156.0000 mm, 138.0000 mm): PCB text 'PARKSIDE CHARGER CONTROLLER rev C' on F.Silkscreen
+    @(171.3310 mm, 137.5000 mm): Reference field of TP7
 
 ** Found 0 unconnected pads **
 

@@ -232,15 +232,16 @@ Only the slot's I²C plug has to be threaded through a part (the cover's back fa
     row 2 right)
   - front wall (opposite the mains entry): one notch for the expansion header
    
-  - **USB-C:** the ESP32-C6 D1 sits with its USB-C mouth at the inside face of the front wall, in
-    a 9.6 × 4 mm hole; a 13.5 × 7.5 mm pocket from outside takes the plug's overmold (0.8 mm
-    of wall left). The module's USB-C is centred and flush with its board edge, sitting directly
-    on its 1.6 mm board, so its centre is `usb_h` = 14.2 mm above the controller board's top face:
-    8.5 mm female sockets (Sullins PPTC081LFBN-RC), the 2.5 mm plastic spacer of the module's
-    pins, 1.6 mm module board and 1.6 mm to the receptacle's centre. Other sockets or a module
-    pushed down less than fully change this one-for-one.
+  - **ESP32 antenna and USB-C:** the ESP32-C6 D1's antenna end points at the front wall and
+    stops 0.5 mm short of its inside face (it sticks out 3.5 mm over the board edge, for the WiFi
+    range). Its USB-C points into the box, so USB is plugged in **with the lid off**; the board
+    keeps a 15 × 9.5 mm area in front of the USB-C free of parts. There is no USB hole in the
+    front wall any more (`usb_wall` = false; true brings back the old 9.6 × 4 mm hole and plug
+    pocket for a module turned the other way). The USB-C centre is `usb_h` = 14.2 mm above the
+    controller board's top face: 8.5 mm female sockets (Sullins PPTC081LFBN-RC), the 2.5 mm
+    plastic spacer of the module's pins, 1.6 mm module board and 1.6 mm to the receptacle's centre.
   - **power LED** (`power_led`, Lumex SSI-LXMP059ID snap-in) in the front wall, centred above
-    the USB-C (`led_pos`): cut-out `led_cut` 6.6 × 4.6 mm, wall thinned to `led_panel_t` = 1.6 mm
+    the ESP32 (`led_pos`): cut-out `led_cut` 6.6 × 4.6 mm, wall thinned to `led_panel_t` = 1.6 mm
     around it from inside. Check both against your part.
 - **Snap-in lid** (`lid_snap`), no screws: six tabs on the lid hook into pockets in the walls
   (two in the front wall, two in the rear wall, one in each side wall of the mains compartment,

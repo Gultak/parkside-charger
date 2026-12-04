@@ -64,6 +64,13 @@ RN6,93.55,43.05,Top,0.0,R_Array_Convex_4x0603
 RN7,93.55,29.05,Top,0.0,R_Array_Convex_4x0603
 RN8,93.55,15.05,Top,0.0,R_Array_Convex_4x0603
 RT1,33.05,52.05,Top,0.0,R_0603_1608Metric
+TP1,73.55,37.05,Top,0.0,TestPoint_Pad_D1.5mm
+TP2,73.55,33.55,Top,0.0,TestPoint_Pad_D1.5mm
+TP3,73.55,30.05,Top,0.0,TestPoint_Pad_D1.5mm
+TP4,78.55,37.05,Top,0.0,TestPoint_Pad_D1.5mm
+TP5,78.55,33.55,Top,0.0,TestPoint_Pad_D1.5mm
+TP6,78.55,30.05,Top,0.0,TestPoint_Pad_D1.5mm
+TP7,73.55,26.55,Top,0.0,TestPoint_Pad_D1.5mm
 U1,83.09,18.05,Top,0.0,Converter_DCDC_RECOM_R-78E-0.5_THT
 U3,25.25,36.05,Top,270.0,TSSOP-24_4.4x7.8mm_P0.65mm
 U4,86.05,36.05,Top,90.0,TSSOP-24_4.4x7.8mm_P0.65mm

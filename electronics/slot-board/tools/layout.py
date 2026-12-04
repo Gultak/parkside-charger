@@ -65,7 +65,22 @@ FIXED_TRACKS = [
     ("SW", "F", 0.75, [(26.0, 27.5), (26.0, 18.0), (25.0, 17.0)]),   # SW pins 25/26 -> between C3/C4 pads -> L1
 ]
 FIXED_VIAS = [("GND", (28.2, 23.25)), ("GND", (27.6, 26.3)), ("GND", (28.25, 26.3)),
-              ("GND", (28.2, 20.95))]
+              ("GND", (28.4, 20.6))]   # was (28.2, 20.95), on C4's pad
+# escapes for pins that are boxed in by their neighbours, now that vias may not sit on SMD pads
+# (2026-12-04): each pin gets a short F.Cu stub to a via just outside its pad
+FIXED_TRACKS += [
+    # BATFET: U1 pin 22 -> via -> B.Cu -> via left of Q2 pin 4 -> pin 4 (the gate drive, as before)
+    ("BATFET", "F", 0.2, [(28.2, 28.25), (28.75, 28.25), (29.1, 27.9), (29.1, 27.3)]),
+    ("BATFET", "B", 0.2, [(29.1, 27.3), (29.3, 27.1), (29.3, 26.0)]),
+    ("BATFET", "F", 0.2, [(29.3, 26.0), (30.06, 25.97)]),
+    # VCC2P5: U1 pins 17 + 18 -> via right of them
+    ("VCC2P5", "F", 0.2, [(28.2, 30.75), (28.2, 30.25)]),
+    ("VCC2P5", "F", 0.2, [(28.2, 30.5), (29.0, 30.5)]),
+    # VIN: U1 pin 7 -> via between the pin row and C2 (below the INFET track) -> C2 pin 1
+    ("VIN", "F", 0.2, [(24.0, 31.25), (23.4, 31.25), (23.1, 31.6), (22.4, 31.9)]),
+]
+FIXED_VIAS += [("BATFET", (29.1, 27.3)), ("BATFET", (29.3, 26.0)), ("VCC2P5", (29.0, 30.5)),
+               ("VIN", (23.1, 31.6))]
 
 # explicit Kelvin / priority connections: route pad -> specific pad
 KELVIN = [
@@ -82,7 +97,6 @@ KELVIN = [
     ("U1", "21", "R2", "1"),   # CSP sense
     ("U1", "20", "R2", "2"),   # CSN sense (BAT)
     ("U1", "19", "R2", "2"),   # BATSENS+
-    ("U1", "22", "Q2", "4"),   # BATFET gate
 ]
 # fine-pitch escapes first; nets that cross under the IC (VCC2P5 to CELLS0/1) last
 ROUTE_ORDER_FIRST = ["SCL", "BOOST", "RT", "NTCBIAS", "NTC", "ALERT", "SCL", "SDA", "+5V", "INFET", "BATFET",
@@ -93,7 +107,7 @@ ROUTE_ORDER_LAST = ["VCC2P5"]
 # silkscreen labels: (text, x, y, size); pin labels read left to right as seen
 # on the board (J2/J3/J4/J5 are rotated 180 deg)
 LABELS = [
-    ("PARKSIDE X20V SLOT rev C", 57.0, 46.6, 1.0), ("FRONT (battery side)", 20.0, 1.3, 0.9),
+    ("PARKSIDE X20V SLOT rev C", 57.0, 46.0, 0.9), ("FRONT (battery side)", 20.0, 1.3, 0.9),
     ("24V IN", 10.0, 45.6, 0.8), ("24V OUT", 41.0, 45.6, 0.8),
     ("ID", 34.0, 1.9, 0.8), ("GND", 39.0, 1.9, 0.8), ("B+", 44.0, 1.9, 0.8), ("SCL SDA GND 5V", 56.2, 37.6, 0.8),
     ("GND SW", 53.0, 6.6, 0.8), ("G GND R B", 63.5, 6.6, 0.8),
@@ -102,6 +116,11 @@ LABELS = [
 
 # pours on B.Cu as well: 24 V pass-through IN -> OUT carries the chain current
 POURS.append(("+24V", 2, POURS[0][2], "B"))
+
+# thermal relief on through-hole pads in every pour (easier hand soldering); the XT30 pins carry the
+# chain current (up to 10 A): +24V spokes 4 x 1.0 mm on F and B, GND spokes 4 x 0.8 mm on all 4 layers
+ZONE_PAD_CONNECTION = "tht_thermal"
+THERMAL_SPOKE_NET = {"+24V": 1.0, "VIN": 1.0, "BAT_F": 0.8, "GND": 0.8}   # BAT_F: J3 B+ (charge current)
 
 # ------------------------------------------------------------------ schematic --
 TITLE = "Parkside X20V slot charger board"
@@ -139,3 +158,26 @@ SCH_TEXTS = [
         ("BLEED-DOWN TO STORAGE VOLTAGE (~0.1 A)", 220, 200),
         ("PACK ID CONTACT = BMS STATUS (low = OK, released = fault)", 312, 90),
 ]
+
+# ------------------------------------------- 2026-12-04: board finish (Peter's PCB checklist) --
+# test points: 1.5 mm pads, net name under each. Four in the free area at the left (next to the
+# pack-ID circuit and above the input / VOUT pours), BAT next to the battery pour above the hole
+_TP_XY = [(3.5, 13.6), (7.0, 13.6), (3.5, 19.2), (7.0, 19.2), (42.5, 17.3)]
+_TP_NETS = ["GND", "BMS", "VIN", "VOUT", "BAT"]   # = design.TEST_POINTS
+for _i, ((_x, _y), _n) in enumerate(zip(_TP_XY, _TP_NETS), 1):
+    PLACE[f"TP{_i}"] = (_x, _y, 0)
+    LABELS.append((_n, _x, _y + 1.65, 0.8))
+    SCH_PLACE[f"TP{_i}"] = (30 + 25 * (_i - 1), 262)
+SCH_TEXTS.append(("TEST POINTS", 20, 250))
+URL = "github.com/Gultak/parkside-charger"
+# board ID and project URL on the bottom too (mirrored, reads from below)
+LABELS += [("PARKSIDE X20V SLOT rev C", 18.0, 19.0, 1.0, "B"), (URL, 18.0, 21.0, 0.8, "B")]
+LABELS.append((URL, 56.6, 24.0, 0.8))   # top: under the bleed resistors' bodies
+CORNER_R = 1.5               # rounded corners
+MASK_EDGE_SETBACK = 0.5      # solder mask 0.5 mm back from the edge (no chipping)
+RETURN_VIAS = True           # GND via next to every signal via
+VIA_IN_PAD_OK = {"U1.29"}    # the LTC4162's exposed pad keeps its 12 thermal vias (Peter, 2026-12-04)
+# pads that had their via on the pad before 2026-12-04: they get a stub + via next to the pad
+# (C5.1, R1.2 sit at the VOUT pour; C10.1 joins VCC2P5 on F.Cu from U1 pin 8)
+FANOUT = ["U4.2", "U2.8", "U2.1", "C9.2", "C11.1", "R5.2", "R2.2", "R11.2", "U4.3", "R16.2", "U4.1", "C6.1", "R8.2", "R6.1", "Q1.3", "Q2.5"]
+ROUTE_ATTEMPTS = 12          # the slot board is tight without via-in-pad: give the net promotion more tries

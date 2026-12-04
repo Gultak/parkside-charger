@@ -157,8 +157,15 @@ if __name__ == "__main__":
         print(f"{n:10s} {len(conns):2d}  " + " ".join(f"{r}.{p}" for r, p in conns))
 
 
+# test points (bare 1.5 mm pads on the top, for probes and clips while debugging; no part to buy)
+TEST_POINTS = ['GND', 'BMS', 'VIN', 'VOUT', 'BAT']
+for _i, _n in enumerate(TEST_POINTS, 1):
+    PARTS[f"TP{_i}"] = (_n, "Connector:TestPoint", "TestPoint:TestPoint_Pad_D1.5mm", {"1": _n}, f"test point {_n}")
+
+
 # left out of fab/slot_board_bom.csv (the DigiKey order list); listed in fab/slot_board_bom_all.csv
 NOT_IN_ORDER_BOM = {
+    **{f"TP{_i}": "test point (bare pad)" for _i in range(1, len(TEST_POINTS) + 1)},
     "J1": "at hand (XT30PW-M)", "J6": "at hand (XT30PW-F)",
     "J4": "at hand (2.54 mm pin header)", "J5": "at hand (2.54 mm pin header)",
     "J3": "at hand (3-pole 5.0 mm screw terminal)",

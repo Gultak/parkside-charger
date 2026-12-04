@@ -192,7 +192,7 @@ fan_size = 92;            // fan frame
 fan_hole_pitch = 82.5;    // fan screw holes (92 mm fan: 82.5, 80 mm fan: 71.5)
 fan_hole_d = 5.2;         // clearance for the fan's own self-tapping screws (about 5 mm), through the lid into the fan frame
 power_led = true;         // panel LED (Lumex SSI-LXMP059ID, snap-in) in the front wall (opposite the mains entry)
-led_pos = [0, 37];        // its centre: X in the box, Z above the base (centred above the USB-C)
+led_pos = [0, 37];        // its centre: X in the box, Z above the base (centred on the front wall)
 led_cut = [6.6, 4.6];     // its rectangular cut-out (catalogue: 0.258 x 0.177 in)  CHECK against your part
 led_panel_t = 1.6;        // lid thickness at the LED, for its snap-in clips (recessed from the inside)  CHECK
 vent_w = 2.5;             // vent slot width (finger-safe)
@@ -201,8 +201,11 @@ cable_floor = 8;          // notch floor above the controller board's top face
 cable_gap = 5;            // height of the slot the lid's fins leave for the cables
 fin_groove = [1.0, 1.0];  // groove (width, depth) in the notches' vertical edges for the lid fins' tongues
 psu_lead_slot = 10;       // depth (from the top) of the slot for the PSU leads in the partition
-// USB-C of the ESP32-C6 D1 in the front wall: the module sits with its USB-C mouth at the wall's
-// inside face (controller board layout); the plug's overmold goes into a pocket from outside
+// ESP32-C6 D1: its antenna end points at the front wall (stops 0.5 mm short of the inside face)
+// and its USB-C points into the box, so USB is plugged in with the lid off (2026-12-04, for the
+// WiFi range). usb_wall = true brings back the old USB-C hole + plug pocket in the front wall for
+// a module turned the other way round.
+usb_wall = false;
 esp_x = 56;               // module centre on the controller board (board X, as in layout.py)
 usb_h = 14.2;             // USB-C centre above the controller board's top face: 8.5 socket + 2.5 pin spacer + 1.6 module + 1.6 (receptacle on the module's top face)
 usb_hole = [9.6, 4.0];    // through the wall: the receptacle (8.94 x 3.26) + clearance
@@ -599,7 +602,7 @@ module end_gauge() {
 // Low-voltage compartment: every connector group gets a U-notch open towards the lid,
 // so all cables can be plugged in first and the lid put on afterwards:
 //   left/right walls: slot cables 1-8 / 9-16, and OUT A/B (they run along the cable
-//   channel behind the board); front wall: ESP32 USB-C, expansion.
+//   channel behind the board); front wall: expansion (the ESP32's USB-C is inside, lid off).
 // Mains compartment: closed walls, M20 cable gland (or IEC C14 inlet) in the rear wall,
 // finger-safe vent slots; the PSU's 24 V leads pass the partition in one small notch.
 // PSU data [L, W, H], first hole from the corner [x, y], hole spacing [x, y] (datasheets)
@@ -684,7 +687,7 @@ module controller_box() {
             }
         }
         // ---- USB-C of the ESP32 module: hole for the receptacle, pocket for the plug from outside
-        let(ux = ctl_pcb_xy([esp_x, 0])[0], uz = ctl_pz() + usb_h) {
+        if (usb_wall) let(ux = ctl_pcb_xy([esp_x, 0])[0], uz = ctl_pz() + usb_h) {
             translate([ux, -1, uz]) rotate([-90, 0, 0])
                 linear_extrude(ctl_wall + 2) offset(r = 1.6) offset(delta = -1.6) square(usb_hole, center = true);
             translate([ux, -1, uz]) rotate([-90, 0, 0])

@@ -28,7 +28,7 @@ ground pour around them, and the 24 V band stays separate. The extra cost is sma
 
 | Where | What |
 |---|---|
-| Top edge, centre | **ESP32-C6 D1** in 2 × 1×8 female Dupont headers (holes 1.0 mm, rows 22.86 mm apart). The USB-C faces the edge for flashing. The antenna points into the board, and the board has **no copper on any layer** below it |
+| Top edge, centre | **ESP32-C6 D1** in 2 × 1×8 female Dupont headers (holes 1.0 mm, rows 22.86 mm apart). The **antenna end sticks out 3.5 mm over the top edge**; the 2.6 mm strip of it still over the board has **no copper on any layer**. The USB-C points into the board: a 15 × 9.5 mm area in front of it is kept free of parts for the plug (the build checks it), and USB is plugged in with the box lid off |
 | Beside the module | Left: **J8** power LED (2-pin), the enclosure NTC **RT1** (10 kΩ, read on IO5), the I²C pull-ups and the buzzer. Right: **J6** expansion (3V3 GND IO5 IO6 IO7 TX RX, vertical), the voltage dividers, **J7** 4-pin PC fan header with its PWM driver, and **J9** (JST PH 2-pin), the +12 V input from the PSU's fan connector CN101, wired 1:1 |
 | Left / right edge | **J101–J108**: slots 1–8. **J109–J116**: slots 9–16, at a 7 mm pitch. All are JST-XH 4-pin, `5V GND SDA SCL`, the same order as the slot board's J2, so cables are wired 1:1 |
 | Bottom edge | **J1** 24 V from the PSU (JST B6P-VH, pins 1-3 +V, 4-6 −V, as on the LOP-300 output) → **10 A mini blade fuse** → TVS → AOD4185 bus switch (soft start, GPIO19) → **J2 OUT A** and **J3 OUT B** (vertical XT30 females, two slot daisy chains). Above OUT B: the **TSR 1-2450** 5 V regulator and a 0.5 A PTC for the slot 5 V rail |
@@ -38,11 +38,31 @@ ground pour around them, and the 24 V band stays separate. The extra cost is sma
 The 24 V input, the switched 24 V, and the PSU-to-switch section are pours on both outer layers
 (fuse limit 10 A).
 
+### Board finish (2026-12-04)
+
+- **ESP32 antenna over the edge:** the module is turned round (antenna to the top edge, USB-C to
+  the board centre), see the table. Its pin columns swap sides with it, so the I²C, buzzer and
+  ADC lines now cross under the module.
+- **No vias on SMD pads** (solder would wick into them). The router keeps every via at least
+  0.1 mm off any SMD pad; pins boxed in by their neighbours (resistor-array pins, mux pins) get a
+  short stub to a via of their own (`FANOUT` in `layout.py`). The build prints `via-in-pad: 0`.
+- **Thermal relief** on all through-hole pads in pours: 4 spokes per layer, 1.0 mm wide on the
+  24 V pours (10 A), 0.8 mm on GND, SMD pads solid.
+- **Thermal vias around Q1** (bus switch, up to about 1.5 W at 10 A): a 1.2 mm grid of vias round
+  its drain tab, joining the top and bottom +24V_SW pours. None sit in the tab itself.
+- **GND return vias:** every via of another net has a GND via within 2 mm.
+- **Test points** (bare 1.5 mm pads, net name beside each) right of the module: GND, +5V, +3V3,
+  SDA, SCL, BUS_EN, MUX_RST.
+- **Silkscreen:** board name + revision and the project URL on the top and the bottom; J1 is marked
+  "PSU 24V DC".
+- **Edges:** 1.5 mm rounded corners; the solder mask stops 0.5 mm short of the edge, copper keeps
+  0.6 mm away.
+
 ## Assembly notes
 
 - **ESP socket:** solder two 1×8 female Dupont headers (2.54 mm pin sockets) into the U2
   position. Solder male pin headers to the ESP32-C6 D1 (it usually ships with them). Plug the
-  module in with the USB towards the board edge.
+  module in with the **antenna over the board edge** and the USB-C towards the board centre.
 - The silkscreen next to the socket holes shows the module's pin names, so you can check the
   orientation before plugging it in.
 - **TSR 1-2450:** fit it upright (SIP-3). The footprint also takes a RECOM R-78E5.0-1.0.
@@ -50,9 +70,10 @@ The 24 V input, the switched 24 V, and the PSU-to-switch section are pours on bo
 ## Before ordering: check these
 
 1. **Review the routing in KiCad.** The custom router routed this board automatically, and
-   the KiCad DRC shows **no errors or unconnected items**. What's left: silkscreen cosmetics, one
-   0.3 mm dangling +3V3 stub (you can delete it), and `lib_footprint_issues`, which only appears
-   because the generator runs without the global library table.
+   the KiCad DRC shows **no errors or unconnected items** and 0 parity issues (2026-12-04). What's
+   left: one silkscreen overlap (TP7's reference touches the board title), and
+   `lib_footprint_issues`, which only appears because the generator runs without the global
+   library table. Worth a look: the I²C, buzzer and ADC lines that now cross under the ESP32.
 2. Standard 2.54 mm female headers fit the 1.0 mm holes; no special parts needed.
 3. **Power connectors:** J1 (VH, from the PSU through the partition notch) and the vertical XT30
    females J2/J3 take their plugs from above; the chain cables then run along the cable channel

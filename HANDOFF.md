@@ -137,10 +137,14 @@ cd electronics/controller-board && /usr/bin/python3 tools/build.py
 - **Check exactly as KiCad does:** `kicad-cli pcb drc --severity-all --schematic-parity -o r.rpt board.kicad_pcb`.
   - Must run in the board folder with the real file name, or the project's `pcl` library table
     isn't loaded.
-  - **Current result:**
-    - Controller: 0 violations, 0 unconnected, 0 parity issues.
-    - Slot board: 0 parity issues, only 8 `silk_edge_clearance` warnings (the XT30 bodies of
-      J1/J6 overhang the rear edge on purpose).
+  - **Current result (2026-12-04):**
+    - Controller: 0 unconnected, 0 parity issues, via-in-pad 0; 1 silkscreen overlap (TP7 reference
+      touches the board title).
+    - Slot board: 0 unconnected, 0 parity issues, via-in-pad 0; only silkscreen warnings (XT30
+      bodies of J1/J6 overhang the rear edge on purpose, URL near the screwdriver hole, connector
+      outlines over pads).
+  - **Build times now:** slot board about 3 routing attempts (~5 min), controller 3 attempts
+    (~20 min); the net promotion converges, `ROUTE_ATTEMPTS` (slot board 12) gives it room.
 - Reference designators are placed automatically (`place_references`) next to each part where
   they overlap nothing (courtyards, labels, the part's own silkscreen). If no spot is free, the
   reference goes to F.Fab only. Currently that happens for J1, J108 and J109 on the controller.
@@ -176,8 +180,13 @@ cd electronics/controller-board && /usr/bin/python3 tools/build.py
 
 **Controller board** (112 × 64 mm, 4 layers, rev C):
 - **ESP32-C6 D1 module** (xyzroe, D1-mini form factor) in two 1×8 female sockets.
-  - Placement: header centre ESP_X 56, ESP_Y 13.9, rotated 180°. Its USB-C mouth sits at the box
-    wall's inside face; the module overhangs the board edge by about 4 mm (`OVERHANG {"U2"}`).
+  - Placement (2026-12-04, Peter: antenna to the edge, USB with the lid off is fine): header centre
+    ESP_X 56, ESP_Y 14.6, **not rotated**: the antenna end overhangs the top edge by 3.5 mm and
+    stops 0.5 mm short of the box's front wall (`OVERHANG {"U2"}`); the 2.6 mm of antenna still over
+    the board has a copper keepout on all layers. The USB-C points into the board; `PART_KEEPOUTS`
+    keeps a 15 × 9.5 mm box in front of it free of parts. The front wall has no USB hole any more
+    (`usb_wall = false` in the SCAD). Turning the module swapped its pin columns: I²C, buzzer and
+    ADC lines cross under the module.
   - GPIO map:
     - I²C SDA/SCL: GPIO22/23
     - Mux reset: GPIO4
@@ -435,6 +444,21 @@ measurement):
   footprints as different from its library.
 - **Footprints linked to symbols** via stable UUIDs (uuid5 of ROOT_UUID + reference). Without the
   link, KiCad's parity check reported "footprint errors".
+
+**Board finish (2026-12-04, Peter's PCB checklist, both boards; options in agent-tools README):**
+- No vias on SMD pads: router `VIA_PAD_GAP` 0.1 mm, `FANOUT` lists (pads that had a via-in-pad
+  before) get a stub + via next to the pad, slot board has hand-placed escapes for U1 pins 7,
+  17/18, 22 (`FIXED_TRACKS`/`FIXED_VIAS`). Exception (Peter chose it): the LTC4162 exposed pad
+  keeps its 12 thermal vias (`VIA_IN_PAD_OK`). Check: `pcbtools/viainpad.py --allow U1.29 <board>`;
+  the pcb step prints `via-in-pad: N`.
+- Thermal relief on THT pads (`ZONE_PAD_CONNECTION "tht_thermal"`), wider spokes per net for the
+  high-current pins (`THERMAL_SPOKE_NET`).
+- `CORNER_R` 1.5, `MASK_EDGE_SETBACK` 0.5 (copper 0.6 from the edge), `RETURN_VIAS` (GND via
+  within 2 mm of every signal via), `VIA_FIELDS` round controller Q1's drain tab.
+- Test points `TP*` (TestPoint_Pad_D1.5mm, `design.TEST_POINTS`): not in the order BOM or the
+  PCBWay files. Board ID + `github.com/Gultak/parkside-charger` on top and bottom silkscreen
+  (`LABELS` 5th field "B" = bottom, mirrored).
+- Slot board Q1/Q2 (input / battery FETs, ~0.1 W each) got no extra thermal vias.
 
 ## 10. Gotchas (things that bit us)
 
