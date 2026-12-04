@@ -41,8 +41,11 @@ so it isn't worth the risk.
   are polarised and gendered, so a chain cable only fits OUT → IN, the right way round. The pass-through copper is a
   pour on both outer layers (for the chain current), and GND passes through the two inner planes.
   Behind the connectors come a 5 A fuse, an SMBJ26A TVS and 47 µF of bulk capacitance.
-- **Battery:** J3 (B+, B−, ID) goes through a mandatory 5 A fuse F2. The pack charges directly on
-  B+/B−.
+- **Battery:** J3 (B+, B−, ID) goes through a mandatory 5 A fuse F2, a Littelfuse NANO2 0451005.MRL
+  (300 A breaking at 32 VDC; the 1206 C1Q only breaks 50 A). After it, D2 (SZSMF22AT1G, 22 V TVS)
+  clamps to GND. The pack charges directly on B+/B−.
+- **Bulk caps (review S-9):** C17/C18 on BAT and C19/C20 on VOUT are 10 µF 50 V X7R 1210, next to
+  the 1206 X5R parts, so the LTC4162 still sees ≥ 10 µF at 21 V.
 - **Pack BMS signal (ID contact):** 10 kΩ pull-up to 5 V (R15, like the Parkside charger), RC
   filter 100 kΩ / 4.7 µF (R16/C15) against the pack's short releases, TLV7031 comparator U4 at
   4.55 V (R17/R18) → PCA9554 IO6. High = released = BMS fault / deep discharge / no pack.
@@ -55,7 +58,8 @@ so it isn't worth the risk.
 - **PCA9554:**
   - IO0: presence switch (J4)
   - IO1–3: common-cathode RGB LED (J5), with 560/270/270 Ω
-  - IO4: bleed MOSFET Q3, which switches 2 × 100 Ω / 2 W (about 0.1 A) across the battery
+  - IO4: bleed MOSFET Q3, which switches 2 × 100 Ω / 2 W (about 0.1 A) across the battery.
+    R12 (10 k) holds its gate low against the PCA9554's internal 100 k pull-up at power-up.
   - IO5: SMBALERT
 
 ## Layout

@@ -6,8 +6,8 @@
  230 V AC ─[switched fused spur, 3 A]─ flex ─[M20 gland, Wago]─[KSD301 70 °C cut-out, NC]─► Mean Well LOP-300-24 (in the controller box)
                                                                             │ 24 V
    ┌─────────────────────────────────── CONTROLLER BOARD ──────────────────┴──────────────────────────┐
-   │ J1 ─ 10 A fuse ─┬─ always on ─► TSR 1-2450 5 V ─┬─► ESP32-C6 D1 (Dupont sockets) ─ 3V3 ─► I2C side │
-   │                 │                              └─► 0.5 A PTC ─► 5V_SLOT (slot logic + pull-ups)   │
+   │ J1 ─ 15 A fuse ─┬─ always on ─► TSR 1-2450 5 V ─┬─► ESP32-C6 D1 (Dupont sockets) ─ 3V3 ─► I2C side │
+   │                 │                              └─► 2 × 0.5 A PTC ─► 5V_SLOT_A (1-8) / _B (9-16) │
    │                 └─► P-MOSFET bus switch (GPIO19, soft start) ─► J2 OUT A / J3 OUT B (24 V)         │
    │ GPIO22/23 I2C ─► TCA9548A 0x70 (slots 1-8) + TCA9548A 0x71 (slots 9-16), RESET GPIO4             │
    │ GPIO0/1: PSU / bus voltage   GPIO18: buzzer   NTC on IO5, expansion header                      │
@@ -129,10 +129,12 @@ faults, and the firmware stops charging when it does.
 
 | Ref | Part | Purpose |
 |---|---|---|
-| F_IN | 5 A fast SMD fuse (Littelfuse 0451005 / 1206 type) | Slot input from the 24 V bus |
+| F_IN (F1) | 5 A fast 1206 fuse (Bel C1Q 5) | Slot input from the 24 V bus |
 | D_TVS | SMBJ26A | Input transient clamp |
-| F_BAT | **5 A fast fuse right at the B+ wire** | A Li-ion pack can supply hundreds of amps into a fault. This fuse is mandatory |
-| C_in | 2 × 10 µF/50 V X5R/X7R (1206) + 47 µF/35 V electrolytic | Per datasheet. The main-board bus switch soft-starts to limit inrush |
+| F_BAT (F2) | **5 A very fast Littelfuse NANO2 0451005.MRL right at the B+ wire** (300 A breaking at 32 VDC) | A Li-ion pack can supply hundreds of amps into a fault. This fuse is mandatory, and it needs a high DC breaking rating (the C1Q only breaks 50 A at 63 VDC) |
+| D2 | SZSMF22AT1G 22 V TVS (SOD-123FL), B+ to GND after F_BAT | Clamps hot-plug spikes on the battery side |
+| C_in | 2 × 10 µF/50 V X5R (1206) + 47 µF/35 V electrolytic | Per datasheet. The main-board bus switch soft-starts to limit inrush |
+| C_BAT, C_OUT | 2 × 10 µF/50 V X5R (1206) + 2 × 10 µF/50 V X7R (1210, Samsung CL32B106KBJNNNE) on each of BAT and VOUT | The LTC4162 needs ≥ 10 µF at BATSENS+ under DC bias; 1206 X5R parts keep only about 20 % at 21 V |
 
 ### 3.3 I/O expander: PCA9554 (or PCA9554A / TCA9554) at 0x20
 
@@ -142,14 +144,15 @@ faults, and the firmware stops charging when it does.
 | IO1 | LED red (anode) | 5 mm RGB LED, **common cathode to GND** (e.g. Kingbright L-154A4SUREQBFZGEW). PCA9554 runs on 5V_SLOT and **sources** the current (push-pull outputs, active high). Series resistors: **560 Ω** red (V_F ≈ 2.0 V), **270 Ω** green and blue (V_F ≈ 3.3 V), about 5 mA each, which is plenty for a diffused LED indoors |
 | IO2 | LED green (anode) | |
 | IO3 | LED blue (anode) | |
-| IO4 | Bleed-resistor MOSFET gate | 2N7002K or AO3422 (≥ 55 V), 100 k gate pull-down |
+| IO4 | Bleed-resistor MOSFET gate | 2N7002K or AO3422 (≥ 55 V), **10 k** gate pull-down (R12): the PCA9554's internal 100 k pull-up would otherwise turn the bleed on at power-up |
 | IO5 | LTC4162 SMBALERT (optional) | |
 | IO6 | Pack BMS fault (U4 comparator on the ID contact) | High = ID line released for more than ~0.5 s |
 | IO7 | spare | |
 
 **Bleed resistor (optional but recommended):** 2 × 100 Ω / 2 W in series from B+ (after F_BAT) to
-the MOSFET drain. That draws about 0.1 A and about 2 W at 21 V. The firmware uses it to bring a
-full pack down to the storage voltage (about 1 Ah takes about 10 h). Mount the resistors standing
+the MOSFET drain. That draws about 0.1 A and about 2 W at 21 V. The firmware pulses it (`bleed_duty`, default 40 % of a 10 s
+period, about 0.9 W average) to keep the heat down in the PETG slot, and uses it to bring a
+full pack down to the storage voltage (about 1 Ah takes about 25 h at 40 %). Mount the resistors standing
 off the PCB and away from plastic. If you don't fit them, delete `bleed_output:` in `slot.yaml`.
 
 ### 3.4 Connectors
@@ -170,12 +173,12 @@ up to **16 slots**.
 | Function | Part | Connection |
 |---|---|---|
 | MCU | **xyzroe ESP32-C6 D1** (ESP32-C6-MINI-1-N4, Wemos D1 form factor), plugged into **2 × 1×8 female Dupont headers** soldered into the board (holes 1.0 mm, rows 22.86 mm apart). antenna end over the board edge towards the box's front wall, USB-C towards the board centre (plug in with the lid off) | 5 V pin from the regulator. Its own 3.3 V LDO feeds the I²C side |
-| 24 V input | J1 (**JST B6P-VH**: pins 1-3 +V, 4-6 −V, the same pinout as the LOP-300 output), **10 A mini blade fuse**, SMBJ26A, 47 µF | From the PSU: with a LOP-300 a 1:1 VH cable; with a LOP-400 (screw output) a VH plug on this end and ring lugs on the PSU end, 3 × 0.75 mm² per pole |
-| 24 V bus switch | AOD4185 P-MOSFET (−40 V/−40 A, TO-252). 12 V gate zener, 100 k gate pull-up, 2N7002 driver from **GPIO19**, 47 k + 1 µF soft start (about 50 ms) | Default off. Switches **OUT A (J2)** and **OUT B (J3)**, vertical XT30 females (XT30UPB-F): two slot daisy chains, e.g. one per shelf row |
-| 5 V | TRACO TSR 1-2450 (or RECOM R-78E5.0-1.0), 3-pin SIP, 1 A | Always on. Feeds the ESP and, via a 500 mA PTC, the **5V_SLOT** rail |
+| 24 V input | J1 (**JST B6P-VH**: pins 1-3 +V, 4-6 −V, the same pinout as the LOP-300 output), **15 A mini blade fuse** (0297015.WXNV), SMBJ26A, 47 µF | From the PSU: with a LOP-300 a 1:1 VH cable; with a LOP-400 (screw output) a VH plug on this end and ring lugs on the PSU end, 3 × 0.75 mm² per pole |
+| 24 V bus switch | AOD4185 P-MOSFET (−40 V/−40 A, TO-252). 12 V gate zener, 47 k gate pull-up, 2N7002 driver from **GPIO19** via 100 k, 22 nF gate-drain capacitor (C11) for the soft start (Miller ramp, about 4 ms, inrush about 4 A into 10 slots) | Default off. Switches **OUT A (J2)** and **OUT B (J3)**, vertical XT30 females (XT30UPB-F): two slot daisy chains, e.g. one per shelf row |
+| 5 V | TRACO TSR 1-2450 (or RECOM R-78E5.0-1.0), 3-pin SIP, 1 A | Always on. Feeds the ESP and, via two 500 mA PTCs, the **5V_SLOT_A** (slots 1-8, F3) and **5V_SLOT_B** (slots 9-16, F2) rails, so a short in one row doesn't take down the other |
 | I²C | GPIO22 = SDA, GPIO23 = SCL, 4.7 k to 3.3 V | |
 | Muxes | 2 × TCA9548APWR: **0x70** (slots 1–8) and **0x71** (slots 9–16). VCC = 3.3 V, RESET on **GPIO4** (10 k pull-up) | Channel → slot order follows the layout; ESPHome uses the same table |
-| Slot bus pull-ups | 8 × 4.7 k ×4 resistor arrays to 5V_SLOT | The TCA9548A shifts the level between 3.3 V and 5 V |
+| Slot bus pull-ups | 8 × 2.2 k ×4 resistor arrays (EXB-38V222JV) to 5V_SLOT_A/B, bus at 50 kHz | The TCA9548A shifts the level between 3.3 V and 5 V |
 | Slot connectors | 16 × JST-XH 4 (5V, GND, SDA, SCL): slots 1–8 on the left edge, 9–16 on the right | Same pin order as the slot board's J2, so cables are wired 1:1 |
 | Supply sensing | 100 k / 10 k dividers: PSU voltage → **GPIO0**, switched bus voltage → **GPIO1** | Firmware entities *PSU voltage* and *Slot bus voltage* |
 | Buzzer | 12 mm 5 V active buzzer, 2N7002 from **GPIO18** | Sounds on any slot fault or enclosure > 50 °C |
@@ -206,7 +209,7 @@ CSV copies sit next to them.
    and centroid .xlsx files. No stencil needs ordering: the assembler makes its own.
 3. Parts marked **DO NOT PLACE** are the ones you already have: the slot board's battery
    terminal and pin headers, the controller's VH header, pin headers and ESP32 sockets. Solder
-   them afterwards. The 10 A mini blade fuse goes into F1's holder by hand.
+   them afterwards. The 15 A mini blade fuse goes into F1's holder by hand.
 4. PCBWay checks each part number and the rotations against the Gerbers and asks before
    substituting. Accept equivalents for passives; not for the LTC4162EUFD-**LAD**.
 

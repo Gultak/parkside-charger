@@ -13,9 +13,17 @@ ISSUE = {
  "crimp": "⚠️ check the crimp contact against the wire (SXH-001T-P0.6N: 26-22 AWG, insulation 1.3-1.9 mm)",
  "minor": "electrolytic instead of hybrid polymer: fine (input bulk / damping)",
  "x5r": "X5R 35 V instead of X7R 10 V: fine (less DC-bias loss, rated to 85 °C)",
- "x5r10u": "X5R instead of X7R (no 10 µF 50 V X7R 1206 from a major maker in stock at DigiKey, Nov 2026): fine, rated to 85 °C",
+ "x5r10u": "X5R instead of X7R (no 10 µF 50 V X7R 1206 from a major maker in stock at DigiKey, Nov 2026); slot boards add 4 × 10 µF X7R 1210 for the DC-bias loss (review S-9)",
  "led": "check the lead order against the Kingbright when wiring; brightness may differ",
  "psu": "firmware budget still set for the LOP-400: change to 7 A / 10 A",
+ "s5": "review Dec 2026 (S-5): 2.2 k pull-ups for 50 kHz with the ESD load; the 4.7 k EXB-38V472JV ordered first are not used",
+ "c1": "review Dec 2026 (C-1): 15 A; the 10 A 0297010.WXNV ordered first ran at 95 % of the 10 A budget",
+ "rail": "review Dec 2026: slot 5 V split in two rails (F3: slots 1-8, F2: slots 9-16)",
+ "softstart": "review Dec 2026: Q1 soft start via a gate-drain capacitor",
+ "s2c1q": "review Dec 2026 (S-2): only F1 now; F2 (battery side) is a NANO2",
+ "s2": "review Dec 2026 (S-2): battery-side fuse needs a high DC breaking rating (300 A @ 32 VDC)",
+ "s9": "review Dec 2026 (S-9): keeps >= 10 µF at BAT and VOUT under DC bias",
+ "tvs": "review Dec 2026: battery-side TVS (optional extra)",
 }
 BLOCK = {"inductor", "crimp"}
 def status(t, issue):

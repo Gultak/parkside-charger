@@ -40,8 +40,10 @@ bool ParksideSlot::write16_(uint8_t reg, uint16_t val) {
 
 void ParksideSlot::setup() {
   this->set_led_(false, false, false);
-  if (this->bleed_out_ != nullptr)
+  if (this->bleed_out_ != nullptr) {
     this->bleed_out_->turn_off();
+    this->set_interval("bleed", 1000, [this]() { this->bleed_tick_(); });
+  }
   this->chip_ok_ = this->configure_chip_();
   this->last_config_ms_ = millis();
   if (!this->chip_ok_)
@@ -110,6 +112,36 @@ bool ParksideSlot::set_suspended_(bool suspend) {
     return false;
   this->suspended_ = suspend;
   return true;
+}
+
+void ParksideSlot::suspend_now() {
+  if (!this->suspended_ && this->chip_ok_)
+    this->set_suspended_(true);
+}
+
+void ParksideSlot::set_bleeding_(bool on) {
+  this->bleeding_ = on && this->bleed_out_ != nullptr;
+  if (!this->bleeding_ && this->bleed_out_ != nullptr && this->bleed_on_) {
+    this->bleed_out_->turn_off();
+    this->bleed_on_ = false;
+  }
+  if (this->bleeding_)
+    this->bleed_tick_();
+}
+
+// The two 100 ohm 2 W bleed resistors take 2.2 W at 21 V, too much heat for hours in the closed
+// PETG module. Duty-cycle them (default 4 s on, 6 s off): about 0.9 W average.
+void ParksideSlot::bleed_tick_() {
+  if (this->bleed_out_ == nullptr)
+    return;
+  bool on = this->bleeding_ && (millis() % 10000) < (uint32_t) (this->bleed_duty_ * 10000.0f);
+  if (on != this->bleed_on_) {
+    if (on)
+      this->bleed_out_->turn_on();
+    else
+      this->bleed_out_->turn_off();
+    this->bleed_on_ = on;
+  }
 }
 
 bool ParksideSlot::program_charge_(float v_cell, float amps) {
@@ -236,9 +268,7 @@ void ParksideSlot::on_inserted_() {
 void ParksideSlot::on_removed_() {
   ESP_LOGI(TAG, "Slot %u: battery removed", this->slot_number_);
   this->set_suspended_(true);
-  if (this->bleed_out_ != nullptr)
-    this->bleed_out_->turn_off();
-  this->bleeding_ = false;
+  this->set_bleeding_(false);
   this->wants_power_ = false;
   this->allocation_ = 0;
   this->charge_in_progress_ = false;
@@ -251,9 +281,7 @@ void ParksideSlot::on_removed_() {
 }
 
 void ParksideSlot::start_charging_(float amps, float ocv_cell) {
-  if (this->bleeding_ && this->bleed_out_ != nullptr)
-    this->bleed_out_->turn_off();
-  this->bleeding_ = false;
+  this->set_bleeding_(false);
   if (!this->charge_in_progress_) {
     this->charge_in_progress_ = true;
     this->charge_s_ = 0;
@@ -286,9 +314,7 @@ void ParksideSlot::stop_charging_(Phase next) {
     this->set_cx_termination_(true);
     this->balancing_ = false;
   }
-  if (this->bleeding_ && this->bleed_out_ != nullptr)
-    this->bleed_out_->turn_off();
-  this->bleeding_ = false;
+  this->set_bleeding_(false);
   if (next != Phase::WAIT_POWER)
     this->charge_in_progress_ = false;
   this->phase_ = next;
@@ -396,7 +422,8 @@ void ParksideSlot::update() {
     this->balance_due_ = true;
     ESP_LOGI(TAG, "Slot %u: balancing charge due", this->slot_number_);
   }
-  float i_bleed = this->bleeding_ ? this->vbat_ / this->bleed_r_ : 0.0f;
+  // the bleed is duty-cycled: use its state when VBAT/IBAT were read
+  float i_bleed = this->bleed_on_ ? this->vbat_ / this->bleed_r_ : 0.0f;
   bool resting = fabsf(this->ibat_) < 0.03f && !this->bleeding_;
   this->rest_s_ = resting ? this->rest_s_ + dt : 0.0f;
   float ocv_cell = (this->vbat_ - (this->ibat_ - i_bleed) * this->pack_resistance_()) / this->cells_;
@@ -512,8 +539,7 @@ void ParksideSlot::update() {
     }
   } else if (this->bleeding_) {
     if (ocv_cell <= target + 0.005f) {
-      this->bleed_out_->turn_off();
-      this->bleeding_ = false;
+      this->set_bleeding_(false);
       this->rest_s_ = 0;
       this->phase_ = Phase::IDLE;
       ESP_LOGI(TAG, "Slot %u: reached storage voltage", this->slot_number_);
@@ -537,8 +563,7 @@ void ParksideSlot::update() {
         }
       }
     } else if (need_bleed) {
-      this->bleed_out_->turn_on();
-      this->bleeding_ = true;
+      this->set_bleeding_(true);
       this->phase_ = Phase::BLEEDING;
       this->sd_v0_ = NAN;
       ESP_LOGI(TAG, "Slot %u: discharging to %.2f V/cell", this->slot_number_, target);
@@ -772,18 +797,24 @@ void ParksideCharger::set_interlock(bool active, const std::string &reason) {
   this->interlock_ = active;
   if (active) {
     ESP_LOGW(TAG, "Safety interlock: %s - charging stopped", reason.c_str());
-    for (auto *s : this->slots_)
+    for (auto *s : this->slots_) {
       s->set_allocation(0);
+      s->suspend_now();  // no load current while the bus FET turns off (slow, soft-start RC)
+    }
     if (this->enable_out_ != nullptr)
       this->enable_out_->turn_off();
+    this->bus_on_ = false;
   } else {
     ESP_LOGI(TAG, "Safety interlock released");
   }
 }
 
 void ParksideCharger::setup() {
+  // The slots (higher setup priority) have already written SUSPEND to every charger that is
+  // powered from its pack, so the bus can come on without all of them starting at the
+  // LTC4162's default full-scale current. update() switches it as is_enabled() says.
   if (this->enable_out_ != nullptr)
-    this->enable_out_->turn_on();
+    this->enable_out_->set_state(this->is_enabled());
 }
 
 void ParksideCharger::update() {
@@ -796,8 +827,15 @@ void ParksideCharger::update() {
       this->overtemp_ = false;
     }
   }
-  if (this->enable_out_ != nullptr)
-    this->enable_out_->set_state(this->is_enabled());
+  if (this->enable_out_ != nullptr) {
+    bool en = this->is_enabled();
+    if (!en && this->bus_on_) {
+      for (auto *s : this->slots_)
+        s->suspend_now();  // stop the load before the bus FET turns off
+    }
+    this->enable_out_->set_state(en);
+    this->bus_on_ = en;
+  }
 
   // ---- share the PSU budget: priority first (100 % requests, then emptiest) ----
   std::vector<ParksideSlot *> want;

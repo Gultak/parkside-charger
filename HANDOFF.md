@@ -176,6 +176,12 @@ cd electronics/controller-board && /usr/bin/python3 tools/build.py
     - IO7 spare
   - TLV7031 comparator on the pack ID contact (pull-up 10 k, 100 k / 4.7 µF filter, 4.55 V
     reference)
+- **Fuses and protection (Dec 2026 review):** F1 Bel C1Q 5 on the 24 V input; F2 Littelfuse NANO2
+  0451005.MRL on the battery side (300 A @ 32 VDC); D2 SZSMF22AT1G 22 V TVS on BAT after F2.
+- **Bulk caps:** C7/C8 (BAT) and C3/C4 (VOUT) are 10 µF X5R 1206, plus C17/C18 (BAT) and C19/C20
+  (VOUT) 10 µF X7R 1210, so BATSENS+ keeps ≥ 10 µF under DC bias.
+- **R12 = 10 k** bleed-gate pull-down (was 100 k, which lost against the PCA9554's internal
+  pull-up); R5 = 100 k (the two swapped values, no new parts).
 - **Connectors:**
   - J1 XT30PW-M (24 V IN) and J6 XT30PW-F (24 V OUT), in one row at y 36.4. Pin 1 is GND and
     pin 2 is +24 V on every XT30.
@@ -209,8 +215,10 @@ cd electronics/controller-board && /usr/bin/python3 tools/build.py
     - NTC: GPIO5
     - Fan PWM / tach: GPIO6 / GPIO7
   - The D1 only breaks out GPIO 0, 1, 4–7, 16–19, 22, 23.
-- **I²C muxes:** 2 × TCA9548A, 0x70 (slots 1–8) and 0x71 (slots 9–16), with 4.7 k pull-ups to
-  5V_SLOT (they double as level shifting).
+- **I²C muxes:** 2 × TCA9548A, 0x70 (slots 1–8) and 0x71 (slots 9–16), with 2.2 k pull-ups
+  (EXB-38V222JV) to 5V_SLOT_A (slots 1–8) / 5V_SLOT_B (9–16); they double as level shifting.
+  The bus runs at 50 kHz. R4/R13 (GPIO18/19 pull-downs) are 10 k so the ESP32-C6's weak pull-ups
+  at reset can't switch the buzzer or the bus on.
 - **Connectors:**
   - J1 JST B6P-VH: PSU in, pins 1–3 +V and 4–6 −V, the same pinout as the LOP-300's CN2 so a
     1:1 VH cable works.
@@ -220,8 +228,12 @@ cd electronics/controller-board && /usr/bin/python3 tools/build.py
   - J9 2-pin JST PH for +12 V aux from the PSU's CN101 (1 +12 V, 2 GND), wired 1:1
   - J8 2-pin header for the power LED (330 Ω from 5 V)
   - J6 7-pin expansion header
-- **Power path:** 10 A mini blade fuse, SMBJ26A TVS, AOD4185 P-MOSFET bus switch with soft start
-  (default off), TSR 1-2450 5 V regulator.
+- **Power path:** 15 A mini blade fuse (0297015.WXNV; the budget stays 10 A), SMBJ26A TVS,
+  AOD4185 P-MOSFET bus switch (default off) with a gate-drain soft start: C11 22 nF from gate
+  to drain, R1 47 k gate pull-up, R2 100 k to the 2N7002 (about 4 ms ramp, about 4 A inrush into
+  10 slots), TSR 1-2450 5 V regulator.
+- **Slot 5 V:** two 0.5 A PTCs, F3 → 5V_SLOT_A (slots 1–8, with C12 22 µF) and F2 → 5V_SLOT_B
+  (slots 9–16, C7), so one shorted slot cable only drops one row.
 - **Enclosure NTC:** RT1, 10 k B3380, on GPIO5.
 
 ## 6. BOM and procurement
@@ -246,8 +258,8 @@ cd electronics/controller-board && /usr/bin/python3 tools/build.py
   - **Workflow:** read the sheets, update `bom_data.py`, run
     `python3 procurement/tools/gen_bom.py`, which writes `BOM.md` and the three CSVs (table and
     CSV formatting from `tools/agent-tools/bom/bomgen.py`). Check that
-    the € totals match the sheets' subtotal rows (currently €106.07 controller, €233.25 for 10
-    slots).
+    the € totals match the sheets' subtotal rows (currently €107.17 controller, €286.36 for 10
+    slots, after the Dec 2026 review parts).
 - **Board-level BOM vs order BOM:** each board's `design.py` has `NOT_IN_ORDER_BOM` (parts at hand
   or mounting holes). `electronics/pcl_lib.py` (`MPN`, `PCBWAY_NOTES`) has the MPN map for the PCBWay assembly files.
 - **Parts at hand** (don't order):
@@ -272,7 +284,7 @@ cd electronics/controller-board && /usr/bin/python3 tools/build.py
 - **Chosen DigiKey equivalents** (examples; the sheets have all):
   - TI TCA9554PWR for the PCA9554
   - NXP PCA9548APW,118 for the TCA9548A
-  - Bel Fuse C1Q 5 for the 5 A slot fuses
+  - Bel Fuse C1Q 5 for the 5 A slot input fuse F1 (F2 is a Littelfuse NANO2 since the Dec 2026 review)
   - Nichicon UUD1V470MCL1GS 47 µF (electrolytic, not hybrid polymer: fine for input bulk)
   - Samsung CL10A475KL8NRNC 4.7 µF 35 V X5R (Murata GRM188R6YA475KE15D went out of stock, Nov 2026)
   - Taiyo Yuden UMK316BBJ106ML-T 10 µF 50 V X5R 1206 for all 10 µF caps (Samsung CL31B106KBHNNNE
@@ -528,6 +540,52 @@ measurement):
 - **Cloud container:** it doesn't persist installs (KiCad 9, the ESPHome venv). Reinstall per
   session, or ask the user about saving a setup script in a dedicated environment. The default
   environment has unrestricted network, and a dedicated one would restrict hosts.
+
+## 10a. Viability review, December 2026
+
+Review: Claude Doc https://claude.ai/artifact/F4kJjvygqQsgub7dTq9AZV (notes in the project files,
+`reviews/viability-report-2026-12-04.md`). All components were already ordered when it ran, so
+fixes reuse ordered parts where they can (resistor values swapped between refs). New parts are
+in `procurement/digikey_extra_2026-12.csv`.
+Both boards were rebuilt after the fixes (5 Dec 2026): DRC with the JLCPCB rules shows 0 errors and 0
+unconnected pads, only the usual silkscreen warnings; no via-in-pad except the LTC4162 EP.
+
+**Slot board**
+- **S-1 (fixed):** R12 10 k / R5 100 k swapped, so the bleed MOSFET stays off at power-up.
+- **S-2 (fixed, Peter: NANO2):** F2 is a Littelfuse 0451005.MRL NANO2 (300 A @ 32 VDC). The C1Q
+  (50 A @ 63 VDC) stays as F1 only.
+- **S-3 (firmware):** bleed heat. The bleed now pulses at `bleed_duty` (40 % of 10 s, about 0.9 W).
+- **S-4 (test):** no cell-temperature sensing beyond the board NTC. Bring-up: charge a warm pack
+  and check RT1 follows it.
+- **S-5 (fixed, Peter: 50 kHz + 2.2 k):** the I²C ESD diodes (about 72 pF) slow the edges, so the
+  bus runs at 50 kHz with 2.2 k arrays on the controller.
+- **S-6 (fixed, extra):** D2 SZSMF22AT1G 22 V TVS on BAT after F2.
+- **S-7 (accepted):** no TVS with a 24 V standoff clamps below the LTC4162's 36 V; the SMBJ26A stays.
+- **S-8 (partly):** the LTC4162 EP vias are tented on the bottom; `ROUTE_KEEPOUTS` keeps routed
+  tracks off them. Via plugging (JLCPCB option) is optional.
+- **S-9 (fixed, Peter: 2 × 1210 per side):** C17–C20, 10 µF 50 V X7R 1210 (Samsung CL32B106KBJNNNE).
+- **S-10 (checked):** CELLS0/CELLS1 = VCC2P5 is 5 cells (datasheet Table 5).
+- **S-11 (accepted):** a newly powered LTC4162 starts with its default limits until the next poll
+  re-writes the suspend bit (at most about 2 s). The firmware now also suspends every slot before
+  the bus turns off and boots with the interlock active. RSNSI 20 mΩ would cap it in hardware but
+  needs new resistors: not done.
+- **S-12 (fixed / checked):** design.py comments now name the parts actually bought. FDMC8327L
+  (onsemi WDFN8 3.3 × 3.3) on the TI VSON land pattern: compatible; the drain toe pads are about
+  0.2 mm shorter, which doesn't matter.
+
+**Controller**
+- **C-1 (fixed, Peter: 15 A):** F1 0297015.WXNV; the budget stays 10 A with the fan.
+- **C-2 (fixed):** soft start moved from gate-source to a gate-drain cap (C11 22 nF), R1 47 k /
+  R2 100 k swapped.
+- **C-3 (fixed):** R4/R13 10 k, R11/R16 100 k swapped (ESP32-C6 GPIO18/19 pull-ups at reset).
+- **C-4 (note):** use nylon M3 hardware near the antenna.
+- **C-5 (fixed, extra):** 5V_SLOT split into two rails, F3 + C12 for slots 1–8, F2 for 9–16.
+- **C-6 (note):** if an XT30 GND opens, the slot's current returns through the XH I²C cable. Use
+  good XT30 cables; no change.
+- **C-7 (fixed):** the firmware suspends all slots before the bus turns off; the new soft start
+  also turns off faster (no 100 ms gate RC).
+- **C-8 (no change):** ESPHome's tca9548a already deselects all channels after each transaction
+  (checked in the 2026.11.2 source).
 
 ## 11. Open items / next steps
 

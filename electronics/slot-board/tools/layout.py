@@ -23,7 +23,10 @@ PLACE = {
     # bottom-row parts kept ~4 mm below the pins so pins 9..14 can fan out
     "R3": (26.5, 37.2, 0), "R4": (29.6, 37.2, 0), "R5": (32.7, 37.2, 0), "C11": (30.4, 32.6, 0),
     # battery output, front edge
-    "F2": (44.5, 12.4, 0), "J3": (44.0, 5.4, 180),
+    "F2": (49.0, 10.0, 90), "J3": (44.0, 5.4, 180),   # F2 NANO2 (6.1 mm) upright right of J3
+    # 2026-12 review: extra 1210 bulk caps on BAT (right of C8) and VOUT (below the VOUT pour), battery TVS
+    "C17": (42.7, 16.3, 270), "C18": (46.1, 16.3, 270), "C19": (17.1, 18.4, 90), "C20": (20.6, 18.4, 90),
+    "D2": (44.2, 12.6, 0),
     # board NTC at the front edge, next to the battery contacts
     "RT1": (28.5, 3.5, 0),
     # pack ID / BMS input: pull-up, RC filter, reference, comparator
@@ -37,7 +40,7 @@ PLACE = {
     "R8": (61.0, 10.5, 90), "R9": (63.6, 10.5, 90), "R10": (66.2, 10.5, 90),
     # bleed resistors (2 x 1 W dissipation) lying flat in the right half, driver beside them
     "R11": (65.0, 27.0, 90), "R12": (68.0, 27.0, 90), "Q3": (62.0, 27.0, 0),
-    "R13": (50.5, 15.5, 0), "R14": (50.5, 21.0, 0),
+    "R13": (52.6, 15.5, 0), "R14": (52.6, 21.0, 0),
 }
 
 # screwdriver hole for the module's rear mounting screw (centred across the board;
@@ -54,11 +57,12 @@ POURS = [
     ("VIN", 2, [(2.3, 28.4), (14.9, 28.4), (14.9, 33.95), (17.25, 33.95), (17.25, 34.0), (12.4, 34.0),
                 (12.4, 31.6), (2.3, 31.6)]),
     ("CLP", 3, [(15.1, 27.6), (18.9, 27.6), (18.9, 33.75), (15.1, 33.75)]),
-    ("VOUT", 3, [(15.1, 20.9), (25.4, 20.9), (25.4, 28.05), (24.5, 28.05), (24.5, 26.45), (15.1, 26.45)]),
+    ("VOUT", 3, [(15.1, 18.9), (23.0, 18.9), (23.0, 20.9), (25.4, 20.9), (25.4, 28.05), (24.5, 28.05), (24.5, 26.45), (15.1, 26.45)]),
     ("GND", 3, [(26.65, 20.9), (28.6, 20.9), (28.6, 27.4), (27.45, 27.4), (27.45, 28.0), (26.6, 28.0)]),
     ("CSP", 3, [(28.6, 12.6), (31.6, 12.6), (31.6, 16.9), (35.4, 16.9), (35.4, 19.1), (28.6, 19.1)]),
-    ("BAT", 3, [(31.8, 10.3), (40.35, 10.3), (40.35, 10.9), (44.2, 10.9), (44.2, 14.5), (31.8, 14.5)]),
-    ("BAT_F", 3, [(42.3, 3.9), (47.6, 3.9), (47.6, 13.6), (45.2, 13.6), (45.2, 9.0), (42.3, 9.0)]),
+    ("BAT", 3, [(31.8, 10.3), (40.35, 10.3), (40.35, 10.9), (50.2, 10.9), (50.2, 15.3), (40.6, 15.3),
+                (40.6, 14.5), (31.8, 14.5)]),
+    ("BAT_F", 3, [(42.3, 3.9), (50.0, 3.9), (50.0, 9.0), (42.3, 9.0)]),
 ]
 # hand-placed copper: (net, layer, width, [points])
 FIXED_TRACKS = [
@@ -66,6 +70,9 @@ FIXED_TRACKS = [
 ]
 FIXED_VIAS = [("GND", (28.2, 23.25)), ("GND", (27.6, 26.3)), ("GND", (28.25, 26.3)),
               ("GND", (28.4, 20.6))]   # was (28.2, 20.95), on C4's pad
+# 2026-12 review: U1 pin 16 / C11 GND lost their router via in the rebuild; D2 (battery TVS) GND
+FIXED_VIAS += [("GND", (29.8, 31.3)), ("GND", (46.6, 12.6)),
+               ("BMS_FAULT", (51.5, 32.2))]   # router put it 0.31 mm from a GND track (fab rule: 0.33 mm to the hole)
 # escapes for pins that are boxed in by their neighbours, now that vias may not sit on SMD pads
 # (2026-12-04): each pin gets a short F.Cu stub to a via just outside its pad
 FIXED_TRACKS += [
@@ -111,7 +118,7 @@ LABELS = [
     ("24V IN", 10.0, 45.6, 0.8), ("24V OUT", 41.0, 45.6, 0.8),
     # J3 pin labels inside its 1.5 mm band (y 1.3-2.8)
     ("ID", 34.0, 2.05, 0.8), ("GND", 39.0, 2.05, 0.8), ("B+", 44.0, 2.05, 0.8), ("SCL SDA GND 5V", 56.2, 37.6, 0.8),
-    ("GND SW", 53.0, 6.6, 0.8), ("G GND R B", 63.5, 6.6, 0.8),
+    ("GND SW", 54.0, 6.6, 0.8), ("G GND R B", 63.5, 6.6, 0.8),
 ]
 
 
@@ -137,7 +144,8 @@ SCH_PLACE = {
     "C9": (110, 115), "C10": (120, 115), "R4": (130, 115), "R3": (225, 105), "C11": (240, 120),
     "R5": (250, 120),
     # battery
-    "F2": (300, 50), "J3": (330, 60),
+    "F2": (300, 50), "J3": (330, 60), "C17": (282, 50), "C18": (290, 50), "C19": (140, 85), "C20": (150, 85),
+    "D2": (282, 75),
     # I2C / logic
     "J2": (40, 170), "U3": (65, 175), "R6": (85, 165), "R7": (95, 165), "C12": (105, 170),
     "U2": (170, 175), "C13": (130, 175), "J4": (250, 160), "C14": (262, 165),
@@ -163,7 +171,7 @@ SCH_TEXTS = [
 # ------------------------------------------- 2026-12-04: board finish (Peter's PCB checklist) --
 # test points: 1.5 mm pads, net name under each. Four in the free area at the left (next to the
 # pack-ID circuit and above the input / VOUT pours), BAT next to the battery pour above the hole
-_TP_XY = [(3.5, 13.6), (7.0, 13.6), (3.5, 19.2), (7.0, 19.2), (42.5, 17.3)]
+_TP_XY = [(3.5, 13.6), (7.0, 13.6), (3.5, 19.2), (7.0, 19.2), (37.5, 18.6)]
 _TP_NETS = ["GND", "BMS", "VIN", "VOUT", "BAT"]   # = design.TEST_POINTS
 for _i, ((_x, _y), _n) in enumerate(zip(_TP_XY, _TP_NETS), 1):
     PLACE[f"TP{_i}"] = (_x, _y, 0)
@@ -185,4 +193,6 @@ VIA_IN_PAD_OK = {"U1.29"}    # the LTC4162's exposed pad keeps its 12 thermal vi
 # pads that had their via on the pad before 2026-12-04: they get a stub + via next to the pad
 # (C5.1, R1.2 sit at the VOUT pour; C10.1 joins VCC2P5 on F.Cu from U1 pin 8)
 FANOUT = ["U4.2", "U2.8", "U2.1", "C9.2", "C11.1", "R5.2", "R2.2", "R11.2", "U4.3", "R16.2", "U4.1", "C6.1", "R8.2", "R6.1", "Q1.3", "Q2.5"]
+# B.Cu under the LTC4162 stays one piece of GND with the exposed pad's thermal vias (review S-8)
+ROUTE_KEEPOUTS = [("B", [(24.2, 27.4), (27.8, 27.4), (27.8, 32.6), (24.2, 32.6)])]
 ROUTE_ATTEMPTS = 12          # the slot board is tight without via-in-pad: give the net promotion more tries

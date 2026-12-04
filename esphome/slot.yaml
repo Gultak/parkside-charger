@@ -141,6 +141,7 @@ parkside_slot:
     led_blue: slot${n}_led_b
     bleed_output: slot${n}_bleed # remove if R_bleed is not fitted
     bleed_resistance: 200 ohm
+    bleed_duty: 40% # 2.2 W while on, about 0.9 W average in the closed module
     mode_select: slot${n}_mode
     max_current_number: slot${n}_max_current
     nominal_capacity_number: slot${n}_nominal_capacity

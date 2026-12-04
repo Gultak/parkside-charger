@@ -98,6 +98,8 @@ class ParksideSlot : public PollingComponent, public i2c::I2CDevice {
   void set_max_charge_hours(float h) { this->max_charge_hours_ = h; }
   void set_default_max_current(float a) { this->default_max_current_ = a; }
   void set_bleed_resistance(float r) { this->bleed_r_ = r; }
+  // fraction of each 10 s period the bleed resistor is on (limits its heat in the module)
+  void set_bleed_duty(float d) { this->bleed_duty_ = d; }
 
   void set_presence_switch(binary_sensor::BinarySensor *b) { this->presence_switch_ = b; }
   // true = the pack's ID line is released (BMS fault / pack asleep / no pack)
@@ -145,6 +147,8 @@ class ParksideSlot : public PollingComponent, public i2c::I2CDevice {
   float input_power() const { return this->input_power_w_; }
   bool is_present() const { return this->present_; }
   bool is_charging() const { return this->phase_ == Phase::CHARGING; }
+  // hub: suspend the charger now (before the 24 V bus is switched off)
+  void suspend_now();
   Phase phase() const { return this->phase_; }
 
  protected:
@@ -152,6 +156,8 @@ class ParksideSlot : public PollingComponent, public i2c::I2CDevice {
   bool write16_(uint8_t reg, uint16_t val);
   bool configure_chip_();
   bool set_suspended_(bool suspend);
+  void set_bleeding_(bool on);
+  void bleed_tick_();
   bool program_charge_(float v_cell, float amps);
   SlotMode mode_() const;
   float target_cell_voltage_() const;
@@ -188,6 +194,7 @@ class ParksideSlot : public PollingComponent, public i2c::I2CDevice {
   float max_charge_hours_{10.0f};
   float default_max_current_{1.5f};
   float bleed_r_{200.0f};
+  float bleed_duty_{0.4f};
 
   binary_sensor::BinarySensor *presence_switch_{nullptr};
   binary_sensor::BinarySensor *bms_fault_{nullptr};
@@ -241,7 +248,8 @@ class ParksideSlot : public PollingComponent, public i2c::I2CDevice {
   bool bsr_pending_{false};
   float bsr_trigger_s_{0};
   bool charge_in_progress_{false};
-  bool bleeding_{false};
+  bool bleeding_{false};   // discharging to storage (bleed resistor duty-cycled)
+  bool bleed_on_{false};   // bleed output state right now
   float soc_{NAN};
   float health_pct_{NAN};
   std::string health_text_;
@@ -306,8 +314,9 @@ class ParksideCharger : public PollingComponent {
   text_sensor::TextSensor *status_ts_{nullptr};
   bool enabled_{true};
   bool overtemp_{false};
-  bool interlock_{false};
-  std::string interlock_reason_;
+  bool interlock_{true};  // fail safe: the YAML interval releases it once all inputs are fine
+  bool bus_on_{false};
+  std::string interlock_reason_{"starting up"};
   std::string last_status_;
 };
 

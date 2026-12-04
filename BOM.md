@@ -22,7 +22,7 @@ Prices are DigiKey line totals including VAT, from the sheets. DigiKey ships fre
 | 1 | ESP32-C6 module board | xyzroe | ESP32_C6_D1 | ✅ at hand |  |  | U2 |
 | 2 | Female header 1×8, 2.54 mm (ESP32 socket) | Sullins | PPTC081LFBN-RC | ✅ at hand |  |  | U2 |
 | 2 | I²C multiplexer, 8 channels, TSSOP-24 | NXP | PCA9548APW,118 | 🛒 DigiKey | 568-10297-1-ND | 3.32 | U3,U4 |
-| 8 | Resistor array 4 × 4.7 kΩ, 0603 convex | Panasonic | EXB-38V472JV | 🛒 DigiKey | Y9472CT-ND | 0.89 | RN1-RN8 |
+| 10 | Resistor array 4 × 2.2 kΩ, 0603 convex (8 + 2 spare) | Panasonic | EXB-38V222JV | 🛒 DigiKey | Y9222CT-ND | 0.64 | RN1-RN8; review Dec 2026 (S-5): 2.2 k pull-ups for 50 kHz with the ESD load; the 4.7 k EXB-38V472JV ordered first are not used |
 | 1 | 5 V regulator module, 1 A, SIP-3 | TRACO Power | TSR 1-2450 | 🛒 DigiKey | 1951-2747-ND | 6.85 | U1 |
 | 1 | P-MOSFET −40 V, TO-252 | Alpha & Omega | AOD4185 | 🛒 DigiKey | 785-1222-1-ND | 1.51 | Q1 |
 | 3 | N-MOSFET 60 V, SOT-23 | Diodes Inc. | 2N7002K-7 | 🛒 DigiKey | 2N7002K-7DICT-ND | 0.74 | Q2,Q3,Q4 |
@@ -30,20 +30,21 @@ Prices are DigiKey line totals including VAT, from the sheets. DigiKey ships fre
 | 1 | Zener 12 V, SOD-123 | onsemi | MMSZ5242BT1G | 🛒 DigiKey | MMSZ5242BT1GOSCT-ND | 0.18 | D2 |
 | 1 | Diode, SOD-123 | onsemi | MMSD4148T1G | 🛒 DigiKey | MMSD4148T1GOSCT-ND | 0.16 | D3 |
 | 1 | Mini blade fuse holder, PCB | Keystone | 3568 | 🛒 DigiKey | 36-3568-ND | 1.65 | F1 |
-| 3 | Mini blade fuse 10 A (1 + 2 spare) | Littelfuse | 0297010.WXNV | 🛒 DigiKey | F2561-ND | 1.29 | F1 |
-| 1 | PTC fuse 0.5 A, 1206 | Littelfuse | NANOSMDC050F/13.2-2 | 🛒 DigiKey | NANOSMDC050F/13.2-2CT-ND | 0.66 | F2 |
+| 3 | Mini blade fuse 15 A (1 + 2 spare) | Littelfuse | 0297015.WXNV | 🛒 DigiKey | F992-ND | 1.33 | F1; review Dec 2026 (C-1): 15 A; the 10 A 0297010.WXNV ordered first ran at 95 % of the 10 A budget |
+| 2 | PTC fuse 0.5 A, 1206 | Littelfuse | NANOSMDC050F/13.2-2 | 🛒 DigiKey | NANOSMDC050F/13.2-2CT-ND | 1.32 | F2,F3; review Dec 2026: slot 5 V split in two rails (F3: slots 1-8, F2: slots 9-16) |
 | 1 | Buzzer 12 mm, 5 V, active | Same Sky | CMI-1275-05TH | 🛒 DigiKey | 2223-CMI-1275-05TH-ND | 1.51 | BZ1 |
 | 1 | Capacitor 47 µF 35 V, aluminium electrolytic, 6.3 × 7.7 mm | Nichicon | UUD1V470MCL1GS | 🛒 DigiKey | 493-2287-1-ND | 0.63 | C1; electrolytic instead of hybrid polymer: fine (input bulk / damping) |
 | 1 | Capacitor 1 µF 50 V X7R, 1206 | NIC Components | NMC1206X7R105K50TRPLPF | 🛒 DigiKey | 4988-NMC1206X7R105K50TRPLPFCT-ND | 0.43 | C2 |
-| 1 | Capacitor 10 µF 50 V X5R, 1206 | Taiyo Yuden | UMK316BBJ106ML-T | 🛒 DigiKey | 587-3248-1-ND | 0.39 | C5; X5R instead of X7R (no 10 µF 50 V X7R 1206 from a major maker in stock at DigiKey, Nov 2026): fine, rated to 85 °C |
-| 2 | Capacitor 22 µF 10 V X7R, 1206 | Samsung | CL31B226KPHNNNE | 🛒 DigiKey | 1276-2769-1-ND | 1.08 | C6,C7 |
+| 1 | Capacitor 10 µF 50 V X5R, 1206 | Taiyo Yuden | UMK316BBJ106ML-T | 🛒 DigiKey | 587-3248-1-ND | 0.39 | C5; X5R instead of X7R (no 10 µF 50 V X7R 1206 from a major maker in stock at DigiKey, Nov 2026); slot boards add 4 × 10 µF X7R 1210 for the DC-bias loss (review S-9) |
+| 3 | Capacitor 22 µF 10 V X7R, 1206 | Samsung | CL31B226KPHNNNE | 🛒 DigiKey | 1276-2769-1-ND | 1.62 | C6,C7,C12 |
+| 1 | Capacitor 22 nF 50 V X7R, 0603 | Samsung | CL10B223KB8NNNC | 🛒 DigiKey | 1276-1104-1-ND | 0.11 | C11; review Dec 2026: Q1 soft start via a gate-drain capacitor |
 | 5 | Capacitor 100 nF 50 V X7R, 0603 | Murata | GRT188R71H104KE13D | 🛒 DigiKey | 490-GRT188R71H104KE13DCT-ND | 1.54 | C3,C4,C8,C9,C10 |
 | 1 | NTC 10 kΩ B3380, 0603 (enclosure temperature) | Murata | NCP18XH103F03RB | 🛒 DigiKey | 490-4800-1-ND | 0.20 | RT1 |
-| 6 | Resistor 100 kΩ 1%, 0603 | KOA Speer | RK73H1JTTD1003F | 🛒 DigiKey | 2019-RK73H1JTTD1003FCT-ND | 0.66 | R1,R4,R5,R7,R13,R15 |
-| 5 | Resistor 10 kΩ 1%, 0603 | Panasonic | ERJ-3EKF1002V | 🛒 DigiKey | P10.0KHCT-ND | 0.55 | R6,R8,R11,R16,R18 |
+| 6 | Resistor 100 kΩ 1%, 0603 | KOA Speer | RK73H1JTTD1003F | 🛒 DigiKey | 2019-RK73H1JTTD1003FCT-ND | 0.66 | R2,R5,R7,R11,R15,R16 |
+| 5 | Resistor 10 kΩ 1%, 0603 | Panasonic | ERJ-3EKF1002V | 🛒 DigiKey | P10.0KHCT-ND | 0.55 | R4,R6,R8,R13,R18 |
 | 2 | Resistor 4.7 kΩ 1%, 0603 | Vishay | CRCW06034K70FKEA | 🛒 DigiKey | 541-4.70KHCT-ND | 0.22 | R9,R10 |
 | 3 | Resistor 100 Ω 1%, 0603 | KOA Speer | RK73H1JTTD1000F | 🛒 DigiKey | 2019-RK73H1JTTD1000FCT-ND | 0.33 | R3,R12,R14 |
-| 1 | Resistor 47 kΩ 1%, 0603 | Panasonic | ERJ-3EKF4702V | 🛒 DigiKey | P47.0KHCT-ND | 0.11 | R2 |
+| 1 | Resistor 47 kΩ 1%, 0603 | Panasonic | ERJ-3EKF4702V | 🛒 DigiKey | P47.0KHCT-ND | 0.11 | R1 |
 | 1 | Resistor 330 Ω 1%, 0603 | Panasonic | ERJ-3EKF3300V | 🛒 DigiKey | P330HCT-ND | 0.11 | R17 |
 | 16 | JST-XH header 4-pin, vertical | JST | B4B-XH-A(LF)(SN) | 🛒 DigiKey | 455-B4B-XH-A-ND | 2.52 | J101-J116 |
 | 1 | 4-pin PC fan header | Molex | 0470531000 | 🛒 DigiKey | WM4330-ND | 0.55 | J7 |
@@ -76,7 +77,7 @@ Prices are DigiKey line totals including VAT, from the sheets. DigiKey ships fre
 | 1 | Steel or aluminium sheet, 0.5–1 mm | generic | – | ✅ at hand |  |  |  |
 | – | Filament PETG / PETG V-0 | generic | – | ✅ at hand |  |  |  |
 
-DigiKey total: **€106.07**
+DigiKey total: **€107.17**
 
 ## 10 charger slots
 
@@ -94,16 +95,19 @@ DigiKey total: **€106.07**
 | 10 | ESD protection, SOT-23 | Nexperia | PESD5V2S2UT-QR | 🛒 DigiKey | 1727-PESD5V2S2UT-QRCT-ND | 3.06 | U3 |
 | 10 | N-MOSFET 60 V, SOT-23 | Diodes Inc. | 2N7002K-7 | 🛒 DigiKey | 2N7002K-7DICT-ND | 1.51 | Q3 |
 | 10 | TVS 26 V, SMB | Vishay | SMB10J26A-E3/52 | 🛒 DigiKey | 112-SMB10J26A-E3/52CT-ND | 7.26 | D1 |
-| 30 | Fuse 5 A fast, 1206 (20 + 10 spare) | Bel Fuse | C1Q 5 | 🛒 DigiKey | 5923-C1Q5CT-ND | 11.21 | F1,F2 |
+| 30 | Fuse 5 A fast, 1206 (10 + 20 spare, already ordered) | Bel Fuse | C1Q 5 | 🛒 DigiKey | 5923-C1Q5CT-ND | 11.21 | F1; review Dec 2026 (S-2): only F1 now; F2 (battery side) is a NANO2 |
+| 12 | Fuse 5 A very fast, NANO2 451 (10 + 2 spare) | Littelfuse | 0451005.MRL | 🛒 DigiKey | F2587CT-ND | 27.20 | F2; review Dec 2026 (S-2): battery-side fuse needs a high DC breaking rating (300 A @ 32 VDC) |
 | 20 | Resistor 100 Ω 2 W, axial | Vishay | PR02000201000JR500 | 🛒 DigiKey | 56-PR02000201000JR500CT-ND | 5.68 | R13,R14 |
 | 10 | Capacitor 47 µF 35 V, aluminium electrolytic, 6.3 × 7.7 mm | Nichicon | UUD1V470MCL1GS | 🛒 DigiKey | 493-2287-1-ND | 3.95 | C1; electrolytic instead of hybrid polymer: fine (input bulk / damping) |
-| 40 | Capacitor 10 µF 50 V X5R, 1206 | Taiyo Yuden | UMK316BBJ106ML-T | 🛒 DigiKey | 587-3248-1-ND | 9.25 | C3,C4,C7,C8; X5R instead of X7R (no 10 µF 50 V X7R 1206 from a major maker in stock at DigiKey, Nov 2026): fine, rated to 85 °C |
+| 40 | Capacitor 10 µF 50 V X5R, 1206 | Taiyo Yuden | UMK316BBJ106ML-T | 🛒 DigiKey | 587-3248-1-ND | 9.25 | C3,C4,C7,C8; X5R instead of X7R (no 10 µF 50 V X7R 1206 from a major maker in stock at DigiKey, Nov 2026); slot boards add 4 × 10 µF X7R 1210 for the DC-bias loss (review S-9) |
+| 50 | Capacitor 10 µF 50 V X7R, 1210 (40 + 10 spare) | Samsung | CL32B106KBJNNNE | 🛒 DigiKey | 1276-3387-1-ND | 19.48 | C17,C18,C19,C20; review Dec 2026 (S-9): keeps >= 10 µF at BAT and VOUT under DC bias |
+| 12 | TVS 22 V unidirectional, SOD-123FL (10 + 2 spare) | Littelfuse | SZSMF22AT1G | 🛒 DigiKey | 18-SZSMF22AT1GCT-ND | 6.43 | D2; review Dec 2026: battery-side TVS (optional extra) |
 | 60 | Capacitor 100 nF 50 V X7R, 0603 | Murata | GRT188R71H104KE13D | 🛒 DigiKey | 490-GRT188R71H104KE13DCT-ND | 7.65 | C2,C5,C11,C13,C14,C16 |
 | 30 | Capacitor 4.7 µF 35 V X5R, 0603 | Samsung | CL10A475KL8NRNC | 🛒 DigiKey | 1276-6794-1-ND | 9.96 | C9,C12,C15; X5R 35 V instead of X7R 10 V: fine (less DC-bias loss, rated to 85 °C) |
 | 10 | Capacitor 1 µF 10 V X7R, 0603 | Samsung | CL10B105KP8NNNC | 🛒 DigiKey | 1276-1946-1-ND | 0.44 | C10 |
 | 10 | Capacitor 22 nF 50 V X7R, 0603 | Samsung | CL10B223KB8NNNC | 🛒 DigiKey | 1276-1104-1-ND | 0.39 | C6 |
-| 30 | Resistor 10 kΩ 1%, 0603 | Panasonic | ERJ-3EKF1002V | 🛒 DigiKey | P10.0KHCT-ND | 0.95 | R5,R15,R17 |
-| 30 | Resistor 100 kΩ 1%, 0603 | KOA Speer | RK73H1JTTD1003F | 🛒 DigiKey | 2019-RK73H1JTTD1003FCT-ND | 0.65 | R12,R16,R18 |
+| 30 | Resistor 10 kΩ 1%, 0603 | Panasonic | ERJ-3EKF1002V | 🛒 DigiKey | P10.0KHCT-ND | 0.95 | R12,R15,R17 |
+| 30 | Resistor 100 kΩ 1%, 0603 | KOA Speer | RK73H1JTTD1003F | 🛒 DigiKey | 2019-RK73H1JTTD1003FCT-ND | 0.65 | R5,R16,R18 |
 | 30 | Resistor 100 Ω 1%, 0603 | KOA Speer | RK73H1JTTD1000F | 🛒 DigiKey | 2019-RK73H1JTTD1000FCT-ND | 0.65 | R6,R7,R11 |
 | 20 | Resistor 270 Ω 1%, 0603 | Yageo | RC0603FR-07270RL | 🛒 DigiKey | 311-270HRCT-ND | 0.54 | R9,R10 |
 | 10 | Resistor 560 Ω 1%, 0603 | Yageo | RC0603FR-07560RL | 🛒 DigiKey | 311-560HRCT-ND | 0.31 | R8 |
@@ -127,4 +131,4 @@ DigiKey total: **€106.07**
 | 10 | Wood screw 4 × 25, countersunk | generic | – | ✅ at hand |  |  |  |
 | 10 | Wood screw 4 × 25, pan head | generic | – | ✅ at hand |  |  |  |
 
-DigiKey total: **€233.25** for 10 slots (€23.32 per slot)
+DigiKey total: **€286.36** for 10 slots (€28.64 per slot)

@@ -141,6 +141,7 @@ struct Rig {
     }
     for (auto &s : slots) s->setup();
     hub.setup();
+    hub.set_interlock(false);  // the YAML interval releases the boot interlock once HA etc. are fine
   }
   void insert(int k, float soc_, float cap = 4.0f, float r = 0.025f, float temp = 22) {
     chips[k]->pack = {true, cap, soc_, r, temp};
@@ -156,6 +157,7 @@ struct Rig {
       g_millis += 2000;
       g_sim_hours += 2.0 / 3600;
       for (auto &c : chips) c->step(2);
+      for (auto &f : sim_intervals()) f();
       for (auto &s : slots) s->update();
       hub.update();
       max_total_seen = std::fmax(max_total_seen, total_i());

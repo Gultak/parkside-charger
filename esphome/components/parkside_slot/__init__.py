@@ -55,6 +55,7 @@ CONF_BALANCE_TAIL = "balance_tail"
 CONF_BALANCE_CURRENT = "balance_current"
 CONF_BLEED_OUTPUT = "bleed_output"
 CONF_BLEED_RESISTANCE = "bleed_resistance"
+CONF_BLEED_DUTY = "bleed_duty"
 CONF_LED_RED = "led_red"
 CONF_LED_GREEN = "led_green"
 CONF_LED_BLUE = "led_blue"
@@ -185,6 +186,8 @@ CONFIG_SCHEMA = (
             cv.Optional(CONF_BALANCE_CURRENT, default="0.2A"): cv.All(cv.current, cv.Range(min=0.1, max=1.0)),
             cv.Optional(CONF_BLEED_OUTPUT): cv.use_id(output.BinaryOutput),
             cv.Optional(CONF_BLEED_RESISTANCE, default=200): cv.resistance,
+            # share of each 10 s period the bleed resistor is on (heat in the printed module)
+            cv.Optional(CONF_BLEED_DUTY, default="40%"): cv.percentage,
             cv.Optional(CONF_LED_RED): cv.use_id(output.BinaryOutput),
             cv.Optional(CONF_LED_GREEN): cv.use_id(output.BinaryOutput),
             cv.Optional(CONF_LED_BLUE): cv.use_id(output.BinaryOutput),
@@ -234,6 +237,7 @@ async def to_code(config):
         )
     )
     cg.add(var.set_bleed_resistance(config[CONF_BLEED_RESISTANCE]))
+    cg.add(var.set_bleed_duty(config[CONF_BLEED_DUTY]))
 
     if CONF_PRESENCE_SWITCH in config:
         cg.add(var.set_presence_switch(await cg.get_variable(config[CONF_PRESENCE_SWITCH])))

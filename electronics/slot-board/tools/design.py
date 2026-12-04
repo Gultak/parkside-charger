@@ -23,16 +23,16 @@ PARTS = {
            "Connector_AMASS:AMASS_XT30PW-F_1x02_P2.50mm_Horizontal",
            {"1": "GND", "2": "+24V"}, "Amass XT30PW-F (female, right angle): 24 V on to the next slot"),
     "F1": ("5A fast", "Device:Fuse", "Fuse:Fuse_1206_3216Metric",
-           {"1": "+24V", "2": "VIN"}, "Littelfuse 0466005.NR (1206, 5 A, very fast)"),
+           {"1": "+24V", "2": "VIN"}, "Bel Fuse C1Q 5 (1206, 5 A fast; 24 V bus side, the PSU limits the fault current)"),
     "D1": ("SMBJ26A", "Device:D_Zener", "Diode_SMD:D_SMB",
-           {"1": "VIN", "2": "GND"}, "TVS 26 V unidirectional (K = pin 1)"),
+           {"1": "VIN", "2": "GND"}, "TVS 26 V unidirectional (K = pin 1); bought: Vishay SMB10J26A-E3/52"),
     "C1": ("47u 35V", "Device:C_Polarized", "Capacitor_SMD:CP_Elec_6.3x7.7",
            {"1": "VIN", "2": "GND"}, "Aluminium-polymer/electrolytic, low-Q damping for hot plug"),
     "C2": ("100n 50V", "Device:C", "Capacitor_SMD:C_0603_1608Metric",
            {"1": "VIN", "2": "GND"}, "X7R"),
     "Q1": ("FDMC8327L", "pcl:NMOS_Power33", "Package_SON:VSON-8_3.3x3.3mm_P0.65mm_NexFET",
            {"1": "VIN", "2": "VIN", "3": "VIN", "4": "INFET", "5": "CLP"},
-           "INFET, 40 V logic-level N-MOSFET (Power33). Check land pattern vs. part"),
+           "INFET, 40 V logic-level N-MOSFET (Power33). onsemi land pattern checked against this TI VSON footprint (Dec 2026): compatible"),
     "R1": ("10m 1%", "Device:R", "Resistor_SMD:R_2512_6332Metric",
            {"1": "CLP", "2": "VOUT"}, "RSNSI, 1 W current sense"),
     # ------------------------------------------------------------- charger --
@@ -58,6 +58,22 @@ PARTS = {
            {"1": "CSP", "2": "BAT"}, "RSNSB, 1 W current sense"),
     "C7": ("10u 50V", "Device:C", "Capacitor_SMD:C_1206_3216Metric",
            {"1": "BAT", "2": "GND"}, "X5R 50 V, BATSENS+ bypass"),
+    # Review S-9 (Dec 2026): the 1206 X5R parts keep only ~2 uF each at 21-24 V, so the LTC4162's
+    # 10 uF minimum (at BATSENS+, under DC bias) needs more: 2 x 10 uF 50 V X7R 1210 (~4.5 uF each at
+    # 21 V) on BAT and on VOUT, about 13 uF per side in total
+    "C17": ("10u 50V X7R", "Device:C", "Capacitor_SMD:C_1210_3225Metric",
+            {"1": "BAT", "2": "GND"}, "X7R 50 V 1210, BAT bulk"),
+    "C18": ("10u 50V X7R", "Device:C", "Capacitor_SMD:C_1210_3225Metric",
+            {"1": "BAT", "2": "GND"}, "X7R 50 V 1210, BAT bulk"),
+    "C19": ("10u 50V X7R", "Device:C", "Capacitor_SMD:C_1210_3225Metric",
+            {"1": "VOUT", "2": "GND"}, "X7R 50 V 1210, VOUT bulk"),
+    "C20": ("10u 50V X7R", "Device:C", "Capacitor_SMD:C_1210_3225Metric",
+            {"1": "VOUT", "2": "GND"}, "X7R 50 V 1210, VOUT bulk"),
+    # Review S-6: TVS on the battery side (BAT, CSP, CSN, BATSENS+ are 36 V abs max; hot plug onto
+    # ceramics through spade contacts). 22 V standoff > 21 V pack, 35.5 V clamp. After F2, so a
+    # shorted TVS opens the fuse instead of shorting the pack.
+    "D2": ("SMF22A", "Device:D_Zener", "Diode_SMD:D_SOD-123F",
+           {"1": "BAT", "2": "GND"}, "Littelfuse SZSMF22AT1G (SMF22A, AEC-Q101), TVS 22 V unidirectional, SOD-123FL (K = pin 1)"),
     "C8": ("10u 50V", "Device:C", "Capacitor_SMD:C_1206_3216Metric",
            {"1": "BAT", "2": "GND"}, "X5R 50 V, battery-side bulk"),
     "Q2": ("FDMC8327L", "pcl:NMOS_Power33", "Package_SON:VSON-8_3.3x3.3mm_P0.65mm_NexFET",
@@ -73,11 +89,13 @@ PARTS = {
            {"1": "NTCBIAS", "2": "NTC"}, "NTC bias, low TC (25 ppm)"),
     "C11": ("100n", "Device:C", "Capacitor_SMD:C_0603_1608Metric",
             {"1": "+5V", "2": "GND"}, "DVCC bypass"),
-    "R5": ("10k", "Device:R", "Resistor_SMD:R_0603_1608Metric",
-           {"1": "+5V", "2": "ALERT"}, "SMBALERT pull-up"),
+    "R5": ("100k", "Device:R", "Resistor_SMD:R_0603_1608Metric",
+           {"1": "+5V", "2": "ALERT"}, "SMBALERT pull-up (100 k, was 10 k: frees the 10 k for R12)"),
     # ------------------------------------------------------------- battery --
-    "F2": ("5A fast", "Device:Fuse", "Fuse:Fuse_1206_3216Metric",
-           {"1": "BAT", "2": "BAT_F"}, "Littelfuse 0466005.NR - mandatory, battery side"),
+    # Review S-2 (Dec 2026): a 5S pack can push 100-200 A into a short; the 1206 C1Q only breaks 50 A.
+    # NANO2 451: 5 A very fast, 300 A at 32 VDC breaking
+    "F2": ("5A NANO2", "Device:Fuse", "Fuse:Fuse_Littelfuse-NANO2-451_453",
+           {"1": "BAT", "2": "BAT_F"}, "Littelfuse 0451005.MRL (NANO2, 5 A very fast, 300 A @ 32 VDC) - mandatory, battery side"),
     "J3": ("BATTERY", "Connector:Screw_Terminal_01x03",
            "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-3_1x03_P5.00mm_Horizontal",
            {"1": "BAT_F", "2": "GND", "3": "BMS"},
@@ -103,8 +121,8 @@ PARTS = {
     # ---------------------------------------------------------- I2C / logic --
     "J2": ("I2C", "Connector_Generic:Conn_01x04", "Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical",
            {"1": "+5V", "2": "GND", "3": "SDA_IN", "4": "SCL_IN"}, "JST B4B-XH-A: 5V, GND, SDA, SCL"),
-    "U3": ("PESD5V0S2UT", "pcl:ESD_2CH", "Package_TO_SOT_SMD:SOT-23",
-           {"1": "SDA_IN", "2": "SCL_IN", "3": "GND"}, "Nexperia PESD5V0S2UT"),
+    "U3": ("PESD5V2S2UT", "pcl:ESD_2CH", "Package_TO_SOT_SMD:SOT-23",
+           {"1": "SDA_IN", "2": "SCL_IN", "3": "GND"}, "Nexperia PESD5V2S2UT-QR (about 72 pF per line at 5 V)"),
     "R6": ("100", "Device:R", "Resistor_SMD:R_0603_1608Metric", {"1": "SDA_IN", "2": "SDA"}, ""),
     "R7": ("100", "Device:R", "Resistor_SMD:R_0603_1608Metric", {"1": "SCL_IN", "2": "SCL"}, ""),
     "C12": ("4u7 10V", "Device:C", "Capacitor_SMD:C_0603_1608Metric",
@@ -125,7 +143,9 @@ PARTS = {
            "2.54 mm pin header in the LED's lead order (Inolux INL-5TB4URGB25: 1 B, 2 R, 3 common cathode, 4 G): a straight 4-pin Dupont cable"),
     # ---------------------------------------------------------------- bleed --
     "R11": ("100", "Device:R", "Resistor_SMD:R_0603_1608Metric", {"1": "IO4", "2": "BLEED_G"}, ""),
-    "R12": ("100k", "Device:R", "Resistor_SMD:R_0603_1608Metric", {"1": "BLEED_G", "2": "GND"}, ""),
+    # 10 k (review S-1): the TCA9554's internal 100 k pull-up holds IO4 high while it is an input
+    # (power-up, I2C lost); 100 k here gave 2.5 V on the gate, 10 k gives 0.45 V (Vth >= 1 V)
+    "R12": ("10k", "Device:R", "Resistor_SMD:R_0603_1608Metric", {"1": "BLEED_G", "2": "GND"}, ""),
     "Q3": ("2N7002K", "Transistor_FET:Q_NMOS_GSD", "Package_TO_SOT_SMD:SOT-23",
            {"1": "BLEED_G", "2": "GND", "3": "BLEED_D"}, "60 V, 0.3 A"),
     "R13": ("100 2W", "Device:R", "Resistor_THT:R_Axial_DIN0414_L11.9mm_D4.5mm_P15.24mm_Horizontal",

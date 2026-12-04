@@ -61,8 +61,9 @@ Plus:
 - **No trickle or float charge.** Each charge ends at C/20 (CV phase). The charger is then
   suspended and restarts only when the rested voltage falls 40 mV/cell below the target.
 - **Bleed-down:** if a pack is more than 50 mV/cell above the target (a full pack in Storage mode,
-  or the Auto timer expiring), the slot switches in its 200 Ω bleed resistor (about 0.1 A) until
-  it reaches the target.
+  or the Auto timer expiring), the slot switches in its 200 Ω bleed resistor (about 0.1 A, 2.2 W) until
+  it reaches the target. It pulses it with `bleed_duty` (default 40 % of a 10 s period, about
+  0.9 W average) so the closed PETG module doesn't heat up; 1 Ah then takes about 25 h.
 - **Balancing charge.** The pack balances its five cells itself, with small transistor + resistor
   bleeders controlled by its microcontroller (Julian Ilett's teardown). They can only keep up
   near full and at low current, at the end of a charge. A pack that only ever sees 3.85–4.10 V and
@@ -118,6 +119,9 @@ overrides the "Charging enabled" switch and releases by itself once everything i
 | C | Home Assistant not connected for the grace period | "Safety: Home Assistant grace period", 120 s |
 
 - After a boot nothing charges until Home Assistant has connected and sent the room temperature.
+  The interlock starts active ("starting up"), so the bus stays off until the first check passes.
+- Before the bus switches off (interlock or the enable switch), every slot's charger is
+  suspended first, so no LTC4162 sees its input vanish mid-charge.
 - **"Safety: allow charging without Home Assistant"** (off by default) skips C and the
   room-temperature-unknown check, e.g. while Home Assistant is down for maintenance. The
   enclosure check stays.
@@ -205,6 +209,10 @@ action:
 ```
 
 ## Bring-up checklist
+
+The slot I²C bus runs at **50 kHz** (`frequency: 50kHz` in `parkside-charger.yaml`): with 2.2 k
+pull-ups and the slot boards' ESD diodes (about 72 pF each) the rise time stays inside the I²C
+limit even on long chains.
 
 1. Controller board only, no slots: the `i2c scan` must show 0x70 and 0x71, and *Enclosure
    temperature* should read about room temperature. *PSU voltage* should read about 24.5 V. *Slot bus voltage* should read 0 V, then about
