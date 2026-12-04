@@ -159,8 +159,8 @@ cd electronics/controller-board && /usr/bin/python3 tools/build.py
   inner-layer rules for 4 layers), which matches both boards. Label positions in `layout.py` were
   moved to fit the bigger text (slot: J3 pin labels, top URL now two lines above the 24 V fuse;
   controller: S9-S16, one "+V"/"-V" over each J1 pin, EXP label). The ESP32 socket footprint's
-  pin names in `pcl_lib.py` are 1.0 mm too. Peter was asked (2026-12-04) whether 1.0 mm text
-  everywhere is wanted; the build follows that until he says otherwise.
+  pin names in `pcl_lib.py` are 1.0 mm too. Peter confirmed (2026-12-04): 1.0 mm text everywhere,
+  references that don't fit go to F.Fab.
 
 ### Board facts
 
