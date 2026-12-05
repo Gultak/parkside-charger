@@ -555,6 +555,11 @@ unconnected pads, only the usual silkscreen warnings; no via-in-pad except the L
   across pins 27/28 → 23/24, SW between its pads into L1 directly behind it. C4 moved onto the VOUT
   pour by C19/C20, C6 left of L1. BOOST and INTVCC are FIXED_TRACKS in `layout.py` (BOOST hops under
   the VOUT pour on B.Cu); the router could not reach pin 1 through the pour.
+  Later the same day (Peter): Q2 turned 90° right and moved next to U1 (gate straight to pin 22),
+  L1 turned 90° right (lies across, CSP pad next to R2), no tracks under L1 (router keepout).
+  R2, C7, C8, C17, C18 and TP5 moved right to make room. Sense lines, Q2's gate, drain and
+  sources are FIXED_TRACKS; NTC (In2) and VCC2P5 (In1) cross under U1 as short inner-layer hops
+  (kicadgen now accepts "In1"/"In2" fixed tracks).
 - **S-1 (fixed):** R12 10 k / R5 100 k swapped, so the bleed MOSFET stays off at power-up.
 - **S-2 (fixed, Peter: NANO2):** F2 is a Littelfuse 0451005.MRL NANO2 (300 A @ 32 VDC). The C1Q
   (50 A @ 63 VDC) stays as F1 only.

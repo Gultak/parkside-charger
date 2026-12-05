@@ -67,11 +67,18 @@ so it isn't worth the risk.
 The layout follows the LTC4162 datasheet's *PCB Layout Considerations*:
 - **Hot loop as in the datasheet's Fig. 12/13 (p. 35):** the VOUT bypass capacitor C3 sits directly
   at the package's top edge across pins 27/28 (VOUT) and 23/24 (PGND), on the top layer. SW (pins
-  25/26) leaves between C3's pads as a 0.75 mm track straight into L1, which sits directly behind C3.
+  25/26) leaves between C3's pads as a 0.75 mm track straight into L1, which sits directly behind C3,
+  lying across with its SW pad over the SW track and its CSP pad next to the sense resistor R2.
   C3's PGND end has two vias to the planes right beside its pad. The second VOUT capacitor C4 sits
   on the VOUT pour next to C19/C20.
+- **No tracks under L1** on any outer layer (router keepout over its body).
 - The BOOST capacitor C6 sits left of L1's SW pad. Its BOOST end reaches pin 1 through two vias
   and a short B.Cu hop under the VOUT pour; INTVCC (pin 2) goes straight to C9.
+- The BATFET Q2 sits right next to U1, turned so its gate faces pin 22 (one straight track). The
+  charge-current sense lines (pins 19–21) drop to B.Cu between U1 and Q2 and run up the right side
+  of L1 to R2; Q2's drain gets VOUT from a via above C3 along the bottom layer just clear of L1.
+- Two short inner-layer hops under U1, between the exposed pad's thermal vias: NTC on In2 (pin 10
+  up past C3 towards RT1) and the CELLS strap VCC2P5 on In1 (pins 17/18 to pin 8).
 - **Kelvin traces:** CLP/CLN go to the RSNSI pads, and CSP/CSN/BATSENS+ go to the RSNSB pads.
 - The INTVCC, VCC2P5 and VOUTA capacitors sit next to their pins. Every GND pad has its own via
   to the planes, and the exposed pad has 12 thermal vias.
