@@ -45,7 +45,10 @@
   the **presence microswitch**: its lever pokes into the left prong pocket. Behind it, an **electronics bay** holds the slot PCB in card guides. The board's
   components face down. The printed frame has only the side walls and the plate: the bay is
   open at the bottom and at the rear, and a **clip-on U-shaped cover** closes front, bottom and
-  back (see *Cabling*). Behind the end wall there is a **45° bevel** (the contact slots go
+  back (see *Cabling*). The cover is **vented** (2.5 mm slots): cool air comes in through the floor and
+  leaves through the back face just below and above the PCB, which is the bay's hottest spot
+  (about 1.5 W per slot at 1.5 A, 3 W at 3 A; closed, the bay would run 20–40 K above the room).
+  Behind the end wall there is a **45° bevel** (the contact slots go
   through it, and the microswitch sits in a pocket in it), so the module prints **standing on
   its rear face without any support**.
 - A **5 mm RGB LED** sits in the **front face of the right edge bar**, inside the 10 mm plate

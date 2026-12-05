@@ -239,3 +239,6 @@ ROUTE_KEEPOUTS += [("B", [(24.8, 32.6), (25.9, 32.6), (25.9, 34.5), (24.8, 34.5)
                    ("B", [(27.8, 29.7), (28.6, 29.7), (29.0, 30.1), (28.6, 30.4), (27.8, 30.4)])]
 ROUTE_KEEPOUTS += [("F", _L1_KEEP), ("B", _L1_KEEP)]
 ROUTE_ATTEMPTS = 12          # the slot board is tight without via-in-pad: give the net promotion more tries
+
+# 3D: KiCad 9 ships no model for the EP 2.65 x 3.65 variant; the 3.25 one has the same 4 x 5 x 0.75 body
+MODEL_SUBST = {"U1": "${KICAD9_3DMODEL_DIR}/Package_DFN_QFN.3dshapes/QFN-28-1EP_4x5mm_P0.5mm_EP2.65x3.25mm.step"}

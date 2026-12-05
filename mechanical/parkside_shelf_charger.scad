@@ -166,6 +166,11 @@ tab_l      = 8;      // their length along Y
 hook       = 0.8;    // hook height (into the side-wall grooves)
 tab_back   = 10;     // spring tabs start this far behind the end wall (room for the side wall to flex)
 tab_root   = 2;      // the tabs' inner face flares out by this much towards the floor (stronger root)
+// Vents (2026-12-05): the charger dissipates ~1.5 W per slot at 1.5 A and ~3 W at 3 A; a closed
+// PETG bay would run some 20-40 K above ambient. Cool air in through the floor, warm air out of
+// the back face just below and above the PCB (the board itself is the ceiling of the parts side).
+cov_vents  = true;
+cov_vent_w = 2.5;    // slot width (finger-safe)
 
 /* [Controller box (controller board 112 x 64 mm, rev B)] */
 ctl_pcb  = [112, 64];
@@ -574,6 +579,18 @@ module slot_cover() {
                                   c = xt30_nose[2], zc = -pcb_z - pcb_t - xt30_gap)
             translate([x, cov_back_y() - eps, zc]) rotate([-90, 0, 0]) linear_extrude(cov_t + 2 * eps)
                 let (hb = h + cov_drop) polygon([[-w, -h], [w, -h], [w, hb - c], [w - c, hb], [-w + c, hb], [-w, hb - c]]);
+        if (cov_vents) {
+            // floor: two columns of slots along X, clear of the spring tabs and the front web
+            for (y = [cov_tab_y() + tab_l + 2 : 2 * cov_vent_w + 1 : cov_back_y() - 5], s = [-1, 1])
+                translate([s > 0 ? 2 : -w2 + 6, y, -bay_h - eps]) cube([w2 - 8, cov_vent_w, cov_t + 2 * eps]);
+            // back face: a row above the PCB, and one below it (component side) between the XT30 and I2C holes
+            for (x = [-w2 + 4 : 2 * cov_vent_w : w2 - 4 - cov_vent_w]) {
+                translate([x, cov_back_y() - eps, -pcb_z + 1.5]) cube([cov_vent_w, cov_t + 2 * eps, 5]);
+                if (min([for (n = cov_xt30_x) abs(x + cov_vent_w / 2 - n)]) > xt30_nose[0] / 2 + xt30_cl + 3
+                    && (x + cov_vent_w < cov_i2c[0] - 1.5 || x > cov_i2c[1] + 1.5))
+                    translate([x, cov_back_y() - eps, -pcb_z - pcb_t - 1 - 6]) cube([cov_vent_w, cov_t + 2 * eps, 6]);
+            }
+        }
         // closed hole for the I2C cable: thread the plug through before plugging it in
         translate([cov_i2c[0], cov_back_y() - eps, -cov_i2c[3]]) cube([cov_i2c[1] - cov_i2c[0], cov_t + 2 * eps, cov_i2c[3] - cov_i2c[2]]);
     }
