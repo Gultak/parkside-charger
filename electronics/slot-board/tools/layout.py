@@ -242,3 +242,9 @@ ROUTE_ATTEMPTS = 12          # the slot board is tight without via-in-pad: give 
 
 # 3D: KiCad 9 ships no model for the EP 2.65 x 3.65 variant; the 3.25 one has the same 4 x 5 x 0.75 body
 MODEL_SUBST = {"U1": "${KICAD9_3DMODEL_DIR}/Package_DFN_QFN.3dshapes/QFN-28-1EP_4x5mm_P0.5mm_EP2.65x3.25mm.step"}
+# silkscreen designators (Peter, 2026-12-05): test points carry their net name, so no "TPx"; every
+# other part gets a silk reference, if need be farther out or between pads under a body
+REF_FAB_ONLY = ("TP*",)
+REF_FALLBACK_R = 3.0
+# hand-placed where the search finds nothing close enough (layout coordinates, angle)
+REF_POS = {"C5": (21.4, 30.48, 0), "C9": (21.4, 25.7, 0), "D2": (44.2, 9.6, 0)}

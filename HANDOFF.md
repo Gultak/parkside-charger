@@ -147,9 +147,12 @@ cd electronics/controller-board && /usr/bin/python3 tools/build.py
     (~20 min); the net promotion converges, `ROUTE_ATTEMPTS` (slot board 12) gives it room.
 - Reference designators are placed automatically (`place_references`) next to each part where
   they overlap nothing (courtyards, labels, the part's own silkscreen). If no spot is free, the
-  reference goes to F.Fab only (assembly drawing). Since the 1.0 mm JLCPCB text minimum
-  (2026-12-04) that happens for C2, C5 and TP1 on the slot board and for J1, J7, C4, D3, R8, TP2, TP5 and 12 of the
-  J101-J116 slot connectors on the controller (those carry S1-S16 labels).
+  reference goes to F.Fab only (assembly drawing). Since 2026-12-05 (Peter: every part needs its
+  silk reference for hand assembly) kicadgen has three layout options: `REF_FAB_ONLY` (patterns
+  kept off the silk: test points on both boards, they carry their net name, and J101-J116 on the
+  controller, which carry S1-S16), `REF_FALLBACK_R` (mm; search farther out, also between pads
+  under another part's body, 0 or 90 degrees) and `REF_POS` (ref -> (x, y, angle) by hand; slot
+  board C5, C9, D2). Every other part on both boards now has a 1.0 mm silk reference.
 - **Fab rules (2026-12-04, Peter's request):** each board's `.kicad_dru` holds the JLCPCB custom
   rules from [labtroll/KiCad-DesignRules](https://github.com/labtroll/KiCad-DesignRules) (copied
   into agent-tools `drc/`, combined by `pcbtools/dru.py`) plus the thermal-spoke rule. Turned on by

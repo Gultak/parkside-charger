@@ -173,3 +173,7 @@ FANOUT = ["C3.2", "C9.2", "R13.2", "R5.1", "R11.1", "R18.1", "U3.24", "R9.1", "R
           "Q4.1", "R11.2", "RN5.3", "U4.16", "RN6.2", "RN7.1", "RN7.3", "U4.8", "RN8.1", "U4.6", "RN8.4",
           "RN8.3", "RN1.2", "RN1.3", "RN2.1", "RN2.3", "U3.10", "RN3.1", "RN3.4", "RN3.3", "U3.15", "RN4.2",
           "U3.17", "RN5.2", "U4.20", "R10.2", "R7.2", "R8.1", "R5.2", "R6.1"]
+# silkscreen designators (Peter, 2026-12-05): the slot connectors are marked S1-S16 and the test
+# points with their signal, so no "J101".."J116" / "TPx"; every other part gets a silk reference
+REF_FAB_ONLY = ("TP*", "J1??")
+REF_FALLBACK_R = 3.0

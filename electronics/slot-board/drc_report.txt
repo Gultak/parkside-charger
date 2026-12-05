@@ -1,5 +1,5 @@
 ** Drc report for slot_board.kicad_pcb **
-** Created on 2026-12-05T02:43:12+0000 **
+** Created on 2026-12-05T13:33:38+0000 **
 ** Report includes: Errors, Warnings, Exclusions **
 
 ** Found 25 DRC violations **
@@ -25,21 +25,21 @@
     @(107.0000 mm, 119.2000 mm): Pad 1 [/VOUT] of TP4 on F.Cu
 [silk_overlap]: Silkscreen overlap (Pad to Silkscreen clearance 0.1500 mm; actual 0.1400 mm)
     Rule: Pad to Silkscreen; warning
-    @(107.0000 mm, 113.6000 mm): Circle of TP2 on F.Silkscreen
-    @(107.0000 mm, 113.6000 mm): Pad 1 [/BMS] of TP2 on F.Cu
-[silk_overlap]: Silkscreen overlap (Pad to Silkscreen clearance 0.1500 mm; actual 0.1400 mm)
-    Rule: Pad to Silkscreen; warning
     @(138.2000 mm, 119.0000 mm): Circle of TP5 on F.Silkscreen
     @(138.2000 mm, 119.0000 mm): Pad 1 [/BAT] of TP5 on F.Cu
+[silk_overlap]: Silkscreen overlap (Pad to Silkscreen clearance 0.1500 mm; actual 0.1400 mm)
+    Rule: Pad to Silkscreen; warning
+    @(107.0000 mm, 113.6000 mm): Circle of TP2 on F.Silkscreen
+    @(107.0000 mm, 113.6000 mm): Pad 1 [/BMS] of TP2 on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(144.0000 mm, 100.6800 mm): Polygon of J3 on F.Silkscreen
 [silk_over_copper]: Silkscreen clipped by solder mask
     Local override; warning
     @(136.9700 mm, 150.5600 mm): Segment of J6 on F.Silkscreen
 [silk_over_copper]: Silkscreen clipped by solder mask
     Local override; warning
     @(146.0300 mm, 150.5600 mm): Segment of J6 on F.Silkscreen
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(144.0000 mm, 100.6800 mm): Polygon of J3 on F.Silkscreen
 [silk_over_copper]: Silkscreen clipped by solder mask
     Local override; warning
     @(102.7900 mm, 147.5100 mm): Segment of J1 on F.Silkscreen

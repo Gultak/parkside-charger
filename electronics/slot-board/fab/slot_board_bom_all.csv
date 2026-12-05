@@ -40,7 +40,7 @@ Qty,References,Value,Footprint,MPN / notes,Source
 1,R9,270,R_0603_1608Metric,green,DigiKey (this CSV)
 1,R10,270,R_0603_1608Metric,blue,DigiKey (this CSV)
 2,R12 R17,10k,R_0603_1608Metric,,DigiKey (this CSV)
-2,R13 R14,100 2W,R_Axial_DIN0414_L11.9mm_D4.5mm_P15.24mm_Horizontal,"metal oxide 2 W, mount 2-3 mm above the board",DigiKey (this CSV)
+2,R13 R14,100 2W,R_Axial_DIN0414_L11.9mm_D4.5mm_P15.24mm_Horizontal,"metal film 2 W (Vishay PR02), mount 2-3 mm above the board",DigiKey (this CSV)
 1,R15,10k,R_0603_1608Metric,ID pull-up,DigiKey (this CSV)
 1,R16,100k,R_0603_1608Metric,,DigiKey (this CSV)
 1,R18,100k,R_0603_1608Metric,-> 4.55 V,DigiKey (this CSV)
