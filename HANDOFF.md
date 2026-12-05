@@ -230,7 +230,9 @@ cd electronics/controller-board && /usr/bin/python3 tools/build.py
   - J6 7-pin expansion header
 - **Power path:** 15 A mini blade fuse (0297015.WXNV; the budget stays 10 A), SMBJ26A TVS,
   AOD4185 P-MOSFET bus switch (default off) with a gate-drain soft start: C11 22 nF from gate
-  to drain, R1 47 k gate pull-up, R2 100 k to the 2N7002 (about 4 ms ramp, about 4 A inrush into
+  to drain, C2 1 µF from gate to source (keeps the gate off when 24 V is hot-plugged; about 10 ms
+  turn-on delay, turn-off τ ≈ 47 ms), R1 47 k gate pull-up, R2 100 k to the 2N7002 (on-state Vgs
+  −7.7 V; about 4 ms ramp, about 4 A inrush into
   10 slots), TSR 1-2450 5 V regulator.
 - **Slot 5 V:** two 0.5 A PTCs, F3 → 5V_SLOT_A (slots 1–8, with C12 22 µF) and F2 → 5V_SLOT_B
   (slots 9–16, C7), so one shorted slot cable only drops one row.
@@ -584,15 +586,17 @@ unconnected pads, only the usual silkscreen warnings; no via-in-pad except the L
 
 **Controller**
 - **C-1 (fixed, Peter: 15 A):** F1 0297015.WXNV; the budget stays 10 A with the fan.
-- **C-2 (fixed):** soft start moved from gate-source to a gate-drain cap (C11 22 nF), R1 47 k /
-  R2 100 k swapped.
+- **C-2 (fixed):** gate-drain (Miller) cap C11 22 nF added for the soft start, R1 47 k / R2 100 k
+  swapped. C2 (1 µF gate-source) stays: without it, C11 would pull the gate on when 24 V is
+  hot-plugged.
 - **C-3 (fixed):** R4/R13 10 k, R11/R16 100 k swapped (ESP32-C6 GPIO18/19 pull-ups at reset).
 - **C-4 (note):** use nylon M3 hardware near the antenna.
 - **C-5 (fixed, extra):** 5V_SLOT split into two rails, F3 + C12 for slots 1–8, F2 for 9–16.
 - **C-6 (note):** if an XT30 GND opens, the slot's current returns through the XH I²C cable. Use
   good XT30 cables; no change.
 - **C-7 (fixed):** the firmware suspends all slots before the bus turns off; the new soft start
-  also turns off faster (no 100 ms gate RC).
+  turns off a little faster (τ = R1 × C2 ≈ 47 ms instead of 100 ms). Turning off under load (e.g.
+  an ESP reset) is safe anyway: the chargers stop drawing once the bus falls ~2–3 V.
 - **C-8 (no change):** ESPHome's tca9548a already deselects all channels after each transaction
   (checked in the 2026.11.2 source).
 
@@ -603,9 +607,10 @@ unconnected pads, only the usual silkscreen warnings; no via-in-pad except the L
   budget did nothing. The firmware now keeps JEITA off. The host sim's fake LTC4162 models this.
 - **N-S2 (fixed, firmware):** per-slot current capped at 2.0 A (LTC4162 heat in the closed bay; it folds
   back at 120–125 °C die).
+- **N-C1 (fixed, docs):** C2 (1 µF gate-source) is fitted and wanted; docs said it was removed.
 - **N-S4 (fixed, firmware):** die temperature uses the LTC4162 formula `n × 0.0215 − 264.4`.
 - **Open (Peter to decide after reading the report):** N-S1 slot NTC reads the PCB (pads for a leaded
-  NTC at the contact block?); N-C1 docs: C2 1 µF gate-source is still fitted and wanted; N-C2 measure
+  NTC at the contact block?); N-C2 measure
   Q1 at full budget.
 
 ## 11. Open items / next steps

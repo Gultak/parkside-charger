@@ -28,7 +28,8 @@
   telemetry. It also measures **battery series resistance (BSR)**, which is the main health
   metric used here.
 - It works with 1–8 cells (5 cells for X20V), takes inputs up to 35 V and charges at up to
-  3.2 A with integrated switches. JEITA temperature control is built in.
+  3.2 A with integrated switches. It has JEITA temperature control built in, which this design
+  keeps **off** (see below).
 - Its I²C address is fixed (0x68). Every slot therefore gets its own TCA9548A channel. As a side
   effect, all slot boards are identical and any I²C wiring fault stays within one slot.
 
@@ -121,8 +122,11 @@ with a good layout, so reuse the proven one. Make these choices:
 | SMBALERT | to PCA9554 IO5 (optional) | Not used by the firmware yet |
 | VOUT (PowerPath system output) | only the datasheet's minimum capacitance, no load | |
 
-Leave **JEITA** enabled. The firmware also enforces its own 5–45 °C charge window, using the
-same (board) NTC. Battery cell temperature is the pack's own job: its BMS releases the ID line on
+Keep **JEITA disabled** (the firmware clears `en_jeita`). While it is on, the LTC4162 overwrites
+`charge_current_setting` and `vcharge_setting` every 11 ms with its own JEITA registers (defaults
+3.2 A, 4.2 V/cell), so the firmware's current limit, PSU budget and storage/ready voltages would be
+ignored (datasheet Rev A p. 25). The firmware enforces its own 5–45 °C charge window instead, using
+the same (board) NTC, and caps each slot at 2.0 A (the LTC4162's heat in the closed bay). Battery cell temperature is the pack's own job: its BMS releases the ID line on
 faults, and the firmware stops charging when it does.
 
 ### 3.2 Protection
@@ -174,7 +178,7 @@ up to **16 slots**.
 |---|---|---|
 | MCU | **xyzroe ESP32-C6 D1** (ESP32-C6-MINI-1-N4, Wemos D1 form factor), plugged into **2 × 1×8 female Dupont headers** soldered into the board (holes 1.0 mm, rows 22.86 mm apart). antenna end over the board edge towards the box's front wall, USB-C towards the board centre (plug in with the lid off) | 5 V pin from the regulator. Its own 3.3 V LDO feeds the I²C side |
 | 24 V input | J1 (**JST B6P-VH**: pins 1-3 +V, 4-6 −V, the same pinout as the LOP-300 output), **15 A mini blade fuse** (0297015.WXNV), SMBJ26A, 47 µF | From the PSU: with a LOP-300 a 1:1 VH cable; with a LOP-400 (screw output) a VH plug on this end and ring lugs on the PSU end, 3 × 0.75 mm² per pole |
-| 24 V bus switch | AOD4185 P-MOSFET (−40 V/−40 A, TO-252). 12 V gate zener, 47 k gate pull-up, 2N7002 driver from **GPIO19** via 100 k, 22 nF gate-drain capacitor (C11) for the soft start (Miller ramp, about 4 ms, inrush about 4 A into 10 slots) | Default off. Switches **OUT A (J2)** and **OUT B (J3)**, vertical XT30 females (XT30UPB-F): two slot daisy chains, e.g. one per shelf row |
+| 24 V bus switch | AOD4185 P-MOSFET (−40 V/−40 A, TO-252). 12 V gate zener, 47 k gate pull-up, 2N7002 driver from **GPIO19** via 100 k, 22 nF gate-drain capacitor (C11) for the soft start (Miller ramp, about 4 ms, inrush about 4 A into 10 slots), and 1 µF gate-source (C2), which keeps the gate off when 24 V is hot-plugged and delays turn-on by about 10 ms; turn-off τ is R1 × C2 ≈ 47 ms (on-state Vgs −7.7 V) | Default off. Switches **OUT A (J2)** and **OUT B (J3)**, vertical XT30 females (XT30UPB-F): two slot daisy chains, e.g. one per shelf row |
 | 5 V | TRACO TSR 1-2450 (or RECOM R-78E5.0-1.0), 3-pin SIP, 1 A | Always on. Feeds the ESP and, via two 500 mA PTCs, the **5V_SLOT_A** (slots 1-8, F3) and **5V_SLOT_B** (slots 9-16, F2) rails, so a short in one row doesn't take down the other |
 | I²C | GPIO22 = SDA, GPIO23 = SCL, 4.7 k to 3.3 V | |
 | Muxes | 2 × TCA9548APWR: **0x70** (slots 1–8) and **0x71** (slots 9–16). VCC = 3.3 V, RESET on **GPIO4** (10 k pull-up) | Channel → slot order follows the layout; ESPHome uses the same table |
@@ -232,8 +236,8 @@ CSV copies sit next to them.
   Mount it touching the PSU case or the bus wiring. It works without software.
 - **Per-slot fuses** on both the input and the battery side.
 - **Default-off** 24 V bus switch, a software ambient limit (45 °C), the pack's BMS signal (no
-  charging while it reports a fault), the slot NTC window (5–45 °C), and the LTC4162's JEITA
-  control and timers.
+  charging while it reports a fault), the slot NTC window (5–45 °C), the LTC4162's thermal
+  fold-back (120–125 °C die) and its timers.
 - **Fault latching:** a pack that shorts, fails detection or hits the 10 h charge timeout is not
   charged again until you take it out.
 - Print the holders in **PETG or ASA**, not PLA, which softens near 55 °C. If the shelf is wood

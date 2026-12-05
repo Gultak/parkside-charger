@@ -95,7 +95,7 @@ numbers, buttons and all sensors), included once per slot with `vars: { n: <slot
 ### Charging
 
 - **max_charge_current** (*Optional*, current): The slot's default maximum charge current,
-  0.1–3.2 A. Defaults to `1.5A`. Overridden by `max_current_number`, and limited to 1C when the
+  0.1–2.0 A (the LTC4162's heat in the closed slot bay). Defaults to `1.5A`. Overridden by `max_current_number`, and limited to 1C when the
   pack's nominal capacity is known.
 - **max_charge_hours** (*Optional*, float): A charge that takes longer than this ends in *Fault*.
   Range 1–48. Defaults to `10`.

@@ -166,7 +166,7 @@ tab_l      = 8;      // their length along Y
 hook       = 0.8;    // hook height (into the side-wall grooves)
 tab_back   = 10;     // spring tabs start this far behind the end wall (room for the side wall to flex)
 tab_root   = 2;      // the tabs' inner face flares out by this much towards the floor (stronger root)
-// Vents (2026-12-05): the charger dissipates ~1.5 W per slot at 1.5 A and ~3 W at 3 A; a closed
+// Vents (2026-12-05): the charger dissipates ~1.3-1.6 W per slot at 1.5 A and ~1.8 W at the 2 A cap; a closed
 // PETG bay would run some 20-40 K above ambient. Cool air in through the floor, warm air out of
 // the back face just below and above the PCB (the board itself is the ceiling of the parts side).
 cov_vents  = true;

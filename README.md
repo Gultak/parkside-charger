@@ -12,7 +12,7 @@ verdict** for every slot to Home Assistant.
 | | |
 |---|---|
 | Slots | 1–16 printed modules, 90 mm pitch, one per battery. They **slot into each other** with a full-length sliding dovetail. Peter's setup: two rows of 7 = 14 slots (63.0 cm each, with left and right end modules) |
-| Slot board | 72 × 47.5 mm, 4 layers. LTC4162-LAD: 5S Li-ion, I²C-programmable 3.81–4.20 V/cell, 0.1–3.2 A, telemetry and battery-resistance measurement. PCA9554 for switch, LED and bleed resistor. **KiCad design + Gerbers in `electronics/slot-board/`** |
+| Slot board | 72 × 47.5 mm, 4 layers. LTC4162-LAD: 5S Li-ion, I²C-programmable 3.81–4.20 V/cell, 0.1–3.2 A (firmware caps it at 2 A), telemetry and battery-resistance measurement. PCA9554 for switch, LED and bleed resistor. **KiCad design + Gerbers in `electronics/slot-board/`** |
 | Controller board | 112 × 64 mm, 4 layers. ESP32-C6 D1 in Dupont sockets, 2 × TCA9548A (16 I²C channels), switched 24 V to two slot chains, 5 V regulator, voltage sensing, buzzer. **KiCad design + Gerbers in `electronics/controller-board/`** |
 | Wiring | 24 V **daisy-chained** slot to slot with XT30 cables (polarised and gendered: a cable can only go OUT → IN, the right way round), plus one 4-wire JST-XH I²C cable per slot to the controller. Every cable can be plugged in with the enclosures closed |
 | Power | Mean Well **LOP-300-24** open-frame PSU with a PWM fan on the lid, built into the controller box in its own mains compartment. The battery-side budget (7 A, 10 A while the fan runs) is shared across the slots |
