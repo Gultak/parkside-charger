@@ -79,7 +79,9 @@ Plus:
   charge: status *Pack BMS blocks charging*, entity `Slot n pack BMS fault`.
 - **Temperature:** charging only runs between 5 and 45 °C on the slot's NTC (next to the battery
   contacts), with 2 K hysteresis.
-  The LTC4162's own JEITA control is on as well. If the enclosure is above 45 °C (NTC on the controller board; adjustable, see the safety interlock), all
+  The LTC4162's own JEITA control is **off** on purpose: while it is on, the chip overwrites the
+  firmware's charge current and voltage every 11 ms with its JEITA defaults (3.2 A, 4.2 V/cell).
+  The firmware's 5–45 °C window replaces it. If the enclosure is above 45 °C (NTC on the controller board; adjustable, see the safety interlock), all
   charging stops and the 24 V bus switch opens.
 - **Power budget:** `max_total_current: 8A` is shared out every 2 s. "100 %" requests go first,
   then the emptiest packs. A pack in its CV phase only reserves what it actually draws plus

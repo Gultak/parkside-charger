@@ -43,7 +43,7 @@ struct FakeLTC : i2c::FakeBus {
       case 0x3B: v = (uint16_t) (vin / 1.649e-3f); break;
       case 0x3D: v = (uint16_t) (int16_t) (i * 0.01f / 1.466e-6f); break;
       case 0x3E: v = (uint16_t) (int16_t) (vpack() * i / 0.94f / vin * 0.01f / 1.466e-6f); break;
-      case 0x3F: v = (uint16_t) (12010 + 35 * 45.6f); break;
+      case 0x3F: v = (uint16_t) ((35 + 264.4f) / 0.0215f); break;  // 35 degC die (datasheet p. 45)
       case 0x40: {
         if (!pack.present) { v = 21829; break; }
         float tk = pack.temp + 273.15f, rn = 10000 * expf(3435 * (1 / tk - 1 / 298.15f));
@@ -51,7 +51,7 @@ struct FakeLTC : i2c::FakeBus {
       }
       case 0x34: v = !pack.present ? (1 << 1) : susp ? (1 << 8) : term ? (1 << 3) : (1 << 6); break;
       case 0x35: {
-        float iset = (reg[0x1A] + 1) * 0.1f;
+        float iset = (((reg[0x29] & 1) ? 31 : reg[0x1A]) + 1) * 0.1f;
         v = (!susp && i > 0) ? (i < iset - 0.05f ? 1 : 2) : 0; break;
       }
     }
@@ -72,7 +72,11 @@ struct FakeLTC : i2c::FakeBus {
     bool susp = reg[0x14] & (1 << 5);
     i = 0;
     if (pack.present && !susp && !term && vin > 20) {
-      float vt = 3.8125f + reg[0x1B] * 0.0125f, iset = (reg[0x1A] + 1) * 0.1f;
+      // With en_jeita (0x29 bit 0, on at power-up) the real chip overwrites 0x1A/0x1B every 11 ms
+      // with its JEITA registers; their region-3 defaults are 31/31 = 4.2 V/cell and 3.2 A
+      // (LTC4162-L datasheet Rev A p. 25 and 40-42).
+      bool jeita = reg[0x29] & 1;
+      float vt = 3.8125f + (jeita ? 31 : reg[0x1B]) * 0.0125f, iset = ((jeita ? 31 : reg[0x1A]) + 1) * 0.1f;
       float icv = (vt - ocv_cell(pack.soc)) / pack.r_cell;
       i = std::fmax(0, std::fmin(iset, icv));
       float iterm = reg[0x1C] * 1.466e-6f / 0.01f;

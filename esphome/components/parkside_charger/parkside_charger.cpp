@@ -84,7 +84,7 @@ bool ParksideSlot::configure_chip_() {
   float i_term = std::max(0.1f, 0.05f * (cap > 0 ? cap : 2.0f));
   ok &= this->write16_(REG_C_OVER_X_THRESHOLD, (uint16_t) (i_term * this->rsnsb_ / 1.466e-6f));
   // Terminate on C/x (not only on the CV timer) - except during a balancing tail, where
-  // the firmware ends the charge itself; keep JEITA temperature control on
+  // the firmware ends the charge itself. JEITA stays off (see set_cx_termination_).
   ok &= this->set_cx_termination_(!this->balancing_);
   // Suspend state as we believe it should be, telemetry always on
   uint16_t cfg;
@@ -195,7 +195,9 @@ float ParksideSlot::max_current_() const {
   float cap = this->nominal_capacity_();
   if (cap > 0)
     a = std::min(a, cap * 1.0f);  // never above 1C
-  return clamp(a, 0.1f, 0.032f / this->rsnsb_);
+  // at most 2 A: at 3.2 A the LTC4162 dissipates ~2.4 W and folds back at 120-125 degC die in the
+  // closed slot bay (review Dec 2026, N-S2); also never above the sense resistor's full scale
+  return clamp(a, 0.1f, std::min(MAX_CHARGE_CURRENT, 0.032f / this->rsnsb_));
 }
 
 float ParksideSlot::nominal_capacity_() const {
@@ -304,7 +306,11 @@ bool ParksideSlot::set_cx_termination_(bool on) {
   if (!this->read16_(REG_CHARGER_CONFIG_BITS, ccfg))
     return false;
   ccfg = on ? (ccfg | CCFG_EN_C_OVER_X_TERM) : (ccfg & ~CCFG_EN_C_OVER_X_TERM);
-  return this->write16_(REG_CHARGER_CONFIG_BITS, ccfg | CCFG_EN_JEITA);
+  // JEITA must be off: with en_jeita set (the power-up default) the LTC4162 overwrites
+  // charge_current_setting and vcharge_setting every 11 ms with its JEITA registers (defaults
+  // 3.2 A and 4.2 V/cell), so our current, budget and storage/ready targets would be ignored
+  // (datasheet Rev A p. 25). The temperature window is enforced here instead (t_min_/t_max_).
+  return this->write16_(REG_CHARGER_CONFIG_BITS, ccfg & ~CCFG_EN_JEITA);
 }
 
 void ParksideSlot::stop_charging_(Phase next) {
@@ -379,7 +385,7 @@ void ParksideSlot::update() {
   this->vin_ = vi * 1.649e-3f;
   this->ibat_ = (int16_t) ib * 1.466e-6f / this->rsnsb_;
   this->iin_ = (int16_t) ii * 1.466e-6f / this->rsnsi_;
-  this->die_temp_ = ((float) (int16_t) dtemp - 12010.0f) / 45.6f;
+  this->die_temp_ = (float) (int16_t) dtemp * 0.0215f - 264.4f;  // LTC4162 (not the LTC4015 formula)
   this->input_power_w_ = std::max(0.0f, this->vin_ * this->iin_);
 
   this->batt_temp_ = NAN;

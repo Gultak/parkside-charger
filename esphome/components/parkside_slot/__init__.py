@@ -161,7 +161,7 @@ CONFIG_SCHEMA = (
             cv.Optional(CONF_INPUT_SENSE_RESISTOR, default=0.010): cv.resistance,
             cv.Optional(CONF_INPUT_CURRENT_LIMIT, default="3A"): cv.current,
             cv.Optional(CONF_MAX_CHARGE_CURRENT, default="1.5A"): cv.All(
-                cv.current, cv.Range(min=0.1, max=3.2)
+                cv.current, cv.Range(min=0.1, max=2.0)
             ),
             cv.Optional(CONF_MAX_CHARGE_HOURS, default=10): cv.float_range(
                 min=1, max=48

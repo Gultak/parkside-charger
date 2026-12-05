@@ -309,7 +309,7 @@ cd electronics/controller-board && /usr/bin/python3 tools/build.py
   - `esp32-c6-devkitc-1`, esp-idf, 4 MB.
 - **Charging targets:** "ready" 92 %, "storage" 60 % (after `storage_after_days`, default 14),
   100 % on demand with a balancing tail at 4.20 V/cell (pack bleeders need a low-current tail).
-  Per-slot modes. JEITA and an NTC window of 5–45 °C on the pack.
+  Per-slot modes. An NTC window of 5–45 °C on the slot NTC (the LTC4162's JEITA is off: it would override the charge targets). Max 2.0 A per slot.
 - **Power budget:** the hub shares `max_total_current` (battery side) between slots every 2 s.
   Priority goes to slots asked to charge to 100 %, then the emptiest packs. Allocations are in
   0.1 A steps, minimum 0.3 A, and constant-voltage slots reserve only their draw + 0.3 A.
@@ -595,6 +595,18 @@ unconnected pads, only the usual silkscreen warnings; no via-in-pad except the L
   also turns off faster (no 100 ms gate RC).
 - **C-8 (no change):** ESPHome's tca9548a already deselects all channels after each transaction
   (checked in the 2026.11.2 source).
+
+**Review 2 (electrical + thermal, 5 Dec 2026)**, report in the project files
+(`reviews/viability-report-2026-12-05.md`):
+- **N-F1 (fixed, firmware):** with `en_jeita` on, the LTC4162 overwrites `charge_current_setting` and
+  `vcharge_setting` every 11 ms (datasheet p. 25), so every slot charged at 3.2 A to 4.2 V/cell and the
+  budget did nothing. The firmware now keeps JEITA off. The host sim's fake LTC4162 models this.
+- **N-S2 (fixed, firmware):** per-slot current capped at 2.0 A (LTC4162 heat in the closed bay; it folds
+  back at 120–125 °C die).
+- **N-S4 (fixed, firmware):** die temperature uses the LTC4162 formula `n × 0.0215 − 264.4`.
+- **Open (Peter to decide after reading the report):** N-S1 slot NTC reads the PCB (pads for a leaded
+  NTC at the contact block?); N-C1 docs: C2 1 µF gate-source is still fitted and wanted; N-C2 measure
+  Q1 at full budget.
 
 ## 11. Open items / next steps
 

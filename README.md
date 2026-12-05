@@ -17,7 +17,7 @@ verdict** for every slot to Home Assistant.
 | Wiring | 24 V **daisy-chained** slot to slot with XT30 cables (polarised and gendered: a cable can only go OUT → IN, the right way round), plus one 4-wire JST-XH I²C cable per slot to the controller. Every cable can be plugged in with the enclosures closed |
 | Power | Mean Well **LOP-300-24** open-frame PSU with a PWM fan on the lid, built into the controller box in its own mains compartment. The battery-side budget (7 A, 10 A while the fan runs) is shared across the slots |
 | Presence | Microswitch per slot, with the pack's BMS signal (ID contact) and voltage as a fallback |
-| Safety | Per-slot fuses on both sides, the pack's BMS signal gates charging, slot NTC window 5–45 °C plus JEITA, charge timeout, fault latching, ambient limit, default-off soft-start bus switch, **70 °C thermal cut-out in the AC line** |
+| Safety | Per-slot fuses on both sides, the pack's BMS signal gates charging, slot NTC window 5–45 °C, charge timeout, fault latching, ambient limit, default-off soft-start bus switch, **70 °C thermal cut-out in the AC line** |
 | Estimated cost | DigiKey order about €102 for the controller and power supply plus about €23 per slot (€229 for 10), with the remaining parts at hand; PCBs extra ([BOM.md](BOM.md)) |
 
 ## Contents

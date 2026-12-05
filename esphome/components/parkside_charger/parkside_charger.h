@@ -24,14 +24,15 @@ static const uint8_t REG_IIN_LIMIT_TARGET = 0x15;     // (n+1) * 500uV / RSNSI
 static const uint8_t REG_CHARGE_CURRENT_SETTING = 0x1A;  // (n+1) * 1mV / RSNSB, n = 0..31
 static const uint8_t REG_VCHARGE_SETTING = 0x1B;      // 3.8125 V + n * 12.5 mV per cell, n = 0..31
 static const uint8_t REG_C_OVER_X_THRESHOLD = 0x1C;   // in IBAT LSBs
-static const uint8_t REG_CHARGER_CONFIG_BITS = 0x29;  // b2 en_c_over_x_term, b0 en_jeita
+static const uint8_t REG_CHARGER_CONFIG_BITS = 0x29;  // b2 en_c_over_x_term, b0 en_jeita (kept off)
+static const float MAX_CHARGE_CURRENT = 2.0f;          // A per slot (LTC4162 heat in the closed bay)
 static const uint8_t REG_CHARGER_STATE = 0x34;
 static const uint8_t REG_CHARGE_STATUS = 0x35;
 static const uint8_t REG_VBAT = 0x3A;                 // 192.4 uV per cell
 static const uint8_t REG_VIN = 0x3B;                  // 1.649 mV
 static const uint8_t REG_IBAT = 0x3D;                 // signed, 1.466 uV / RSNSB
 static const uint8_t REG_IIN = 0x3E;                  // signed, 1.466 uV / RSNSI
-static const uint8_t REG_DIE_TEMP = 0x3F;             // (n - 12010) / 45.6 degC
+static const uint8_t REG_DIE_TEMP = 0x3F;             // n * 0.0215 - 264.4 degC
 static const uint8_t REG_THERMISTOR_VOLTAGE = 0x40;   // R_ntc = R_bias * n / (21829 - n)
 static const uint8_t REG_BSR = 0x41;                  // per cell: n * RSNSB / 500 ohm
 static const uint8_t REG_CHEM_CELLS = 0x43;           // b11..8 chem, b3..0 cell count (pin strapped)
