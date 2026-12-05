@@ -16,8 +16,13 @@ PLACE = {
     "J1": (5.35, 36.4, 180), "J6": (44.0, 36.4, 180), "F1": (12.2, 32.95, 0), "D1": (4.6, 27.5, 90), "C1": (11.0, 27.05, 90),
     "Q1": (17.0, 33.0, 90), "R1": (17.0, 25.5, 90),
     # LTC4162 + hot loop + LDO caps
-    "U1": (26.0, 30.0, 0), "C3": (26.0, 24.6, 0), "C4": (26.0, 21.9, 0), "C6": (24.6, 19.9, 0),
-    "L1": (27.2, 15.4, 0), "R2": (33.6, 15.4, 90), "C7": (36.9, 15.0, 270), "C8": (39.4, 15.0, 270),
+    # LTC4162-L datasheet p.35 Fig. 12/13 (Peter, 2026-12-04): the VOUT bypass cap C3 sits right at the
+    # package's short side, across VOUT pins 27/28 and PGND pins 23/24 on top copper; SW leaves between
+    # its two terminals straight into L1, which sits directly behind it
+    "U1": (26.0, 30.0, 0), "C3": (26.0, 25.6, 0), "L1": (25.9, 19.9, 90),
+    "C6": (21.4, 23.3, 90),    # BOOST cap: left of L1's SW pad (SW end on top), BOOST end towards pin 1
+    "C4": (13.6, 18.4, 90),    # second VOUT cap, next to C19/C20 on the VOUT pour
+    "R2": (33.6, 15.4, 90), "C7": (36.9, 15.0, 270), "C8": (39.4, 15.0, 270),
     "Q2": (31.5, 25.0, 0),
     "C9": (21.4, 27.4, 180), "C5": (21.4, 29.05, 180), "C2": (21.4, 31.9, 180), "C10": (22.5, 34.5, 270),
     # bottom-row parts kept ~4 mm below the pins so pins 9..14 can fan out
@@ -57,19 +62,21 @@ POURS = [
     ("VIN", 2, [(2.3, 28.4), (14.9, 28.4), (14.9, 33.95), (17.25, 33.95), (17.25, 34.0), (12.4, 34.0),
                 (12.4, 31.6), (2.3, 31.6)]),
     ("CLP", 3, [(15.1, 27.6), (18.9, 27.6), (18.9, 33.75), (15.1, 33.75)]),
-    ("VOUT", 3, [(15.1, 18.9), (23.0, 18.9), (23.0, 20.9), (25.4, 20.9), (25.4, 28.05), (24.5, 28.05), (24.5, 26.45), (15.1, 26.45)]),
-    ("GND", 3, [(26.65, 20.9), (28.6, 20.9), (28.6, 27.4), (27.45, 27.4), (27.45, 28.0), (26.6, 28.0)]),
-    ("CSP", 3, [(28.6, 12.6), (31.6, 12.6), (31.6, 16.9), (35.4, 16.9), (35.4, 19.1), (28.6, 19.1)]),
+    ("VOUT", 3, [(12.6, 18.9), (22.2, 18.9), (22.2, 24.45), (25.4, 24.45), (25.4, 28.05), (24.5, 28.05),
+                 (24.5, 26.45), (15.1, 26.45), (15.1, 21.2), (12.6, 21.2)]),
+    ("GND", 3, [(26.65, 24.45), (28.6, 24.45), (28.6, 27.4), (27.45, 27.4), (27.45, 28.0), (26.6, 28.0)]),
+    ("CSP", 3, [(24.0, 15.5), (28.6, 15.5), (28.6, 12.6), (31.6, 12.6), (31.6, 16.9), (35.4, 16.9), (35.4, 19.1),
+                (28.6, 19.1), (28.6, 18.4), (24.0, 18.4)]),
     ("BAT", 3, [(31.8, 10.3), (40.35, 10.3), (40.35, 10.9), (50.2, 10.9), (50.2, 15.3), (40.6, 15.3),
                 (40.6, 14.5), (31.8, 14.5)]),
     ("BAT_F", 3, [(42.3, 3.9), (50.0, 3.9), (50.0, 9.0), (42.3, 9.0)]),
 ]
 # hand-placed copper: (net, layer, width, [points])
 FIXED_TRACKS = [
-    ("SW", "F", 0.75, [(26.0, 27.5), (26.0, 18.0), (25.0, 17.0)]),   # SW pins 25/26 -> between C3/C4 pads -> L1
+    ("SW", "F", 0.75, [(26.0, 27.5), (26.0, 22.8)]),   # SW pins 25/26 -> between C3's pads -> L1 pad 1 (Fig. 12)
+    ("SW", "F", 0.4, [(21.4, 22.53), (24.4, 22.53)]),   # C6 (BOOST cap) SW end -> L1 pad 1
 ]
-FIXED_VIAS = [("GND", (28.2, 23.25)), ("GND", (27.6, 26.3)), ("GND", (28.25, 26.3)),
-              ("GND", (28.4, 20.6))]   # was (28.2, 20.95), on C4's pad
+FIXED_VIAS = [("GND", (28.55, 25.0)), ("GND", (28.55, 26.35))]   # C3's PGND end, right of its pad
 # 2026-12 review: U1 pin 16 / C11 GND lost their router via in the rebuild; D2 (battery TVS) GND
 FIXED_VIAS += [("GND", (29.8, 31.3)), ("GND", (46.6, 12.6)),
                ("BMS_FAULT", (51.5, 32.2))]   # router put it 0.31 mm from a GND track (fab rule: 0.33 mm to the hole)
@@ -85,15 +92,20 @@ FIXED_TRACKS += [
     ("VCC2P5", "F", 0.2, [(28.2, 30.5), (29.0, 30.5)]),
     # VIN: U1 pin 7 -> via between the pin row and C2 (below the INFET track) -> C2 pin 1
     ("VIN", "F", 0.2, [(24.0, 31.25), (23.4, 31.25), (23.1, 31.6), (22.4, 31.9)]),
+    # BOOST: the VOUT pour (C3 -> C4) lies between pin 1 and C6, so BOOST hops under it on B.Cu
+    ("BOOST", "F", 0.2, [(24.05, 28.25), (23.4, 28.25), (23.4, 27.0)]),
+    ("BOOST", "B", 0.2, [(23.4, 27.0), (23.4, 24.9), (22.6, 24.1)]),
+    ("BOOST", "F", 0.2, [(22.6, 24.1), (21.4, 24.08)]),
+    # INTVCC: U1 pin 2 -> C9 pin 1, below the BOOST via
+    ("INTVCC", "F", 0.2, [(24.05, 28.75), (23.1, 28.75), (22.17, 27.82), (22.17, 27.4)]),
 ]
 FIXED_VIAS += [("BATFET", (29.1, 27.3)), ("BATFET", (29.3, 26.0)), ("VCC2P5", (29.0, 30.5)),
-               ("VIN", (23.1, 31.6))]
+               ("VIN", (23.1, 31.6)), ("BOOST", (23.4, 27.0)), ("BOOST", (22.6, 24.1))]
 
 # explicit Kelvin / priority connections: route pad -> specific pad
 KELVIN = [
     # left pin column of U1, strictly top to bottom so every pin keeps its escape
-    ("U1", "1", "C6", "1"),    # BOOST -> 22 nF (via B.Cu)
-    ("U1", "2", "C9", "1"),    # INTVCC pin -> its 4.7 uF
+    # pins 1 (BOOST) and 2 (INTVCC) are FIXED_TRACKS above
     ("U1", "3", "C5", "1"),    # VOUTA pin -> its 100 nF
     ("U1", "4", "R1", "2"),    # CLN sense (VOUT side of RSNSI)
     ("U1", "5", "R1", "1"),    # CLP sense

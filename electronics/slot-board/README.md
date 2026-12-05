@@ -65,8 +65,13 @@ so it isn't worth the risk.
 ## Layout
 
 The layout follows the LTC4162 datasheet's *PCB Layout Considerations*:
-- The VOUT bypass capacitors C3/C4 sit directly at pins 27/28 → 23/24. SW (pins 25/26) leaves
-  between their pads straight into L1, which keeps the hot loop minimal.
+- **Hot loop as in the datasheet's Fig. 12/13 (p. 35):** the VOUT bypass capacitor C3 sits directly
+  at the package's top edge across pins 27/28 (VOUT) and 23/24 (PGND), on the top layer. SW (pins
+  25/26) leaves between C3's pads as a 0.75 mm track straight into L1, which sits directly behind C3.
+  C3's PGND end has two vias to the planes right beside its pad. The second VOUT capacitor C4 sits
+  on the VOUT pour next to C19/C20.
+- The BOOST capacitor C6 sits left of L1's SW pad. Its BOOST end reaches pin 1 through two vias
+  and a short B.Cu hop under the VOUT pour; INTVCC (pin 2) goes straight to C9.
 - **Kelvin traces:** CLP/CLN go to the RSNSI pads, and CSP/CSN/BATSENS+ go to the RSNSB pads.
 - The INTVCC, VCC2P5 and VOUTA capacitors sit next to their pins. Every GND pad has its own via
   to the planes, and the exposed pad has 12 thermal vias.

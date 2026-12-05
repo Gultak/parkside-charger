@@ -551,6 +551,10 @@ Both boards were rebuilt after the fixes (5 Dec 2026): DRC with the JLCPCB rules
 unconnected pads, only the usual silkscreen warnings; no via-in-pad except the LTC4162 EP.
 
 **Slot board**
+- **Hot loop (Peter, 5 Dec 2026):** placed as in the LTC4162 datasheet Fig. 12/13 (p. 35): C3
+  across pins 27/28 → 23/24, SW between its pads into L1 directly behind it. C4 moved onto the VOUT
+  pour by C19/C20, C6 left of L1. BOOST and INTVCC are FIXED_TRACKS in `layout.py` (BOOST hops under
+  the VOUT pour on B.Cu); the router could not reach pin 1 through the pour.
 - **S-1 (fixed):** R12 10 k / R5 100 k swapped, so the bleed MOSFET stays off at power-up.
 - **S-2 (fixed, Peter: NANO2):** F2 is a Littelfuse 0451005.MRL NANO2 (300 A @ 32 VDC). The C1Q
   (50 A @ 63 VDC) stays as F1 only.
