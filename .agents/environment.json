@@ -1,0 +1,3 @@
+{
+  "install": "git submodule update --init --recursive && bash tools/agent-tools/env/setup-kicad9.sh"
+}
