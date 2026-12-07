@@ -8,7 +8,7 @@ Item #,Designator,Qty,Manufacturer,Mfg Part #,Description / Value,Package/Footpr
 7,D1,1,Vishay,SMB10J26A-E3/52,"TVS diode 26 V unidirectional, SMB (SMBJ26A)",D_SMB,SMD,
 8,D2,1,onsemi,MMSZ5242BT1G,Zener 12 V SOD-123 (BZT52C12),D_SOD-123,SMD,
 9,D3,1,onsemi,MMSD4148T1G,Diode 1N4148W SOD-123 (1N4148W),D_SOD-123,SMD,
-10,D4,1,Lite-On,LTST-C191KRKT,LED red 631 nm 0603 (bench LED) (red),LED_0603_1608Metric,SMD,
+10,D4,1,Kingbright,APT1608EC,"LED high-efficiency red GaAsP/GaP 0603 (bench LED, matches the case LED) (red)",LED_0603_1608Metric,SMD,
 11,"F2,F3",2,Littelfuse,NANOSMDC050F/13.2-2,PTC fuse 0.5 A 1206 (0.5A PTC),Fuse_1206_3216Metric,SMD,
 12,J9,1,JST,B2B-PH-K-S(LF)(SN),JST-PH header 2-pin vertical (12V FAN IN),JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical,SMD,
 13,Q1,1,Alpha & Omega,AOD4185,P-MOSFET -40 V TO-252 (AOD4185),TO-252-2,SMD,

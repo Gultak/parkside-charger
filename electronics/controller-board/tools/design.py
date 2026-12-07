@@ -113,7 +113,7 @@ PARTS = {
     # test-bench LED (Peter, 2026-12-07): straight across J8, shares R17 with the case LED (no extra
     # resistor); with the case LED plugged in the two share the ~9 mA, without it D4 takes all of it
     "D4": ("red", "Device:LED", "LED_SMD:LED_0603_1608Metric", {"1": "GND", "2": "LED_A"},
-           "Lite-On LTST-C191KRKT, bench indicator in parallel with the power LED header J8"),
+           "Kingbright APT1608EC (GaAsP/GaP, like the Lumex case LED): bench indicator across J8"),
 }
 for i in range(1, 5):
     PARTS[f"H{i}"] = ("M3", "Mechanical:MountingHole", "MountingHole:MountingHole_3.2mm_M3", {}, "")

@@ -10,7 +10,7 @@ Qty,References,Value,Footprint,MPN / notes
 1,D1,SMBJ26A,D_SMB,TVS 26 V
 1,D2,BZT52C12,D_SOD-123,Vgs clamp 12 V
 1,D3,1N4148W,D_SOD-123,
-1,D4,red,LED_0603_1608Metric,"Lite-On LTST-C191KRKT, bench indicator in parallel with the power LED header J8"
+1,D4,red,LED_0603_1608Metric,"Kingbright APT1608EC (GaAsP/GaP, like the Lumex case LED): bench indicator across J8"
 1,F1,15A mini blade,Fuseholder_Blade_Mini_Keystone_3568,Keystone 3568 holder (20-30 A) + 15 A mini blade fuse: ~9.5 A at the 10 A budget = 63 % (review C-1)
 1,F2,0.5A PTC,Fuse_1206_3216Metric,"Littelfuse NANOSMDC050F - slot 5 V rail, slots 9-16"
 1,F3,0.5A PTC,Fuse_1206_3216Metric,"Littelfuse NANOSMDC050F - slot 5 V rail, slots 1-8"
