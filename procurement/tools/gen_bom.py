@@ -1,6 +1,6 @@
 """Writes BOM.md and procurement/digikey_*.csv from bom_data.py.
 Run from anywhere: python3 procurement/tools/gen_bom.py
-bom_data.py mirrors the procurement Google Sheets (see HANDOFF.md): edit it, then rerun."""
+bom_data.py mirrors the procurement parts list (see AGENTS.md): edit it, then rerun."""
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
