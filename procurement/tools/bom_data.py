@@ -30,6 +30,7 @@ CTL = [
  (3, "Resistor 100 Ω 1%, 0603", "KOA Speer", "RK73H1JTTD1000F", True, "2019-RK73H1JTTD1000FCT-ND", 0.33, "R3,R12,R14", ""),
  (1, "Resistor 47 kΩ 1%, 0603", "Panasonic", "ERJ-3EKF4702V", True, "P47.0KHCT-ND", 0.11, "R1", ""),
  (1, "Resistor 330 Ω 1%, 0603", "Panasonic", "ERJ-3EKF3300V", True, "P330HCT-ND", 0.11, "R17", ""),
+ (3, "LED red 631 nm, 0603 (1 + 2 spare)", "Lite-On", "LTST-C191KRKT", True, "160-1447-1-ND", 0.75, "D4", "benchled"),
  (16, "JST-XH header 4-pin, vertical", "JST", "B4B-XH-A(LF)(SN)", True, "455-B4B-XH-A-ND", 2.52, "J101-J116", ""),
  (1, "4-pin PC fan header", "Molex", "0470531000", True, "WM4330-ND", 0.55, "J7", ""),
  (1, "JST-VH header 6-pin", "JST", "B6P-VH", False, "", None, "J1", ""),

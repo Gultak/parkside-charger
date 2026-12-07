@@ -199,6 +199,7 @@ MPN = {
     ("100", "R_0603_1608Metric"): ("KOA Speer", "RK73H1JTTD1000F", "Resistor 100 Ohm 1% 0603"),
     ("270", "R_0603_1608Metric"): ("Yageo", "RC0603FR-07270RL", "Resistor 270 Ohm 1% 0603"),
     ("330", "R_0603_1608Metric"): ("Panasonic", "ERJ-3EKF3300V", "Resistor 330 Ohm 1% 0603"),
+    ("red", "LED_0603_1608Metric"): ("Lite-On", "LTST-C191KRKT", "LED red 631 nm 0603 (bench LED)"),
     ("560", "R_0603_1608Metric"): ("Yageo", "RC0603FR-07560RL", "Resistor 560 Ohm 1% 0603"),
     ("100 2W", None): ("Vishay", "PR02000201000JR500", "Resistor 100 Ohm 2 W metal film, axial; mount 2-3 mm above the board"),
     ("10k NTC B3380", None): ("Murata", "NCP18XH103F03RB", "NTC thermistor 10 k B3380 1% 0603"),

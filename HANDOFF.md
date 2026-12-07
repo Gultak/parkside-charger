@@ -229,7 +229,9 @@ cd electronics/controller-board && /usr/bin/python3 tools/build.py
     silkscreen clearance.
   - J7 4-pin PC fan header
   - J9 2-pin JST PH for +12 V aux from the PSU's CN101 (1 +12 V, 2 GND), wired 1:1
-  - J8 2-pin header for the power LED (330 Ω from 5 V)
+  - J8 2-pin header for the power LED (330 Ω from 5 V). Test-bench LED D4 (red 0603, LTST-C191KRKT,
+    Peter 2026-12-07) sits above J8 wired straight across its pins: it shares R17 with the case LED
+    (no extra resistor) and lights on the bench without the case LED.
   - J6 7-pin expansion header
 - **Power path:** 15 A mini blade fuse (0297015.WXNV; the budget stays 10 A), SMBJ26A TVS,
   AOD4185 P-MOSFET bus switch (default off) with a gate-drain soft start: C11 22 nF from gate

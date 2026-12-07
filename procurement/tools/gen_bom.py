@@ -24,6 +24,7 @@ ISSUE = {
  "s2": "review Dec 2026 (S-2): battery-side fuse needs a high DC breaking rating (300 A @ 32 VDC)",
  "s9": "review Dec 2026 (S-9): keeps >= 10 µF at BAT and VOUT under DC bias",
  "tvs": "review Dec 2026: battery-side TVS (optional extra)",
+ "benchled": "Dec 2026: test-bench LED across the power-LED header J8 (shares R17); price estimated, not yet checked on digikey.ie",
 }
 BLOCK = {"inductor", "crimp"}
 def status(t, issue):

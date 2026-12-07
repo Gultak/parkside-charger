@@ -110,6 +110,10 @@ PARTS = {
     "J8": ("PWR LED", "Connector_Generic:Conn_01x02", "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical",
            {"1": "LED_A", "2": "GND"}, "2-pin header: power LED (Lumex SSI-LXMP059ID), anode on pin 1"),
     "R17": ("330", "Device:R", "Resistor_SMD:R_0603_1608Metric", {"1": "+5V", "2": "LED_A"}, "power LED, about 9 mA"),
+    # test-bench LED (Peter, 2026-12-07): straight across J8, shares R17 with the case LED (no extra
+    # resistor); with the case LED plugged in the two share the ~9 mA, without it D4 takes all of it
+    "D4": ("red", "Device:LED", "LED_SMD:LED_0603_1608Metric", {"1": "GND", "2": "LED_A"},
+           "Lite-On LTST-C191KRKT, bench indicator in parallel with the power LED header J8"),
 }
 for i in range(1, 5):
     PARTS[f"H{i}"] = ("M3", "Mechanical:MountingHole", "MountingHole:MountingHole_3.2mm_M3", {}, "")

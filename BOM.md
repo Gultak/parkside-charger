@@ -46,6 +46,7 @@ Prices are DigiKey line totals including VAT, from the sheets. DigiKey ships fre
 | 3 | Resistor 100 Ω 1%, 0603 | KOA Speer | RK73H1JTTD1000F | 🛒 DigiKey | 2019-RK73H1JTTD1000FCT-ND | 0.33 | R3,R12,R14 |
 | 1 | Resistor 47 kΩ 1%, 0603 | Panasonic | ERJ-3EKF4702V | 🛒 DigiKey | P47.0KHCT-ND | 0.11 | R1 |
 | 1 | Resistor 330 Ω 1%, 0603 | Panasonic | ERJ-3EKF3300V | 🛒 DigiKey | P330HCT-ND | 0.11 | R17 |
+| 3 | LED red 631 nm, 0603 (1 + 2 spare) | Lite-On | LTST-C191KRKT | 🛒 DigiKey | 160-1447-1-ND | 0.75 | D4; Dec 2026: test-bench LED across the power-LED header J8 (shares R17); price estimated, not yet checked on digikey.ie |
 | 16 | JST-XH header 4-pin, vertical | JST | B4B-XH-A(LF)(SN) | 🛒 DigiKey | 455-B4B-XH-A-ND | 2.52 | J101-J116 |
 | 1 | 4-pin PC fan header | Molex | 0470531000 | 🛒 DigiKey | WM4330-ND | 0.55 | J7 |
 | 1 | JST-VH header 6-pin | JST | B6P-VH | ✅ at hand |  |  | J1 |
@@ -77,7 +78,7 @@ Prices are DigiKey line totals including VAT, from the sheets. DigiKey ships fre
 | 1 | Steel or aluminium sheet, 0.5–1 mm | generic | – | ✅ at hand |  |  |  |
 | – | Filament PETG / PETG V-0 | generic | – | ✅ at hand |  |  |  |
 
-DigiKey total: **€107.17**
+DigiKey total: **€107.92**
 
 ## 10 charger slots
 
