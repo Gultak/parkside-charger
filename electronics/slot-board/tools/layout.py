@@ -248,4 +248,5 @@ REF_FAB_ONLY = ("TP*",)
 REF_FALLBACK_R = 3.0
 # hand-placed where the search finds nothing close enough (layout coordinates, angle)
 REF_POS = {"C5": (21.4, 30.48, 0), "C9": (21.4, 25.7, 0), "D2": (44.2, 9.6, 0),
-           "J3": (30.4, 11.0, 0)}   # J3: left of its outline, right of the BAT test point
+           "J3": (30.4, 11.0, 0),   # J3: left of its outline, right of the BAT test point
+           "L1": (28.3, 20.8, 0)}   # L1: centred on its body (Peter, 2026-12-08)
