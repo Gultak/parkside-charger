@@ -131,14 +131,15 @@ pcb_z = 9;      // PCB bottom face below plate face
 // pack's left prong pushes it in, the pin presses the lever.
 sw_x    = -17.0;    // pin channel centre from channel centre: middle of the left prong tip (x -19.25 ... -14.8)
 sw_z    = 3.5;      // pin channel centre below the plate face
-sw_size = [12.8, 6.5, 5.8];   // switch body: length (X), actuator face to back (Y), thickness (Z)
+sw_size = [13, 6.5, 5.8];     // switch body: length (X), actuator face to back (Y), thickness (Z); measured 13 x 5.8 (Peter 2026-12-08)
 sw_hole = 3.25;     // M2 holes at +-3.25 mm from the body centre (6.5 mm apart)
-sw_face = 5.0;      // CHECK: hole centre -> actuator face (lever side) of the body
-sw_op   = 6.8;      // CHECK: hole centre -> lever where it clicks, at the pin (D2F-01L OP 6.8 +-1.5)
+sw_face = 4.3;      // hole centre -> lever fully pressed (measured): nothing of the body is further forward
+sw_op   = 7.0;      // hole centre -> lever where it clicks (measured; free 8.0, fully pressed 5.0)
 sw_ot   = 1.0;      // the seated pack pushes the lever this far past the click
 sw_tip  = 1.5;      // pin hits the lever this far in from the body end (the lever's free end)
 pin_wh  = [3.0, 2.4];   // push pin cross-section (X, Z); channel +0.4
-pin_p   = 3.5;      // pin sticks out of the end wall this far with no pack (travel = pin_p - prong_cl)
+pin_p   = 2.5;      // pin sticks out of the end wall this far with no pack (travel = pin_p - prong_cl);
+                    // 2.0 mm travel: the free lever (8.0) just touches the pin, click at 7.0, seated 6.0
 pin_head = [5.0, 1.8];  // head behind the wall: height (Z), thickness (Y) for the nominal pin
 pin_adj = [-0.5, 0, 0.5];   // head thickness variants printed in switch_pins (pick the one that clicks)
 
@@ -259,7 +260,7 @@ total_l  = mod_l + rear_tab;
 cage_l   = total_l - y_bay0;         // bay walls run to the rear edge (module prints standing on it)
 // microswitch placement: body centre X and hole-centre line Y. Pack seated: the pin's rear end
 // is pin_head[1] + travel behind the wall and holds the lever sw_ot past the click. No pack: the
-// lever pushes the pin out until its head rests on the wall, travel - sw_ot (2 mm) before the click.
+// lever (free position 8.0 from the hole centre) reaches the pin when its head rests on the wall.
 sw_cx    = sw_x + sw_tip - sw_size[0] / 2;
 sw_hy    = y_bay0 + pin_head[1] + (pin_p - prong_cl) + (sw_op - sw_ot);
 sw_y0    = sw_hy - sw_face;              // actuator face

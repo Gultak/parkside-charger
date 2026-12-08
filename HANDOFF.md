@@ -380,10 +380,12 @@ measurement):
   Now: D2F-01L flat under the plate, lever facing the wall, 2 × M2 × 10 up into the plate;
   printed T-pin (`switch_pin()`, part `switch_pins`) in a channel through the end wall at
   `sw_x` −17 (middle of the left prong tip, x −19.25…−14.8; the old x −18.5 window ran into
-  the wing taper). Placement follows from `sw_op` (hole centre → lever at the click, D2F-01L
-  6.8 ± 1.5, **CHECK** on the real switch), `sw_face` 5.0 (hole centre → actuator face,
-  **CHECK**), `sw_ot` 1, `pin_p` 3.5. Datasheet tolerance is bigger than the pin travel, so
-  `switch_pins` prints heads ±0.5 mm (`pin_adj`). Not test-printed. Clash checks (switch, pin in
+  the wing taper). Placement follows from Peter's measurements of his D2F-01L
+  (2026-12-08, from the hole centre): lever free 8.0, click 7.0 (`sw_op`), fully pressed 5.0;
+  lever fully pressed inner edge 4.3 (`sw_face`, nothing of the body further forward); body 13 ×
+  5.8 mm; hole centre to body end 3.2. `sw_ot` 1, `pin_p` 2.5 (2.0 mm travel: free lever
+  just touches the pin). `switch_pins` prints heads ±0.5 mm (`pin_adj`) as spares.
+  Under the switch the PCB's upward side has no THT pins (J4 sits at module x +18). Not test-printed. Clash checks (switch, pin in
   and out, lever room vs. module and cover) all render empty.
 - **Cover** (2026-11-29, Peter's choice "rear first, tabs at front"): back face closed except
   holes in the XT30 nose outline (`cov_xt30_x`, `xt30_nose` 10.2 × 5.2 with 1.2 chamfers on the

@@ -72,10 +72,12 @@
   pocket in the bevel, with its lever facing the end wall, held by **2 × M2 × 10 self-tapping
   screws** driven up into the plate (Ø1.8 pilot holes, 6.5 mm apart). A printed **push pin**
   (3 × 2.4 mm, T-shaped head) slides in a channel through the end wall, in the middle of the left
-  prong's tip. With no pack, the lever pushes the pin out until its head rests on the wall: it
-  sticks out 3.5 mm into the prong pocket, and the lever is 2 mm short of the click. The seated
-  pack's prong pushes it in 3 mm, which holds the lever 1 mm past the click. The switch and its
-  screws stay 3 mm above the slot PCB.
+  prong's tip. With no pack, the pin's head rests on the wall and the pin sticks out 2.5 mm into
+  the prong pocket. The free lever just touches it. The seated pack's prong pushes it in 2 mm.
+  Measured on Peter's D2F-01L, from the hole centre: the lever is at 8.0 mm free, clicks at
+  7.0 mm, and is fully pressed at 5.0 mm. The seated pin holds it at 6.0 mm, 1 mm past the click
+  and 1 mm before it bottoms. The switch body stays 3.2 mm and the screw heads about 1.7 mm above
+  the slot PCB, which has only SMD parts on its underside there (J4 is at the other side).
 
   ![Section through the switch, push pin and end wall, pack seated](img/switch_section.png)
 
@@ -88,8 +90,8 @@
      holes are printed).
   4. Check: with nothing in front, the switch must be **open** and the pin must stick out; pushing the
      pin flush with the wall face must **click** it. `switch_pins.stl` prints three pins with
-     heads 1.3, 1.8 and 2.3 mm thick (narrowest to widest head): a thicker head clicks earlier. Start with the
-     1.8 mm one and swap if the click comes too late or the switch stays closed with no pack.
+     heads 1.3, 1.8 and 2.3 mm thick: a thicker head clicks earlier. Use the 1.8 mm one; the
+     others are spares for a switch that clicks later or earlier (seated lever at 6.5 / 5.5 mm).
   5. Plug the wires onto J4 when the board goes in.
 - A separate **controller box** holds the ESP32-C6 main board and, in its own closed mains
   compartment, the **Mean Well LOP-300-24** (or LOP-400-24) open-frame PSU (`psu` parameter;
@@ -187,7 +189,7 @@ For the end modules, add `-D joint_left=false` (leftmost, no groove) or `-D join
 | 1 | Wood screw **4 × 25 mm countersunk (flat head)**, front, in the centre of the channel ceiling. The head sits 0.4 mm below the surface so the battery slides over it |
 | 1 | Wood screw **4 × 25 mm pan head**, at the rear, inside the bay above the PCB: drive it from below (cover off) through the 10 mm hole in the slot PCB. The plate is 10 mm thick, leaving 15 mm in an 18 mm shelf. The screw must stay at least 2 mm shorter than plate + shelf |
 | 3 | **Contact tabs:** 6.3 mm (FASTON 250) male crimp tabs with a **locking lance** (the housing-lock type: a springy tongue punched out of the blade near its root), uninsulated, one each for +, ID and − (the T contact stays empty). Crimp each onto about 15 cm of **0.75 mm² (18 AWG) silicone wire** (red for +, black for −, any colour for ID) with an open-barrel crimper. Before the slot board goes in, push each tab **tip first from the bay side** into its pocket, with the barrel (and lance) facing the **middle** of the block, until the side ears sit on the taper. It then sticks out of the contact face by about 9 mm (`contact_len`). **Glue it in** from the bay side with a drop of epoxy or CA: the lance gets pressed flat in the slot and doesn't hold it (set `lance_window = true` for the old click-in pocket). The ears take the battery's push; the glue keeps the tab from falling out. Try the fit on the end gauge before gluing. The pockets are sized for tabs 6.2 × 0.7 mm, 14 mm from the tip to the ears (`tab_flat`), lance from 9 to 13 mm (`lance_root`, `lance_end`), standing 2 mm off the blade (`lance_h`), ears 8 mm across (`ear_w`): measure yours and adjust. |
-| 1 | Microswitch **Omron D2F-01L** (hinge lever; the pocket is sized for the D2F body, 12.8 × 6.5 × 5.8 mm) + **2 × M2 × 10** self-tapping screws + 1 printed push pin (`switch_pins.stl`) |
+| 1 | Microswitch **Omron D2F-01L** (hinge lever; the pocket is sized for the D2F body, 13 × 6.5 × 5.8 mm) + **2 × M2 × 10** self-tapping screws + 1 printed push pin (`switch_pins.stl`) |
 | 1 | 5 mm (T-1¾) RGB LED, **common cathode**, diffused, e.g. Kingbright L-154A4SUREQBFZGEW. Any standard 5 mm LED with a 5.8 mm flange fits. 4-wire cable to the slot PCB |
 | 1 | Slot PCB 72 × 47.5 mm (slides into the card guides from the rear) |
 
