@@ -2,9 +2,9 @@
 
 ![3 modules + controller box, seen from below/front](img/assembly_below.png)
 ![Rear view with dummy batteries, bay covers and controller box](img/assembly_rear.png)
-![One slot module from the battery side: rails with lips, nose with the latch pocket, countersunk screws, contact slots, switch window, LED, dovetail edge bars](img/slot_from_front_below.png)
+![One slot module from the battery side: rails with lips, nose with the latch pocket, countersunk screws, contact slots, switch pin channel, LED, dovetail edge bars](img/slot_from_front_below.png)
 ![Front end: the lips start with a lead-in, walls and edge bars slope away, only the nose with the latch pocket reaches forward; LED in the front face of the right edge bar](img/slot_front_nose.png)
-![End of the channel: contact block with chamfered corners, prong pockets on both sides, tapered corners above the lips, switch window in the end wall](img/channel_end.png)
+![End of the channel: contact block with chamfered corners, prong pockets on both sides, tapered corners above the lips, switch pin channel in the end wall](img/channel_end.png)
 ![Cross-section through two neighbouring modules: the sliding dovetail](img/joint_section.png)
 ![Top-view section at the front of the joint: 45° bevel on the tongue and the groove end](img/joint_bevel_top_section.png)
 ![Slot module from below/rear without its cover: the bay is open at the bottom and rear; slot under the end wall, grooves for the cover's spring tabs](img/slot_cable_access.png)
@@ -42,14 +42,14 @@
   width over the last 7 mm. The channel follows that shape (taken from a reference holder model).
   A **contact block** (29.6 mm wide, 45° chamfered front corners) fills the pocket between the
   prongs and **holds the contact tabs**. The prong tips stop against the **end wall**, which holds
-  the **presence microswitch**: its lever pokes into the left prong pocket. Behind it, an **electronics bay** holds the slot PCB in card guides. The board's
+  a **push pin for the presence microswitch**: the left prong's tip pushes it in. Behind it, an **electronics bay** holds the slot PCB in card guides. The board's
   components face down. The printed frame has only the side walls and the plate: the bay is
   open at the bottom and at the rear, and a **clip-on U-shaped cover** closes front, bottom and
   back (see *Cabling*). The cover is **vented** (2.5 mm slots): cool air comes in through the floor and
   leaves through the back face just below and above the PCB, which is the bay's hottest spot
   (about 1.3–1.6 W per slot at 1.5 A, about 1.8 W at the 2 A firmware cap; closed, the bay would run 20–40 K above the room).
   Behind the end wall there is a **45° bevel** (the contact slots go
-  through it, and the microswitch sits in a pocket in it), so the module prints **standing on
+  through it, and the microswitch and the pin's head sit in a pocket in it), so the module prints **standing on
   its rear face without any support**.
 - A **5 mm RGB LED** sits in the **front face of the right edge bar**, inside the 10 mm plate
   (outside the area the pack rises into), and is inserted **from the front**. A 6.3 mm
@@ -68,6 +68,29 @@
      of hot glue or CA glue holds it.
 
   ![Section through the LED bore and wire channel](img/led_bore_section.png)
+- The **presence microswitch** (Omron D2F-01L, hinge lever) lies **flat under the plate** in the
+  pocket in the bevel, with its lever facing the end wall, held by **2 × M2 × 10 self-tapping
+  screws** driven up into the plate (Ø1.8 pilot holes, 6.5 mm apart). A printed **push pin**
+  (3 × 2.4 mm, T-shaped head) slides in a channel through the end wall, in the middle of the left
+  prong's tip. With no pack, the lever pushes the pin out until its head rests on the wall: it
+  sticks out 3.5 mm into the prong pocket, and the lever is 2 mm short of the click. The seated
+  pack's prong pushes it in 3 mm, which holds the lever 1 mm past the click. The switch and its
+  screws stay 3 mm above the slot PCB.
+
+  ![Section through the switch, push pin and end wall, pack seated](img/switch_section.png)
+
+  **Fitting the switch** (before the slot PCB goes in, with the cover off):
+  1. Solder two Dupont wires (about 10 cm, female end) to the switch's **COM** and **NO**
+     terminals for J4.
+  2. Push the pin into the channel from the bay side, head last.
+  3. Hold the switch flat against the plate underside, lever towards the pin, terminals towards
+     the rear, and drive the two M2 screws up through it into the plate. Don't overtighten (the
+     holes are printed).
+  4. Check: with nothing in front, the switch must be **open** and the pin must stick out; pushing the
+     pin flush with the wall face must **click** it. `switch_pins.stl` prints three pins with
+     heads 1.3, 1.8 and 2.3 mm thick (narrowest to widest head): a thicker head clicks earlier. Start with the
+     1.8 mm one and swap if the click comes too late or the switch stays closed with no pack.
+  5. Plug the wires onto J4 when the board goes in.
 - A separate **controller box** holds the ESP32-C6 main board and, in its own closed mains
   compartment, the **Mean Well LOP-300-24** (or LOP-400-24) open-frame PSU (`psu` parameter;
   `psu = "none"` gives the old board-only tray). Mount it at least 5 cm away from the batteries.
@@ -122,7 +145,8 @@ Then:
    touch the raised part of the pack around the latch, and the latch should click into the nose. Adjust, re-render, and repeat.
 3. Print `stl/end_gauge.stl`: the last 28 mm of the channel with the contact block, prong
    pockets, end wall and contact slots, printed standing on its rear face. Slide the pack in: the
-   prongs must reach the end wall freely, and the contact face must sit against the block. Fit
+   prongs must reach the end wall freely, and the contact face must sit against the block. Put a
+   push pin in its channel: the left prong must push it flush. Fit
    two crimped tabs (not glued yet) to check that they meet the pack's slots (`contact_z`) and
    reach deep enough into them to catch between the battery's contacts (`contact_len`).
 4. Print **one** full slot module and test it with the contacts in place before printing ten.
@@ -133,7 +157,7 @@ Export the parts:
 openscad -D 'part="slot"' -o slot.stl parkside_shelf_charger.scad
 ```
 
-The other parts work the same way: `slot_cover`, `gauge`, `end_gauge`, `joint_gauge`, `controller`,
+The other parts work the same way: `slot_cover`, `switch_pins`, `gauge`, `end_gauge`, `joint_gauge`, `controller`,
 `controller_lid`. Use `part="assembly"` for a preview, `part="joint_section"` for a cross-section of
 the joint, and `part="joint_check"`, which must render empty, to confirm neighbours don't collide.
 For the end modules, add `-D joint_left=false` (leftmost, no groove) or `-D joint_right=false`
@@ -148,6 +172,7 @@ For the end modules, add `-D joint_left=false` (leftmost, no groove) or `-D join
 | `slot_end_right.stl` | 1 per row | same | Rightmost module (no protruding tongue). Use it, so the row stays within 63.0 cm |
 | `joint_gauge.stl` | 1 | as exported | Tests the dovetail fit |
 | `gauge.stl`, `end_gauge.stl` | 1 each | as exported (rear face down) | Test the front end + latch, and the channel end + contacts |
+| `switch_pins.stl` | 1 per slot (3 pins, use one) | as exported (lying flat) | Push pins for the microswitch, three head thicknesses. PETG, 100 % infill |
 | `slot_cover.stl` | 1 per slot | floor on the bed (as exported) | Clip-on bay cover. Print it in **PETG (V-0)**: the spring tabs need its flexibility |
 | `controller.stl` | 1 | open side up | All cable notches open to the top, so no support is needed (the gland hole is a short bridge). Print the box with the PSU in **ASA, PC or flame-retardant (V-0) PETG**: the PSU's heatsinks get warm |
 | `controller_lid.stl` | 1 | flat | |
@@ -162,7 +187,7 @@ For the end modules, add `-D joint_left=false` (leftmost, no groove) or `-D join
 | 1 | Wood screw **4 × 25 mm countersunk (flat head)**, front, in the centre of the channel ceiling. The head sits 0.4 mm below the surface so the battery slides over it |
 | 1 | Wood screw **4 × 25 mm pan head**, at the rear, inside the bay above the PCB: drive it from below (cover off) through the 10 mm hole in the slot PCB. The plate is 10 mm thick, leaving 15 mm in an 18 mm shelf. The screw must stay at least 2 mm shorter than plate + shelf |
 | 3 | **Contact tabs:** 6.3 mm (FASTON 250) male crimp tabs with a **locking lance** (the housing-lock type: a springy tongue punched out of the blade near its root), uninsulated, one each for +, ID and − (the T contact stays empty). Crimp each onto about 15 cm of **0.75 mm² (18 AWG) silicone wire** (red for +, black for −, any colour for ID) with an open-barrel crimper. Before the slot board goes in, push each tab **tip first from the bay side** into its pocket, with the barrel (and lance) facing the **middle** of the block, until the side ears sit on the taper. It then sticks out of the contact face by about 9 mm (`contact_len`). **Glue it in** from the bay side with a drop of epoxy or CA: the lance gets pressed flat in the slot and doesn't hold it (set `lance_window = true` for the old click-in pocket). The ears take the battery's push; the glue keeps the tab from falling out. Try the fit on the end gauge before gluing. The pockets are sized for tabs 6.2 × 0.7 mm, 14 mm from the tip to the ears (`tab_flat`), lance from 9 to 13 mm (`lance_root`, `lance_end`), standing 2 mm off the blade (`lance_h`), ears 8 mm across (`ear_w`): measure yours and adjust. |
-| 1 | Microswitch Omron D2F-01L (or SS-5GL with lever) + 2 × M2 × 8 self-tapping screws |
+| 1 | Microswitch **Omron D2F-01L** (hinge lever; the pocket is sized for the D2F body, 12.8 × 6.5 × 5.8 mm) + **2 × M2 × 10** self-tapping screws + 1 printed push pin (`switch_pins.stl`) |
 | 1 | 5 mm (T-1¾) RGB LED, **common cathode**, diffused, e.g. Kingbright L-154A4SUREQBFZGEW. Any standard 5 mm LED with a 5.8 mm flange fits. 4-wire cable to the slot PCB |
 | 1 | Slot PCB 72 × 47.5 mm (slides into the card guides from the rear) |
 
@@ -203,7 +228,7 @@ Only the slot's I²C plug has to be threaded through a part (the cover's back fa
      the XT30 noses, then lift the back so its **45° pointed top edge** seats in the **V furrow**
      in the plate (the holes have 1.2 mm of room below the noses for this).
   3. Swing the front up: the **tongue** goes up into the slot under the end wall (three short
-     pieces; the slot is solid at the switch screws and the contact pockets) and the two
+     pieces; the slot is solid at the contact pockets) and the two
      **spring tabs** at the front corners click into the windows in the side walls. The XT30
      noses now hold the back face, and the back face keeps the board in its card guides.
   4. Plug in the XT30 cables from behind.

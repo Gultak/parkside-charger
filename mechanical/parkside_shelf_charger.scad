@@ -29,7 +29,7 @@
 //  plate occupies 0..plate_t and its top face touches the shelf.
 // =====================================================================
 
-part = "assembly"; // [slot, slot_cover, gauge, end_gauge, joint_gauge, controller, controller_preview, controller_lid, assembly, single, joint_section, joint_check]
+part = "assembly"; // [slot, slot_cover, switch_pins, switch_section, gauge, end_gauge, joint_gauge, controller, controller_preview, controller_lid, assembly, single, joint_section, joint_check]
 
 /* [Battery interface: MEASURE YOUR PACK] */
 chan_w   = 46.9;  // clear width between the rail walls, above the lips (tongue width 46.3 + 0.6)
@@ -126,9 +126,21 @@ pcb_t = 1.6;
 pcb_z = 9;      // PCB bottom face below plate face
 
 /* [Microswitch: Omron D2F-01L / similar, M2 holes 6.5 mm apart] */
-sw_x    = -18.5;// switch window centre from channel centre (behind the left prong)
-sw_z    = 3.5;
-sw_win  = [8, 4];   // window through the end stop for the lever (X, Z)
+// The switch lies flat under the plate, lever facing the end wall, held by 2 M2 screws
+// driven up into the plate. A push pin slides in a channel through the end wall: the
+// pack's left prong pushes it in, the pin presses the lever.
+sw_x    = -17.0;    // pin channel centre from channel centre: middle of the left prong tip (x -19.25 ... -14.8)
+sw_z    = 3.5;      // pin channel centre below the plate face
+sw_size = [12.8, 6.5, 5.8];   // switch body: length (X), actuator face to back (Y), thickness (Z)
+sw_hole = 3.25;     // M2 holes at +-3.25 mm from the body centre (6.5 mm apart)
+sw_face = 5.0;      // CHECK: hole centre -> actuator face (lever side) of the body
+sw_op   = 6.8;      // CHECK: hole centre -> lever where it clicks, at the pin (D2F-01L OP 6.8 +-1.5)
+sw_ot   = 1.0;      // the seated pack pushes the lever this far past the click
+sw_tip  = 1.5;      // pin hits the lever this far in from the body end (the lever's free end)
+pin_wh  = [3.0, 2.4];   // push pin cross-section (X, Z); channel +0.4
+pin_p   = 3.5;      // pin sticks out of the end wall this far with no pack (travel = pin_p - prong_cl)
+pin_head = [5.0, 1.8];  // head behind the wall: height (Z), thickness (Y) for the nominal pin
+pin_adj = [-0.5, 0, 0.5];   // head thickness variants printed in switch_pins (pick the one that clicks)
 
 /* [Status LED: 5 mm RGB (T-1 3/4) in the front face of the right edge bar, inserted FROM THE FRONT] */
 // Standard 5 mm LED: 5.0 mm body, 5.8 mm flange, ~8.6 mm flange-to-dome-tip.
@@ -245,12 +257,16 @@ bay_x    = pcb_w / 2 - 0.8;          // bay inner half-width
 rear_tab = 0;                        // (no plate extension: the rear screw sits inside the bay)
 total_l  = mod_l + rear_tab;
 cage_l   = total_l - y_bay0;         // bay walls run to the rear edge (module prints standing on it)
-sw_body  = [14, 9];                  // pocket for the microswitch body in the end-wall bevel (X, Z)
-sw_fill  = [sw_x - 5, sw_x + sw_body[0] / 2 + 0.5];   // X range where the cover-tongue slot is left solid
-                                     // (the switch's screw holes); the cover's tongue is cut away there
-// all X ranges where the slot is left solid: the switch and the contact-tab pockets
-function slot_fills() = concat([sw_fill], [for (i = [0 : len(contact_x) - 1]) if (contact_used[i])
-                                           [contact_x[i] - barrel_w, contact_x[i] + barrel_w]]);
+// microswitch placement: body centre X and hole-centre line Y. Pack seated: the pin's rear end
+// is pin_head[1] + travel behind the wall and holds the lever sw_ot past the click. No pack: the
+// lever pushes the pin out until its head rests on the wall, travel - sw_ot (2 mm) before the click.
+sw_cx    = sw_x + sw_tip - sw_size[0] / 2;
+sw_hy    = y_bay0 + pin_head[1] + (pin_p - prong_cl) + (sw_op - sw_ot);
+sw_y0    = sw_hy - sw_face;              // actuator face
+sw_pock  = [sw_cx - sw_size[0] / 2 - 0.5, sw_cx + sw_size[0] / 2 + 0.5];   // X range of the pocket in the bevel
+// all X ranges where the cover-tongue slot is left solid: the contact-tab pockets
+function slot_fills() = [for (i = [0 : len(contact_x) - 1]) if (contact_used[i])
+                         [contact_x[i] - barrel_w, contact_x[i] + barrel_w]];
 // One screw front, one rear, both on the centre line: the dovetail joint
 // carries the sideways and twisting loads between neighbouring modules.
 front_screw_y = y_lip + 2;           // flat-head screw in the channel ceiling
@@ -450,15 +466,15 @@ module slot_module() {
             translate([x - ts / 2, ya, -wall_h - 1]) cube([ts, y_bay0 + wall_h + 1 - ya, wall_h + 1 - contact_z + he / 2]);
         }
 
-        // microswitch lever window + 2x M2 pilot holes (switch screwed to the
-        // rear face of the end stop, inside the bay)
-        translate([sw_x - sw_win[0] / 2, y_wall - eps, -sw_z - sw_win[1] / 2])
-            cube([sw_win[0], stop_t + 2 * eps, sw_win[1]]);
-        for (dx = [-3.25, 3.25])
-            translate([sw_x + dx, y_wall + 2, -sw_z - 5.5]) hole_y(1.8, stop_t);
-        // pocket for the switch body in the end-wall bevel (its roof bridges 14 mm)
-        translate([sw_x - sw_body[0] / 2, y_bay0 - eps, -wall_h - eps])
-            cube([sw_body[0], wall_h + 1, wall_h + eps]);
+        // push-pin channel through the end wall
+        translate([sw_x - pin_wh[0] / 2 - 0.2, y_wall - eps, -sw_z - pin_wh[1] / 2 - 0.2])
+            cube([pin_wh[0] + 0.4, stop_t + 2 * eps, pin_wh[1] + 0.4]);
+        // 2x M2 pilot holes up into the plate for the switch (lying flat under the plate)
+        for (dx = [-sw_hole, sw_hole]) translate([sw_cx + dx, sw_hy, 6]) hole_z(1.8, 6);
+        // pocket for the switch, the lever and the pin head in the end-wall bevel
+        // (its roof, the end wall's rear face, bridges ~14 mm when printed)
+        translate([sw_pock[0], y_bay0 - eps, -wall_h - eps])
+            cube([sw_pock[1] - sw_pock[0], wall_h + 1, wall_h + eps]);
 
         // bay cavity, open to the rear and the bottom (the clip-on cover closes both)
         difference() {
@@ -534,12 +550,11 @@ module slot_cover() {
             // front face, a web forward under the end wall, and the tongue up into its slot
             translate([-w2, yf, -bay_h]) cube([2 * w2, cov_t, bay_h - wall_h - 0.2]);
             // its top edge follows the end wall's 45 deg bevel (0.2 mm off it), except where the
-            // switch body and the crimp barrels sit in the bevel
+            // crimp barrels sit in the bevel
             difference() {
                 translate([w2, 0, 0]) rotate([0, -90, 0]) linear_extrude(2 * w2) polygon([   // (z, y)
                     [-wall_h - 0.2 - eps, yf], [-wall_h - 0.2 - eps, yf + cov_t],
                     [-wall_h - 0.3 + (yf + cov_t - y_bay0), yf + cov_t], [-wall_h - 0.3 + (yf - y_bay0), yf]]);
-                translate([sw_x - sw_body[0] / 2 - 0.5, yf - 1, -wall_h - 0.2]) cube([sw_body[0] + 1, cov_t + 2, 5]);
                 for (i = [0 : len(contact_x) - 1]) if (contact_used[i])
                     translate([contact_x[i] - barrel_w - 0.5, yf - 1, -wall_h - 0.2]) cube([2 * barrel_w + 1, cov_t + 2, 5]);
             }
@@ -571,7 +586,7 @@ module slot_cover() {
                                                    [cov_cl + hook, tab_z[1] - 1.4], [0, tab_z[1]]]);
             }
         }
-        // tongue cut away where the slot is left solid (switch screw holes, contact-tab pockets)
+        // tongue cut away where the slot is left solid (contact-tab pockets)
         for (f = slot_fills())
             translate([f[0] - 0.5, y_bay0 - 2, -wall_h - 0.5]) cube([f[1] - f[0] + 1, 2, tongue_h + 1]);
         // closed holes in the XT30 noses' outline: the cover is pushed forward onto the noses
@@ -827,6 +842,17 @@ module dummy_psu() {
 
 // generic 5 mm LED (T-1 3/4) for the previews: 5.0 body, 5.8 x 1 mm flange,
 // 8.6 mm flange-to-tip, 4 leads 0.5 mm square trimmed to 5 mm
+// Push pin for the microswitch, printed lying on its side (T profile on the bed).
+// adj = extra head thickness: longer pin = the lever clicks earlier.
+// flat = false: in place, tip at the origin, pointing -Y, centred on Z.
+module switch_pin(adj = 0, flat = true) {
+    l  = stop_t + pin_p;                  // shaft: tip to head
+    th = pin_head[1] + adj;
+    pts = [[0, -pin_wh[1] / 2], [l, -pin_wh[1] / 2], [l, -pin_head[0] / 2], [l + th, -pin_head[0] / 2],
+           [l + th, pin_head[0] / 2], [l, pin_head[0] / 2], [l, pin_wh[1] / 2], [0, pin_wh[1] / 2]];
+    if (flat) linear_extrude(pin_wh[0]) translate([0, pin_head[0] / 2]) polygon(pts);   // (y, z) on the bed
+    else translate([-pin_wh[0] / 2, 0, 0]) rotate([90, 0, 90]) linear_extrude(pin_wh[0]) polygon(pts);
+}
 module dummy_led() {
     color("white", 0.9) rotate([90, 0, 0]) {
         cylinder(d = 5.8, h = 1);
@@ -853,6 +879,18 @@ else if (part == "controller_lid") controller_lid();
 else if (part == "controller_closed") { controller_box(); color("steelblue", 0.6) controller_lid_installed(); }
 else if (part == "controller_lid_check") intersection() { controller_box(); translate([0, 0, 0.01]) controller_lid_installed(); }
 else if (part == "single") slot_module();
+else if (part == "switch_pins") for (i = [0 : len(pin_adj) - 1]) translate([0, i * 8, 0]) switch_pin(pin_adj[i]);
+// cut through the switch, pin and end wall at the pin (pack seated), seen from the left
+else if (part == "switch_section") {
+    color("steelblue") translate([sw_x + 0.3, 0, 0]) rotate([0, -90, 0]) linear_extrude(0.3)   // the cut face only
+        projection(cut = true) rotate([0, 90, 0]) translate([-sw_x, 0, 0]) slot_module();
+    color("dimgray") translate([sw_cx - sw_size[0] / 2, sw_y0, -sw_size[2]]) cube(sw_size);
+    color("gold") for (dx = [-sw_hole, sw_hole]) translate([sw_cx + dx, sw_hy, -sw_size[2] - 1.3]) cylinder(d = 2, h = 10);
+    color("silver") translate([sw_x, y_wall - prong_cl, -sw_z]) switch_pin(0, flat = false);
+    color("red") translate([sw_cx - sw_size[0] / 2, sw_hy - sw_op + sw_ot - 0.4, -sw_size[2] + 0.6])   // lever, pressed
+        cube([sw_size[0] + 0.5, 0.4, sw_size[2] - 1.2]);
+    color("darkgreen") translate([-pcb_w / 2, y_bay0 + 4.4, -pcb_z - pcb_t]) cube([pcb_w, pcb_l, pcb_t]);
+}
 // cut through the LED bezel with the LED in place
 else if (part == "led_section") intersection() {
     union() { slot_module(); translate([led_x, y_front + led_cb_l, led_z]) dummy_led(); }

@@ -371,9 +371,20 @@ measurement):
     `contact_z` 5.5, `contact_len` 9.0 (6.5 fitted the slots without play but the
     blades didn't reach far enough to catch between the battery's contacts; 9.0 not yet test-printed).
   - `ear_w` 8.0 is not measured (CHECK).
-- **Cover-tongue slot** under the end wall is left solid across the switch's screw holes
-  (`sw_fill`, x −23.5…−11) and the contact-tab pockets (`slot_fills()`); the cover's tongue is
-  cut away there and is three pieces: x −27…−24, 1.5…6.5, 17.5…27 (2026-11-29, for printability).
+- **Cover-tongue slot** under the end wall is left solid across the contact-tab pockets
+  (`slot_fills()`); the cover's tongue is cut away there and is three pieces: x −27…−17.5,
+  1.5…6.5, 17.5…27 (2026-11-29, for printability; the switch screws left the end wall 2026-12-08).
+- **Microswitch** (2026-12-08, Peter OK'd the redesign): the old mount (D2F screwed side-on to the
+  end wall's rear face, lever through an 8 × 4 window) could not work: the hinge lever swings
+  at right angles to the prong's push and sat 8 mm behind the wall face, and the body hit the PCB.
+  Now: D2F-01L flat under the plate, lever facing the wall, 2 × M2 × 10 up into the plate;
+  printed T-pin (`switch_pin()`, part `switch_pins`) in a channel through the end wall at
+  `sw_x` −17 (middle of the left prong tip, x −19.25…−14.8; the old x −18.5 window ran into
+  the wing taper). Placement follows from `sw_op` (hole centre → lever at the click, D2F-01L
+  6.8 ± 1.5, **CHECK** on the real switch), `sw_face` 5.0 (hole centre → actuator face,
+  **CHECK**), `sw_ot` 1, `pin_p` 3.5. Datasheet tolerance is bigger than the pin travel, so
+  `switch_pins` prints heads ±0.5 mm (`pin_adj`). Not test-printed. Clash checks (switch, pin in
+  and out, lever room vs. module and cover) all render empty.
 - **Cover** (2026-11-29, Peter's choice "rear first, tabs at front"): back face closed except
   holes in the XT30 nose outline (`cov_xt30_x`, `xt30_nose` 10.2 × 5.2 with 1.2 chamfers on the
   side away from the PCB, centre `xt30_gap` 2.6 below the PCB; all CHECK on the part) and a
