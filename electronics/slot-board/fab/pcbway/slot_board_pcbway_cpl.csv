@@ -51,7 +51,7 @@ TP1,3.55,33.95,Top,0.0,TestPoint_Pad_D1.5mm
 TP2,7.05,33.95,Top,0.0,TestPoint_Pad_D1.5mm
 TP3,3.55,28.35,Top,0.0,TestPoint_Pad_D1.5mm
 TP4,7.05,28.35,Top,0.0,TestPoint_Pad_D1.5mm
-TP5,38.25,28.55,Top,0.0,TestPoint_Pad_D1.5mm
+TP5,28.35,33.95,Top,0.0,TestPoint_Pad_D1.5mm
 U1,26.05,17.55,Top,0.0,QFN-28-1EP_4x5mm_P0.5mm_EP2.65x3.65mm_ThermalVias
 U2,52.9,13.55,Top,0.0,TSSOP-16_4.4x5mm_P0.65mm
 U3,65.05,12.05,Top,0.0,SOT-23

@@ -205,8 +205,8 @@ SCH_TEXTS = [
 
 # ------------------------------------------- 2026-12-04: board finish (Peter's PCB checklist) --
 # test points: 1.5 mm pads, net name under each. Four in the free area at the left (next to the
-# pack-ID circuit and above the input / VOUT pours), BAT next to the battery pour above the hole
-_TP_XY = [(3.5, 13.6), (7.0, 13.6), (3.5, 19.2), (7.0, 19.2), (38.2, 19.0)]
+# pack-ID circuit and above the input / VOUT pours), BAT above L1 level with GND/BMS (Peter, 2026-12-08)
+_TP_XY = [(3.5, 13.6), (7.0, 13.6), (3.5, 19.2), (7.0, 19.2), (28.3, 13.6)]
 _TP_NETS = ["GND", "BMS", "VIN", "VOUT", "BAT"]   # = design.TEST_POINTS
 for _i, ((_x, _y), _n) in enumerate(zip(_TP_XY, _TP_NETS), 1):
     PLACE[f"TP{_i}"] = (_x, _y, 0)
@@ -247,4 +247,5 @@ MODEL_SUBST = {"U1": "${KICAD9_3DMODEL_DIR}/Package_DFN_QFN.3dshapes/QFN-28-1EP_
 REF_FAB_ONLY = ("TP*",)
 REF_FALLBACK_R = 3.0
 # hand-placed where the search finds nothing close enough (layout coordinates, angle)
-REF_POS = {"C5": (21.4, 30.48, 0), "C9": (21.4, 25.7, 0), "D2": (44.2, 9.6, 0)}
+REF_POS = {"C5": (21.4, 30.48, 0), "C9": (21.4, 25.7, 0), "D2": (44.2, 9.6, 0),
+           "J3": (30.4, 11.0, 0)}   # J3: left of its outline, right of the BAT test point

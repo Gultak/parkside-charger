@@ -106,7 +106,7 @@ The layout follows the LTC4162 datasheet's *PCB Layout Considerations*:
 - **GND return vias:** every via of another net has a GND via within 2 mm, so a signal that
   changes layer keeps its return path in the inner GND planes.
 - **Test points** (bare 1.5 mm pads, net name beside each): GND, BMS (pack ID) , VIN, VOUT at the
-  left; BAT above the screwdriver hole.
+  left; BAT above L1, left of the J3 outline, level with GND/BMS.
 - **Silkscreen:** board name + revision and the project URL on the top and the bottom.
 - **Edges:** 1.5 mm rounded corners; the solder mask stops 0.5 mm short of the edge (no chipping
   when the panel is cut), copper keeps 0.6 mm away.
