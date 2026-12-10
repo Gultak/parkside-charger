@@ -18,6 +18,7 @@
 //    openscad -D 'part="gauge"'          -o gauge.stl           parkside_shelf_charger.scad
 //    openscad -D 'part="end_gauge"'      -o end_gauge.stl       parkside_shelf_charger.scad
 //    openscad -D 'part="joint_gauge"'    -o joint_gauge.stl     parkside_shelf_charger.scad
+//    openscad -D 'part="ntc_plunger"'    -o ntc_plunger.stl     parkside_shelf_charger.scad
 //  End modules: add -D joint_left=false (leftmost) or -D joint_right=false (rightmost).
 //    openscad -D 'part="controller"'     -o controller.stl      parkside_shelf_charger.scad
 //    openscad -D 'part="controller_lid"' -o controller_lid.stl  parkside_shelf_charger.scad
@@ -29,7 +30,7 @@
 //  plate occupies 0..plate_t and its top face touches the shelf.
 // =====================================================================
 
-part = "assembly"; // [slot, slot_cover, switch_pins, switch_section, gauge, end_gauge, joint_gauge, controller, controller_preview, controller_lid, assembly, single, joint_section, joint_check]
+part = "assembly"; // [slot, slot_cover, switch_pins, ntc_plunger, ntc_section, switch_section, gauge, end_gauge, joint_gauge, controller, controller_preview, controller_lid, assembly, single, joint_section, joint_check]
 
 /* [Battery interface: MEASURE YOUR PACK] */
 chan_w   = 46.9;  // clear width between the rail walls, above the lips (tongue width 46.3 + 0.6)
@@ -67,7 +68,7 @@ latch_prof = [[nose_l + 0.2, 1.7], [52.9, 1.8], [50.5, 5], [49.5, 5], [front_l, 
 
 /* [Battery contacts: FASTON 250 male crimp tabs (TE 42475-4, 6.35 x 0.81 mm, 22-18 AWG)] */
 // X positions of the contact tabs, measured from the channel centre line.
-// Parkside X20V: B+, ID (BMS status, ~10k to B-), T (unused, ~512k), B-
+// Parkside X20V: B+, ID (BMS status, ~10k to B-), T (unused: a fixed ~10-12k on Peter's packs, no NTC), B-
 contact_x   = [-12, -4, 4, 12];   // measured: 8 mm pitch; seen from the front: +, ID, T, - (T not used)
 contact_z   = 5.5;  // tab centre below the plate face
 contact_used = [true, true, false, true];   // + ID T -: T needs no tab
@@ -155,6 +156,22 @@ led_bore_d = 7.0;   // bore behind the lip for the solder joints
 bezel_l    = 18;    // LED bore length along Y
 wire_ch    = 5;     // wire channel / groove width
 wire_gd    = 3;     // depth of the wire groove on the shelf side of the plate
+
+/* [Pack NTC: 10k bead (MF52-103, 2 mm head) in a sprung plunger in the channel ceiling] */
+// The bead sits in the face of a printed plunger that stands ntc_proud below the channel ceiling;
+// the pack's tongue slides over its chamfer and presses it up against a foam pad (or a pen
+// spring) that rests against the shelf. The leads (extended with wire) run up through the
+// plunger, along a groove on the shelf side of the plate and down through the end-wall bevel
+// into the gap in front of the slot PCB, to J7. Position: CHECK that the tongue top is flat here.
+ntc_on      = true;
+ntc_x       = 4;            // on the empty T contact's line: the groove runs straight back between the ID and B- pockets
+ntc_y       = rail_len - 16; // 16 mm in front of the contact face (the pack's contact slots are 9.8 deep)
+ntc_nose    = [6.0, 3.0];   // plunger nose: diameter, length (the face touches the pack)
+ntc_flange  = [8.0, 1.0];   // flange: diameter, thickness (above a 1 mm 45 deg cone from the nose)
+ntc_lip     = 2.0;          // the bore's lip (nose diameter + clearance) is this thick: nose sticks out ~1.15 mm
+ntc_cl      = 0.4;          // diametral clearance in the bore
+ntc_bead    = [2.4, 2.0];   // pocket for the bead in the plunger face: diameter, depth (bead flush)
+ntc_leads   = [2.6, 1.0];   // slot for the two leads (1.7 mm pitch) through the plunger
 
 /* [Cable access, slot bay] */
 // Rear part of the bay floor is open: 24 V IN/OUT screws and the I2C plug of the
@@ -278,6 +295,13 @@ module hole_y(d, l) {               // hole along Y: vertical when printed face-
     rotate([-90, 0, 0]) cylinder(d = d, h = l);
 }
 module hole_z(d, h) { translate([0, 0, -h]) cylinder(d = d, h = h + 2 * eps); }
+// vertical (Z) hole that prints horizontally (rear face on the bed, -Y up): teardrop pointing -Y
+module teardrop_z(d, h) {
+    linear_extrude(h) hull() {
+        circle(d = d);
+        polygon([[-d / 2 / sqrt(2), -d / 2 / sqrt(2)], [d / 2 / sqrt(2), -d / 2 / sqrt(2)], [0, -d / sqrt(2)]]);
+    }
+}
 
 // ------------------- interlocking dovetail (XZ profile, extruded along Y) --
 // c = clearance; x = 0 is where the dovetail starts to widen.
@@ -515,6 +539,16 @@ module slot_module() {
         translate([0, front_screw_y, -csk_recess - eps]) cylinder(d1 = csk_d, d2 = 0, h = csk_d / 2);
         // rear screw: inside the bay, under the PCB's screwdriver hole
         translate([rear_screw_x, rear_screw_y, plate_t + eps]) hole_z(screw_d, plate_t + 1);
+
+        // pack NTC plunger: bore up through the plate (lip at the channel ceiling), wire groove on
+        // the shelf side back to the end wall, then down through the bevel into the gap in front
+        // of the PCB (between the ID and B- tab pockets, where the T contact would be)
+        if (ntc_on) {
+            translate([ntc_x, ntc_y, -eps]) teardrop_z(ntc_nose[0] + ntc_cl, ntc_lip + 2 * eps);
+            translate([ntc_x, ntc_y, ntc_lip]) teardrop_z(ntc_flange[0] + ntc_cl + 0.2, plate_t - ntc_lip + eps);
+            translate([ntc_x - wire_ch / 2, ntc_y, plate_t - wire_gd]) cube([wire_ch, y_bay0 + 3.8 - ntc_y, wire_gd + eps]);
+            translate([ntc_x - 1.5, y_bay0 + 0.8, -wall_h - 1]) cube([3, 3, plate_t - wire_gd + wall_h + 1 + eps]);
+        }
 
         // status LED in the front bezel: round holes (vertical when printed face-down).
         // Counterbore for body + flange from the front, a lip as flange stop, and a
@@ -854,6 +888,21 @@ module switch_pin(adj = 0, flat = true) {
     if (flat) linear_extrude(pin_wh[0]) translate([0, pin_head[0] / 2]) polygon(pts);   // (y, z) on the bed
     else translate([-pin_wh[0] / 2, 0, 0]) rotate([90, 0, 90]) linear_extrude(pin_wh[0]) polygon(pts);
 }
+// NTC plunger, face (towards the pack) at z = 0: printed face down, so the face is bed-flat.
+// Glue the bead into the face pocket with thermal epoxy (flush), leads up through the slot.
+module ntc_plunger() {
+    n = ntc_nose; f = ntc_flange; c = 0.8;   // c: 45 deg chamfer on the face edge (the pack rides up on it)
+    difference() {
+        union() {
+            cylinder(d1 = n[0] - 2 * c, d2 = n[0], h = c);
+            translate([0, 0, c]) cylinder(d = n[0], h = n[1] - c);
+            translate([0, 0, n[1]]) cylinder(d1 = n[0], d2 = f[0], h = (f[0] - n[0]) / 2);
+            translate([0, 0, n[1] + (f[0] - n[0]) / 2]) cylinder(d = f[0], h = f[1]);
+        }
+        translate([0, 0, -eps]) cylinder(d = ntc_bead[0], h = ntc_bead[1] + eps);
+        translate([-ntc_leads[0] / 2, -ntc_leads[1] / 2, -eps]) cube([ntc_leads[0], ntc_leads[1], 20]);
+    }
+}
 module dummy_led() {
     color("white", 0.9) rotate([90, 0, 0]) {
         cylinder(d = 5.8, h = 1);
@@ -880,6 +929,14 @@ else if (part == "controller_lid") controller_lid();
 else if (part == "controller_closed") { controller_box(); color("steelblue", 0.6) controller_lid_installed(); }
 else if (part == "controller_lid_check") intersection() { controller_box(); translate([0, 0, 0.01]) controller_lid_installed(); }
 else if (part == "single") slot_module();
+else if (part == "ntc_plunger") ntc_plunger();
+// cut through the NTC plunger (pack seated: plunger pushed up flush), seen from the left
+else if (part == "ntc_section") {
+    color("steelblue") translate([ntc_x + 0.3, 0, 0]) rotate([0, -90, 0]) linear_extrude(0.3)
+        projection(cut = true) rotate([0, 90, 0]) translate([-ntc_x, 0, 0]) slot_module();
+    color("orange") translate([ntc_x, ntc_y, -0.3]) ntc_plunger();
+    color("darkgreen") translate([-pcb_w / 2, y_bay0 + 4.4, -pcb_z - pcb_t]) cube([pcb_w, pcb_l, pcb_t]);
+}
 else if (part == "switch_pins") for (i = [0 : len(pin_adj) - 1]) translate([0, i * 8, 0]) switch_pin(pin_adj[i]);
 // cut through the switch, pin and end wall at the pin (pack seated), seen from the left
 else if (part == "switch_section") {

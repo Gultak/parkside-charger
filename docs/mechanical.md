@@ -93,6 +93,31 @@
      heads 1.3, 1.8 and 2.3 mm thick: a thicker head clicks earlier. Use the 1.8 mm one; the
      others are spares for a switch that clicks later or earlier (seated lever at 6.5 / 5.5 mm).
   5. Plug the wires onto J4 when the board goes in.
+- The **pack thermistor** (10k MF52-103, 2 mm bead, B 3435) sits in the face of a printed
+  **plunger** (`ntc_plunger.stl`) in a bore in the channel ceiling, 16 mm in front of the contact
+  face on the line of the empty T contact (`ntc_x`, `ntc_y`; check that the tongue top is flat
+  there on your pack). The plunger's nose stands about 1.1 mm proud of the ceiling; the pack's
+  tongue slides over its chamfer and pushes it up, against a pad of soft foam (or a short pen
+  spring) that rests against the shelf. The leads run up through the plunger, along a groove on
+  the shelf side of the plate and down through the end-wall bevel into the gap in front of the
+  slot PCB, to J7.
+
+  ![Section through the NTC plunger, pack seated](img/ntc_section.png)
+
+  **Fitting the thermistor** (before the module goes on the shelf):
+  1. Solder about 15 cm of thin wire (a cut Dupont jumper, female end) to each lead, heat-shrink
+     the joints, keep them short (the leads are only 28 mm).
+  2. Thread the wires through the plunger's slot from the face side and pull the bead into its
+     pocket. Glue it in **flush** with a drop of thermal epoxy (or CA, then a thin smear of
+     thermal paste on the face). Optional: a 6 mm copper or aluminium disc (0.3–0.5 mm) glued
+     over the face spreads the contact.
+  3. Push the wires up through the bore from the channel side, then the plunger in after them.
+     Lay the wires in the groove on top of the plate, down through the slot behind the end wall,
+     and plug them onto J7 (polarity doesn't matter).
+  4. Put a piece of soft foam about 8 mm across and 7 mm thick (or a pen spring) into the bore
+     on top of the plunger, beside the wires. Mounting the module on the shelf closes the bore.
+  5. Check with a pack: the plunger must go up smoothly and spring back when the pack comes out.
+     Leave RT1 off the slot board when J7 is used.
 - A separate **controller box** holds the ESP32-C6 main board and, in its own closed mains
   compartment, the **Mean Well LOP-300-24** (or LOP-400-24) open-frame PSU (`psu` parameter;
   `psu = "none"` gives the old board-only tray). Mount it at least 5 cm away from the batteries.
@@ -175,6 +200,7 @@ For the end modules, add `-D joint_left=false` (leftmost, no groove) or `-D join
 | `joint_gauge.stl` | 1 | as exported | Tests the dovetail fit |
 | `gauge.stl`, `end_gauge.stl` | 1 each | as exported (rear face down) | Test the front end + latch, and the channel end + contacts |
 | `switch_pins.stl` | 1 per slot (3 pins, use one) | as exported (lying flat) | Push pins for the microswitch, three head thicknesses. PETG, 100 % infill |
+| `ntc_plunger.stl` | 1 per slot | as exported (face on the bed) | Thermistor plunger; the bed side touches the pack, so keep it flat (no brim). PETG, 100 % infill |
 | `slot_cover.stl` | 1 per slot | floor on the bed (as exported) | Clip-on bay cover. Print it in **PETG (V-0)**: the spring tabs need its flexibility |
 | `controller.stl` | 1 | open side up | All cable notches open to the top, so no support is needed (the gland hole is a short bridge). Print the box with the PSU in **ASA, PC or flame-retardant (V-0) PETG**: the PSU's heatsinks get warm |
 | `controller_lid.stl` | 1 | flat | |
@@ -191,6 +217,7 @@ For the end modules, add `-D joint_left=false` (leftmost, no groove) or `-D join
 | 3 | **Contact tabs:** 6.3 mm (FASTON 250) male crimp tabs with a **locking lance** (the housing-lock type: a springy tongue punched out of the blade near its root), uninsulated, one each for +, ID and − (the T contact stays empty). Crimp each onto about 15 cm of **0.75 mm² (18 AWG) silicone wire** (red for +, black for −, any colour for ID) with an open-barrel crimper. Before the slot board goes in, push each tab **tip first from the bay side** into its pocket, with the barrel (and lance) facing the **middle** of the block, until the side ears sit on the taper. It then sticks out of the contact face by about 9 mm (`contact_len`). **Glue it in** from the bay side with a drop of epoxy or CA: the lance gets pressed flat in the slot and doesn't hold it (set `lance_window = true` for the old click-in pocket). The ears take the battery's push; the glue keeps the tab from falling out. Try the fit on the end gauge before gluing. The pockets are sized for tabs 6.2 × 0.7 mm, 14 mm from the tip to the ears (`tab_flat`), lance from 9 to 13 mm (`lance_root`, `lance_end`), standing 2 mm off the blade (`lance_h`), ears 8 mm across (`ear_w`): measure yours and adjust. |
 | 1 | Microswitch **Omron D2F-01L** (hinge lever; the pocket is sized for the D2F body, 13 × 6.5 × 5.8 mm) + **2 × M2 × 10** self-tapping screws + 1 printed push pin (`switch_pins.stl`) |
 | 1 | 5 mm (T-1¾) RGB LED, **common cathode**, diffused, e.g. Kingbright L-154A4SUREQBFZGEW. Any standard 5 mm LED with a 5.8 mm flange fits. 4-wire cable to the slot PCB |
+| 1 | 10k NTC thermistor **MF52-103** (B 3435, 2 mm bead), 2 × 15 cm thin wire with a female Dupont end, thermal epoxy, a piece of soft foam (about 8 × 7 mm) or a short pen spring, printed plunger (`ntc_plunger.stl`) |
 | 1 | Slot PCB 72 × 47.5 mm (slides into the card guides from the rear) |
 
 ## Mounting
