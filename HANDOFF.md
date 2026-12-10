@@ -630,10 +630,10 @@ unconnected pads, only the usual silkscreen warnings; no via-in-pad except the L
 - **N-S4 (fixed, firmware):** die temperature uses the LTC4162 formula `n × 0.0215 − 264.4`.
 - **N-S1 (board, 2026-12-10, Peter's choice):** J7 2-pin header for an external NTC on wires
   pressed against the pack, in place of RT1 (fit one, not both). The pack's T contact was checked
-  first: a fixed resistor on all of Peter's packs, so no 4th contact. Holder: printed sprung plunger
-  (`ntc_plunger`) in the channel ceiling, 16 mm before the contact face on the T line, wires in a
-  shelf-side groove to J7. Thermistor: Peter's MF52-103 (10k, B 3435); slot.yaml `ntc_beta: 3435`.
-  Not test-printed; check that the pack's tongue top is flat at `ntc_y`.
+  first: a fixed resistor on all of Peter's packs, so no 4th contact. Holder (2026-12-10, Peter: not on the tongue, that's over the
+  pack's PCB): sprung plunger in a printed tube (`ntc_plunger`, `ntc_holder`) screwed to the bay
+  cover's front face, pressing horizontally on the pack's front face 14 mm below its top, in line
+  with J7. Thermistor: Peter's MF52-103 (10k, B 3435); slot.yaml `ntc_beta: 3435`. Not test-printed.
 - **Open:** N-C2 measure
   Q1 at full budget.
 

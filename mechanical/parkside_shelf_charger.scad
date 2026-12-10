@@ -19,6 +19,7 @@
 //    openscad -D 'part="end_gauge"'      -o end_gauge.stl       parkside_shelf_charger.scad
 //    openscad -D 'part="joint_gauge"'    -o joint_gauge.stl     parkside_shelf_charger.scad
 //    openscad -D 'part="ntc_plunger"'    -o ntc_plunger.stl     parkside_shelf_charger.scad
+//    openscad -D 'part="ntc_holder"'     -o ntc_holder.stl      parkside_shelf_charger.scad
 //  End modules: add -D joint_left=false (leftmost) or -D joint_right=false (rightmost).
 //    openscad -D 'part="controller"'     -o controller.stl      parkside_shelf_charger.scad
 //    openscad -D 'part="controller_lid"' -o controller_lid.stl  parkside_shelf_charger.scad
@@ -30,7 +31,7 @@
 //  plate occupies 0..plate_t and its top face touches the shelf.
 // =====================================================================
 
-part = "assembly"; // [slot, slot_cover, switch_pins, ntc_plunger, ntc_section, switch_section, gauge, end_gauge, joint_gauge, controller, controller_preview, controller_lid, assembly, single, joint_section, joint_check]
+part = "assembly"; // [slot, slot_cover, switch_pins, ntc_plunger, ntc_holder, ntc_section, switch_section, gauge, end_gauge, joint_gauge, controller, controller_preview, controller_lid, assembly, single, joint_section, joint_check]
 
 /* [Battery interface: MEASURE YOUR PACK] */
 chan_w   = 46.9;  // clear width between the rail walls, above the lips (tongue width 46.3 + 0.6)
@@ -157,19 +158,26 @@ bezel_l    = 18;    // LED bore length along Y
 wire_ch    = 5;     // wire channel / groove width
 wire_gd    = 3;     // depth of the wire groove on the shelf side of the plate
 
-/* [Pack NTC: 10k bead (MF52-103, 2 mm head) in a sprung plunger in the channel ceiling] */
-// The bead sits in the face of a printed plunger that stands ntc_proud below the channel ceiling;
-// the pack's tongue slides over its chamfer and presses it up against a foam pad (or a pen
-// spring) that rests against the shelf. The leads (extended with wire) run up through the
-// plunger, along a groove on the shelf side of the plate and down through the end-wall bevel
-// into the gap in front of the slot PCB, to J7. Position: CHECK that the tongue top is flat here.
+/* [Pack NTC: 10k bead (MF52-103, 2 mm head) on a sprung plunger against the pack's front face] */
+// The pack's front face (below the tongue, the end that goes in first) sits next to the cells.
+// Measured by Peter (2026-12-10), from the body's top surface (where the tongue starts):
+// 8 Ah: vertical, 15 mm behind the prong tips; 2 Ah / 4 Ah: 15 mm behind at the top, sloping
+// back to 20 mm at 30 mm down; pack thickness 37 (2 Ah) / 55 (4 Ah) / 57 mm (8 Ah).
+// A printed tube (ntc_holder) is screwed to the outside of the bay cover's front face with
+// 2 x M2 and reaches forward under the end wall; the plunger in it is pushed forward by a pen
+// spring that rests against the cover. The seated pack pushes the plunger back by ~2 (2/4 Ah)
+// to ~4.5 mm (8 Ah). Wires run back through the plunger, the spring and a hole in the cover to J7.
 ntc_on      = true;
-ntc_x       = 4;            // on the empty T contact's line: the groove runs straight back between the ID and B- pockets
-ntc_y       = rail_len - 16; // 16 mm in front of the contact face (the pack's contact slots are 9.8 deep)
-ntc_nose    = [6.0, 3.0];   // plunger nose: diameter, length (the face touches the pack)
-ntc_flange  = [8.0, 1.0];   // flange: diameter, thickness (above a 1 mm 45 deg cone from the nose)
-ntc_lip     = 2.0;          // the bore's lip (nose diameter + clearance) is this thick: nose sticks out ~1.15 mm
-ntc_cl      = 0.4;          // diametral clearance in the bore
+ntc_x       = -11;          // across: in line with J7 on the slot PCB  CHECK: face flat here on your packs
+ntc_dz      = 14;           // plunger axis below the body's top surface (all three packs are flat there)
+ntc_z       = -body_top - 0.3 - ntc_dz;   // = -18.3: axis below the plate face
+ntc_tip     = 58.5;         // plunger tip (Y) with no pack; faces seated at ~63.0 (8 Ah) and ~60.7 (2/4 Ah)
+ntc_tube_y  = 64.5;         // front end of the tube (stays clear of the 8 Ah face at ~63.0)
+ntc_nose    = [6.0, 6.7];   // plunger nose: diameter, length to the cone (tip at ntc_tip with the cone on the lip)
+ntc_flange  = [8.0, 1.5];   // flange: diameter, thickness (behind a 1 mm 45 deg cone from the nose)
+ntc_bore    = 8.6;          // tube bore (flange + clearance); the front lip is nose + 0.4
+ntc_tube_t  = 1.6;          // tube wall
+ntc_foot    = [20, 13, 4];  // foot against the cover: X, Z, thickness (Y); 2 x M2 at +-7.5 mm
 ntc_bead    = [2.4, 2.0];   // pocket for the bead in the plunger face: diameter, depth (bead flush)
 ntc_leads   = [2.6, 1.0];   // slot for the two leads (1.7 mm pitch) through the plunger
 
@@ -540,16 +548,6 @@ module slot_module() {
         // rear screw: inside the bay, under the PCB's screwdriver hole
         translate([rear_screw_x, rear_screw_y, plate_t + eps]) hole_z(screw_d, plate_t + 1);
 
-        // pack NTC plunger: bore up through the plate (lip at the channel ceiling), wire groove on
-        // the shelf side back to the end wall, then down through the bevel into the gap in front
-        // of the PCB (between the ID and B- tab pockets, where the T contact would be)
-        if (ntc_on) {
-            translate([ntc_x, ntc_y, -eps]) teardrop_z(ntc_nose[0] + ntc_cl, ntc_lip + 2 * eps);
-            translate([ntc_x, ntc_y, ntc_lip]) teardrop_z(ntc_flange[0] + ntc_cl + 0.2, plate_t - ntc_lip + eps);
-            translate([ntc_x - wire_ch / 2, ntc_y, plate_t - wire_gd]) cube([wire_ch, y_bay0 + 3.8 - ntc_y, wire_gd + eps]);
-            translate([ntc_x - 1.5, y_bay0 + 0.8, -wall_h - 1]) cube([3, 3, plate_t - wire_gd + wall_h + 1 + eps]);
-        }
-
         // status LED in the front bezel: round holes (vertical when printed face-down).
         // Counterbore for body + flange from the front, a lip as flange stop, and a
         // wider bore behind for the solder joints.
@@ -640,6 +638,11 @@ module slot_cover() {
                     && (x + cov_vent_w < cov_i2c[0] - 1.5 || x > cov_i2c[1] + 1.5))
                     translate([x, cov_back_y() - eps, -pcb_z - pcb_t - 1 - 6]) cube([cov_vent_w, cov_t + 2 * eps, 6]);
             }
+        }
+        // pack NTC holder: wire + spring hole and 2 x M2 clearance holes in the front face
+        if (ntc_on) {
+            translate([ntc_x, yf - eps, ntc_z]) rotate([-90, 0, 0]) cylinder(d = 4, h = cov_t + 2 * eps);
+            for (dx = [-7.5, 7.5]) translate([ntc_x + dx, yf - eps, ntc_z]) rotate([-90, 0, 0]) cylinder(d = 2.4, h = cov_t + 2 * eps);
         }
         // closed hole for the I2C cable: thread the plug through before plugging it in
         translate([cov_i2c[0], cov_back_y() - eps, -cov_i2c[3]]) cube([cov_i2c[1] - cov_i2c[0], cov_t + 2 * eps, cov_i2c[3] - cov_i2c[2]]);
@@ -889,9 +892,9 @@ module switch_pin(adj = 0, flat = true) {
     else translate([-pin_wh[0] / 2, 0, 0]) rotate([90, 0, 90]) linear_extrude(pin_wh[0]) polygon(pts);
 }
 // NTC plunger, face (towards the pack) at z = 0: printed face down, so the face is bed-flat.
-// Glue the bead into the face pocket with thermal epoxy (flush), leads up through the slot.
+// Glue the bead into the face pocket with thermal epoxy (flush), leads back through the slot.
 module ntc_plunger() {
-    n = ntc_nose; f = ntc_flange; c = 0.8;   // c: 45 deg chamfer on the face edge (the pack rides up on it)
+    n = ntc_nose; f = ntc_flange; c = 0.8;   // c: 45 deg chamfer on the face edge
     difference() {
         union() {
             cylinder(d1 = n[0] - 2 * c, d2 = n[0], h = c);
@@ -901,6 +904,22 @@ module ntc_plunger() {
         }
         translate([0, 0, -eps]) cylinder(d = ntc_bead[0], h = ntc_bead[1] + eps);
         translate([-ntc_leads[0] / 2, -ntc_leads[1] / 2, -eps]) cube([ntc_leads[0], ntc_leads[1], 20]);
+    }
+}
+// NTC holder tube, foot (cover side) at z = 0, front lip at the top: printed standing on its foot.
+// The lip's underside is a 45 deg cone (no overhang); the plunger goes in from the foot end.
+function ntc_tube_l() = (y_bay0 + 0.2) - ntc_tube_y;    // cover front face (yf) -> tube front
+module ntc_holder() {
+    l = ntc_tube_l(); od = ntc_bore + 2 * ntc_tube_t; lip = ntc_nose[0] + 0.4; ft = ntc_foot;
+    difference() {
+        union() {
+            translate([-ft[0] / 2, -ft[1] / 2, 0]) cube([ft[0], ft[1], ft[2]]);
+            cylinder(d = od, h = l);
+        }
+        translate([0, 0, -eps]) cylinder(d = ntc_bore, h = l - 2);
+        translate([0, 0, l - 2 - eps]) cylinder(d1 = ntc_bore, d2 = lip, h = (ntc_bore - lip) / 2 + eps);
+        translate([0, 0, -eps]) cylinder(d = lip, h = l + 2 * eps);
+        for (dx = [-7.5, 7.5]) translate([dx, 0, -eps]) cylinder(d = 1.8, h = ft[2] + 2 * eps);
     }
 }
 module dummy_led() {
@@ -930,12 +949,18 @@ else if (part == "controller_closed") { controller_box(); color("steelblue", 0.6
 else if (part == "controller_lid_check") intersection() { controller_box(); translate([0, 0, 0.01]) controller_lid_installed(); }
 else if (part == "single") slot_module();
 else if (part == "ntc_plunger") ntc_plunger();
-// cut through the NTC plunger (pack seated: plunger pushed up flush), seen from the left
-else if (part == "ntc_section") {
-    color("steelblue") translate([ntc_x + 0.3, 0, 0]) rotate([0, -90, 0]) linear_extrude(0.3)
-        projection(cut = true) rotate([0, 90, 0]) translate([-ntc_x, 0, 0]) slot_module();
-    color("orange") translate([ntc_x, ntc_y, -0.3]) ntc_plunger();
-    color("darkgreen") translate([-pcb_w / 2, y_bay0 + 4.4, -pcb_z - pcb_t]) cube([pcb_w, pcb_l, pcb_t]);
+else if (part == "ntc_holder") ntc_holder();
+// cut through the NTC holder at its axis, 8 Ah pack seated (plunger pushed back), seen from the left
+else if (part == "ntc_section") intersection() {
+    union() {
+        color("lightgray") slot_module();
+        color("dimgray") slot_cover();
+        color("orange") translate([ntc_x, y_bay0 + 0.2, ntc_z]) rotate([90, 0, 0]) ntc_holder();
+        color("red") translate([ntc_x, 63.0, ntc_z]) rotate([-90, 0, 0]) ntc_plunger();
+        color("darkgreen") translate([-pcb_w / 2, y_bay0 + 4.4, -pcb_z - pcb_t]) cube([pcb_w, pcb_l, pcb_t]);
+        color("forestgreen", 0.6) translate([ntc_x - 15, 30, -body_top - 0.3 - 57]) cube([30, 33, 57]);   // 8 Ah body
+    }
+    translate([ntc_x - 50, 0, -70]) cube([50, 200, 100]);
 }
 else if (part == "switch_pins") for (i = [0 : len(pin_adj) - 1]) translate([0, i * 8, 0]) switch_pin(pin_adj[i]);
 // cut through the switch, pin and end wall at the pin (pack seated), seen from the left

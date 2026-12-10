@@ -51,8 +51,8 @@ so it isn't worth the risk.
   4.55 V (R17/R18) → PCA9554 IO6. High = released = BMS fault / deep discharge / no pack.
 - **Thermistor:** the LTC4162 reads a 10 kΩ NTC through NTCBIAS 10 kΩ 0.1 %: either RT1 (B 3380,
   at the front edge, reads the PCB) or an external NTC on wires plugged into J7 (2.54 mm header
-  next to RT1), pressed against the pack (MF52-103, 10k B 3435, in the printed plunger, see
-  docs/mechanical.md). Fit one, never both; set `ntc_r25` / `ntc_beta` in the
+  next to RT1), pressed against the pack (MF52-103, 10k B 3435, on a sprung plunger against the
+  pack's front face, see docs/mechanical.md). Fit one, never both; set `ntc_r25` / `ntc_beta` in the
   slot's YAML to the part fitted. The pack's own NTC is in series with its BMS transistor on ID and
   pulsed, and the pack's 4th contact (near −) is a fixed ~10-12 kΩ resistor (Peter measured no
   change between 12 and 22 °C), so neither is used.
