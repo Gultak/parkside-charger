@@ -105,7 +105,12 @@ PARTS = {
     # next to the battery contacts. The pack's own NTC sits in series with its BMS
     # transistor on the ID contact and is pulsed, so it is not usable for the LTC4162.
     "RT1": ("10k NTC B3380", "Device:Thermistor", "Resistor_SMD:R_0603_1608Metric",
-            {"1": "NTC", "2": "GND"}, "Murata NCP18XH103F03RB (10k, B25/50 3380, 1%)"),
+            {"1": "NTC", "2": "GND"}, "Murata NCP18XH103F03RB (10k, B25/50 3380, 1%); leave out when J7 carries a pack NTC"),
+    # External NTC on wires (Peter, 2026-12-10): pressed against the pack in the slot, so the
+    # LTC4162 reads the pack instead of the PCB. Fit EITHER RT1 OR a thermistor on J7, never both
+    # (parallel NTCs read wrong); set ntc_r25 / ntc_beta in the slot's YAML to the fitted part.
+    "J7": ("NTC", "Connector_Generic:Conn_01x02", "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical",
+           {"1": "NTC", "2": "GND"}, "2.54 mm pin header (Dupont cable): external 10k NTC at the pack"),
     # Pack ID contact: 5 V through 10k like the Parkside charger / soldering iron (keeps
     # the pack's BMS awake), RC filter ~0.5 s against its short releases, comparator at
     # 4.55 V: BMS_FAULT high = line released (fault, deep discharge, no pack).
@@ -187,6 +192,6 @@ for _i, _n in enumerate(TEST_POINTS, 1):
 NOT_IN_ORDER_BOM = {
     **{f"TP{_i}": "test point (bare pad)" for _i in range(1, len(TEST_POINTS) + 1)},
     "J1": "at hand (XT30PW-M)", "J6": "at hand (XT30PW-F)",
-    "J4": "at hand (2.54 mm pin header)", "J5": "at hand (2.54 mm pin header)",
+    "J4": "at hand (2.54 mm pin header)", "J5": "at hand (2.54 mm pin header)", "J7": "at hand (2.54 mm pin header)",
     "J3": "at hand (3-pole 5.0 mm screw terminal)",
 }

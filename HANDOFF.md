@@ -192,6 +192,7 @@ cd electronics/controller-board && /usr/bin/python3 tools/build.py
   - J2 JST-XH 4-pin I²C (SCL SDA GND 5V)
   - J4 2-pin header (switch)
   - J5 4-pin header for the Inolux INL-5TB4URGB25 RGB LED: 1 B, 2 R, 3 GND (common cathode), 4 G
+  - J7 2-pin header for an external pack NTC (1 NTC, 2 GND); fit RT1 or J7, not both
 - **Other parts:**
   - L1 Vishay IHLP-2525CZ 6.8 µH
   - Bleed resistors R13/R14: 100 Ω 2 W axial, mounted 2–3 mm above the board
@@ -627,8 +628,10 @@ unconnected pads, only the usual silkscreen warnings; no via-in-pad except the L
   back at 120–125 °C die).
 - **N-C1 (fixed, docs):** C2 (1 µF gate-source) is fitted and wanted; docs said it was removed.
 - **N-S4 (fixed, firmware):** die temperature uses the LTC4162 formula `n × 0.0215 − 264.4`.
-- **Open (Peter to decide after reading the report):** N-S1 slot NTC reads the PCB (pads for a leaded
-  NTC at the contact block?); N-C2 measure
+- **N-S1 (board, 2026-12-10, Peter's choice):** J7 2-pin header for an external NTC on wires
+  pressed against the pack, in place of RT1 (fit one, not both). The pack's T contact was checked
+  first: a fixed resistor on all of Peter's packs, so no 4th contact. Mechanical holder still open.
+- **Open:** N-C2 measure
   Q1 at full budget.
 
 ## 11. Open items / next steps

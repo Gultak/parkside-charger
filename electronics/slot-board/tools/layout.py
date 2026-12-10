@@ -34,6 +34,7 @@ PLACE = {
     "D2": (44.2, 12.6, 0),
     # board NTC at the front edge, next to the battery contacts
     "RT1": (28.5, 3.5, 0),
+    "J7": (24.0, 7.5, 90),   # external pack NTC (fit RT1 or J7), front edge like J4
     # pack ID / BMS input: pull-up, RC filter, reference, comparator
     # (front left, next to the ID contact of J3, where the board had room to spare)
     "R15": (6.0, 6.0, 0), "R16": (10.5, 6.0, 0), "R17": (15.0, 6.0, 0), "R18": (19.5, 6.0, 0),
@@ -188,7 +189,7 @@ SCH_PLACE = {
     # bleed
     "R11": (225, 215), "R12": (237, 222), "Q3": (265, 215), "R13": (290, 205), "R14": (300, 205),
     # board NTC, pack ID / BMS input
-    "RT1": (212, 118),
+    "RT1": (212, 118), "J7": (224, 118),
     "R15": (320, 105), "R16": (335, 115), "C15": (347, 125), "R17": (362, 100), "R18": (362, 122),
     "U4": (385, 112), "C16": (400, 125),
 }

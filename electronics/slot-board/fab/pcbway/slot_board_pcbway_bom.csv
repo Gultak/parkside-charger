@@ -30,6 +30,6 @@ Item #,Designator,Qty,Manufacturer,Mfg Part #,Description / Value,Package/Footpr
 29,"R13,R14",2,Vishay,PR02000201000JR500,"Resistor 100 Ohm 2 W metal film, axial; mount 2-3 mm above the board (100 2W)",R_Axial_DIN0414_L11.9mm_D4.5mm_P15.24mm_Horizontal,THT,Mount 2-3 mm above the board (heat)
 30,J1,1,Amass,XT30PW-M,"XT30 PCB connector, right angle, male (24V IN)",AMASS_XT30PW-M_1x02_P2.50mm_Horizontal,THT,DO NOT PLACE (customer fits it)
 31,J3,1,Phoenix Contact,1715035,"Screw terminal 3-pole 5.0 mm (MKDS 1,5/3) (BATTERY)","TerminalBlock_Phoenix_MKDS-1,5-3_1x03_P5.00mm_Horizontal",THT,DO NOT PLACE (customer fits it)
-32,J4,1,generic,-,Pin header 1x2 2.54 mm (SWITCH),PinHeader_1x02_P2.54mm_Vertical,THT,DO NOT PLACE (customer fits it)
+32,"J4,J7",2,generic,-,Pin header 1x2 2.54 mm (NTC / SWITCH),PinHeader_1x02_P2.54mm_Vertical,THT,DO NOT PLACE (customer fits it)
 33,J5,1,generic,-,Pin header 1x4 2.54 mm (LED),PinHeader_1x04_P2.54mm_Vertical,THT,DO NOT PLACE (customer fits it)
 34,J6,1,Amass,XT30PW-F,"XT30 PCB connector, right angle, female (24V OUT)",AMASS_XT30PW-F_1x02_P2.50mm_Horizontal,THT,DO NOT PLACE (customer fits it)

@@ -135,7 +135,7 @@ parkside_slot:
     max_charge_current: 1.5A
     presence_switch: slot${n}_switch
     bms_fault_input: slot${n}_bms_fault
-    ntc_beta: 3380 # Murata NCP18XH103F03RB on the slot board
+    ntc_beta: 3380 # Murata NCP18XH103F03RB (RT1); for an external NTC on J7 set its B (and ntc_r25)
     led_red: slot${n}_led_r
     led_green: slot${n}_led_g
     led_blue: slot${n}_led_b

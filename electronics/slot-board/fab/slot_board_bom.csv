@@ -39,7 +39,7 @@ Qty,References,Value,Footprint,MPN / notes
 1,R15,10k,R_0603_1608Metric,ID pull-up
 1,R16,100k,R_0603_1608Metric,
 1,R18,100k,R_0603_1608Metric,-> 4.55 V
-1,RT1,10k NTC B3380,R_0603_1608Metric,"Murata NCP18XH103F03RB (10k, B25/50 3380, 1%)"
+1,RT1,10k NTC B3380,R_0603_1608Metric,"Murata NCP18XH103F03RB (10k, B25/50 3380, 1%); leave out when J7 carries a pack NTC"
 1,U1,LTC4162EUFD-LAD,QFN-28-1EP_4x5mm_P0.5mm_EP2.65x3.65mm_ThermalVias,Analog Devices LTC4162EUFD-LAD#PBF (I2C adjustable!)
 1,U2,PCA9554PW,TSSOP-16_4.4x5mm_P0.65mm,"NXP PCA9554PW (or TCA9554PWR), address 0x20"
 1,U3,PESD5V2S2UT,SOT-23,Nexperia PESD5V2S2UT-QR (about 72 pF per line at 5 V)
