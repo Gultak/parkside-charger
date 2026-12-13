@@ -94,4 +94,4 @@ Both boards use JLCPCB 4-layer 1 oz rules (`FAB_RULES = "jlcpcb"`, `COPPER_OZ = 
 - [ ] Verify physical dimensions: 22 AWG slot cable insulation OD (≥1.3 mm), spade tab `ear_w`, Lumex LED `led_cut`/`led_panel_t`, fan screw diameter (~5 mm), `xt30_nose`/`xt30_gap`.
 - [ ] Test-print updated `end_gauge` (includes switch pin channel + `contact_len = 9.0`), `joint_gauge` (`jt_clear = 0.10`, `jt_tip = 9`), `switch_pins`, and `ntc_holder`/`ntc_plunger`.
 - [ ] Bench-test `N-C2` (`Q1` temp at full 10 A budget) and controller 5 V `F2`/`F3` short trip behavior (`NANOSMDC035F` fallback if 5 V sags).
-- [ ] First real ESPHome build & current-limited bring-up (see `docs/firmware.md` bring-up checklist).
+- [ ] Current-limited hardware bring-up (see `docs/firmware.md` bring-up checklist; first real ESPHome 2026.11.3 / ESP-IDF 5.5.6 ESP32-C6 compile passed with all 16 slots: RAM 38.9 %, Flash 61.1 %).

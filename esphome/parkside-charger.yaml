@@ -332,7 +332,11 @@ interval:
             if (te > id(max_enclosure_temp).state) enc_hot = true;
             else if (te < id(max_enclosure_temp).state - 3) enc_hot = false;
           }
-          if (enc_hot) why.push_back(str_sprintf("enclosure %.1f °C too hot", te));
+          if (enc_hot) {
+            char buf[48];
+            snprintf(buf, sizeof(buf), "enclosure %.1f °C too hot", te);
+            why.push_back(buf);
+          }
 
           // C) Home Assistant connection
           bool api_ok = api::global_api_server != nullptr && api::global_api_server->is_connected();
@@ -348,7 +352,11 @@ interval:
             if (tr > id(max_room_temp).state) room_hot = true;
             else if (tr < id(max_room_temp).state - 2) room_hot = false;
           }
-          if (room_hot) why.push_back(str_sprintf("room %.1f °C too hot", tr));
+          if (room_hot) {
+            char buf[48];
+            snprintf(buf, sizeof(buf), "room %.1f °C too hot", tr);
+            why.push_back(buf);
+          }
 
           std::string reason;
           for (auto &w : why) reason += (reason.empty() ? "" : ", ") + w;
@@ -393,7 +401,7 @@ interval:
     then:
       - lambda: |-
           bool alarm = (id(enclosure_temp).has_state() && id(enclosure_temp).state > 50) || id(fan_fault_bs).state;
-          for (auto *s : id(charger)->slots())
+          for (auto *s : id(charger).slots())
             alarm |= s->phase() == esphome::parkside_charger::Phase::FAULT;
           id(buzzer_out).set_state(alarm);
 

@@ -2,6 +2,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <cstdio>
 
 #include "esphome/core/hal.h"
 #include "esphome/core/helpers.h"
@@ -59,14 +60,18 @@ bool ParksideSlot::configure_chip_() {
   // cell_count reads 0 ("unknown") whenever the charger is not enabled, e.g. without
   // input power or while suspended (datasheet: CHEM_CELLS_REG) - only check real values.
   if (cells != 0 && cells != this->cells_) {
-    this->fault_text_ = str_sprintf("CELLS pins strap %u cells, expected %u", cells, this->cells_);
+    char buf[64];
+    std::snprintf(buf, sizeof(buf), "CELLS pins strap %u cells, expected %u", cells, this->cells_);
+    this->fault_text_ = buf;
     ESP_LOGE(TAG, "Slot %u: %s - charging blocked", this->slot_number_, this->fault_text_.c_str());
     this->phase_ = Phase::FAULT;
   }
   // chem 0 = LTC4162_LAD (adjustable LTC4162-L); 1..3 = fixed 4.2/4.1/4.0 V Li-ion
   // versions; 4+ = LiFePO4 / lead-acid variants which must never charge a Li-ion pack.
   if (chem > 3) {
-    this->fault_text_ = str_sprintf("wrong charger IC variant (chem=%u, need LTC4162-L)", chem);
+    char buf[64];
+    std::snprintf(buf, sizeof(buf), "wrong charger IC variant (chem=%u, need LTC4162-L)", chem);
+    this->fault_text_ = buf;
     ESP_LOGE(TAG, "Slot %u: %s - charging blocked", this->slot_number_, this->fault_text_.c_str());
     this->phase_ = Phase::FAULT;
   } else if (chem != 0) {
@@ -749,8 +754,11 @@ void ParksideSlot::publish_all_() {
       s = t <= V_STORAGE + 0.001f ? "Holding storage level" : t >= V_FULL - 0.001f ? "Full" : "Ready";
     if ((this->phase_ == Phase::CHARGING || this->phase_ == Phase::DONE || this->phase_ == Phase::IDLE ||
          this->phase_ == Phase::BLEEDING || this->phase_ == Phase::WAIT_POWER) &&
-        !std::isnan(t) && t > 0)
-      s += str_sprintf(" (target %.0f %%)", soc_from_ocv_(t));
+        !std::isnan(t) && t > 0) {
+      char buf[32];
+      std::snprintf(buf, sizeof(buf), " (target %.0f %%)", soc_from_ocv_(t));
+      s += buf;
+    }
     this->status_ts_->publish_state(s);
   }
   auto pub = [](sensor::Sensor *s, float v) {
@@ -886,10 +894,15 @@ void ParksideCharger::update() {
       s = "Stopped: enclosure too hot";
     else if (!this->enabled_)
       s = "Disabled";
-    else if (charging > 0)
-      s = str_sprintf("Charging %d of %d", charging, present);
-    else
-      s = str_sprintf("Idle, %d batteries", present);
+    else if (charging > 0) {
+      char buf[32];
+      std::snprintf(buf, sizeof(buf), "Charging %d of %d", charging, present);
+      s = buf;
+    } else {
+      char buf[32];
+      std::snprintf(buf, sizeof(buf), "Idle, %d batteries", present);
+      s = buf;
+    }
     if (s != this->last_status_) {
       this->last_status_ = s;
       this->status_ts_->publish_state(s);

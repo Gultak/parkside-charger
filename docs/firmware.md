@@ -22,10 +22,8 @@ Build:
 cd esphome && cp secrets.yaml.example secrets.yaml && esphome run parkside-charger.yaml
 ```
 
-The config was validated with ESPHome **2026.10.2** (`esphome config`). The code generation and a
-C++ compile check against the real ESPHome headers pass. A full ESP32-C6 firmware build could not
-run here because the ESP-IDF download server was blocked, so the first real build happens on your
-machine.
+The config compiles cleanly for ESP32-C6 (`esp-idf` 5.5.6) with ESPHome **2026.11.3**
+(`esphome compile parkside-charger.yaml`, all 16 slots enabled: RAM 38.9 %, Flash 61.1 %).
 
 Run the state-machine simulation:
 
