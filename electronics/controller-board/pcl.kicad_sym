@@ -70,9 +70,9 @@
   )
   (symbol "ESD_2CH" (in_bom yes) (on_board yes)
     (property "Reference" "U" (at -3.81 6.35 0) (effects (font (size 1.27 1.27)) (justify left bottom)))
-    (property "Value" "PESD5V0S2UT" (at 3.81 6.35 0) (effects (font (size 1.27 1.27)) (justify right bottom)))
+    (property "Value" "PESD5V2S2UT" (at 3.81 6.35 0) (effects (font (size 1.27 1.27)) (justify right bottom)))
     (property "Footprint" "Package_TO_SOT_SMD:SOT-23" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
-    (property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/PESD5V0S2UT.pdf" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/PESD5V2S2UT.pdf" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
     (property "ki_description" "Double ESD protection diode array, common anode" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
     (symbol "ESD_2CH_0_1"
       (rectangle (start -3.81 5.08) (end 3.81 -2.54) (stroke (width 0.254) (type default)) (fill (type background)))

@@ -82,8 +82,8 @@ FIXED_TRACKS = [
     ("SW", "F", 0.4, [(21.4, 22.53), (24.6, 22.53), (24.9, 22.2)]),   # C6 (BOOST cap) SW end -> L1 pad 1
 ]
 FIXED_VIAS = [("GND", (28.55, 25.3)), ("GND", (28.55, 26.5))]   # C3's PGND end, right of its pad
-# 2026-12 review: U1 pin 16 / C11 GND lost their router via in the rebuild; D2 (battery TVS) GND
-FIXED_VIAS += [("GND", (29.8, 31.3)), ("GND", (46.6, 12.6))]
+# 2026-12 review: U1 pin 16 / C11 GND, D2 (battery TVS) GND, and C2.2 GND (poly 5)
+FIXED_VIAS += [("GND", (29.8, 31.3)), ("GND", (46.6, 12.6)), ("GND", (20.4, 33.1))]
 # escapes for pins that are boxed in by their neighbours, now that vias may not sit on SMD pads
 # (2026-12-04): each pin gets a short F.Cu stub to a via just outside its pad
 FIXED_TRACKS += [
@@ -100,14 +100,9 @@ FIXED_TRACKS += [
     # the right side of Q2 into its drain pad (only the BATFET's ideal-diode current, so 0.4 mm is plenty)
     ("VOUT", "B", 0.4, [(25.0, 24.4), (32.9, 24.4)]),
     ("VOUT", "F", 0.4, [(32.9, 24.4), (34.0, 25.5), (34.0, 30.4), (33.0, 30.9)]),
-    # VCC2P5 (pins 17/18 = CELLS straps -> pin 8 / C10): In1 under U1, between the EP's thermal vias
-    # (B.Cu has the EP's bottom pad there); quiet DC, so a 0.15 mm slot in the plane under the EP only
-    ("VCC2P5", "In1", 0.15, [(29.0, 30.5), (28.5, 30.0), (24.3, 30.0), (23.9, 30.4), (23.9, 33.1), (23.6, 33.4)]),
+    # VCC2P5 and NTC routed on outer layers (F/B) so In1.Cu and In2.Cu remain 100% unbroken GND planes
     ("VCC2P5", "F", 0.2, [(23.6, 33.4), (22.5, 33.72)]),
-    # NTC (pin 10 -> RT1 at the front edge) crosses VCC2P5 and the hot loop on In2: via below pin 10,
-    # In2 between the EP's thermal-via columns, up past C3 to a via left of L1; B.Cu from there (router)
     ("NTC", "F", 0.2, [(25.25, 32.45), (25.25, 34.0)]),
-    ("NTC", "In2", 0.15, [(25.25, 34.0), (25.46, 33.2), (25.46, 27.0), (23.6, 23.4)]),
     # Q2 sources (pins 1-3) -> via above them -> the same B.Cu BAT line
     ("BAT", "F", 0.2, [(Q2S[0], Q2S[1]), (Q2S[2], Q2S[1])]),
     ("BAT", "F", 0.2, [(32.7, Q2S[1]), (32.7, 27.4)]),
@@ -125,7 +120,7 @@ FIXED_TRACKS += [
 ]
 FIXED_VIAS += [("CSP", (29.7, 29.1)), ("CSP", (33.6, 20.2)), ("BAT", (29.8, 30.3)), ("BAT", (32.7, 27.4)),
                ("BAT", (34.4, 10.9)), ("VOUT", (25.0, 24.4)), ("VOUT", (32.9, 24.4)),
-               ("VCC2P5", (23.6, 33.4)), ("NTC", (25.25, 34.0)), ("NTC", (23.6, 23.4)), ("VCC2P5", (29.0, 30.5)),
+               ("VCC2P5", (23.6, 33.4)), ("NTC", (25.25, 34.0)), ("VCC2P5", (29.0, 30.5)),
                ("VIN", (23.1, 31.6)), ("BOOST", (23.4, 27.0)), ("BOOST", (22.6, 24.1))]
 
 # explicit Kelvin / priority connections: route pad -> specific pad
@@ -142,7 +137,7 @@ KELVIN = [
     # pins 19-21 (CSN, BATSENS+, CSP sense) are FIXED_TRACKS above
 ]
 # fine-pitch escapes first; nets that cross under the IC (VCC2P5 to CELLS0/1) last
-ROUTE_ORDER_FIRST = ["SCL", "BOOST", "RT", "NTCBIAS", "NTC", "ALERT", "SCL", "SDA", "+5V", "INFET", "BATFET",
+ROUTE_ORDER_FIRST = ["BOOST", "RT", "NTCBIAS", "NTC", "ALERT", "SCL", "SDA", "+5V", "INFET", "BATFET",
                      "INTVCC"]
 ROUTE_ORDER_LAST = ["VCC2P5"]
 
@@ -150,7 +145,7 @@ ROUTE_ORDER_LAST = ["VCC2P5"]
 # silkscreen labels: (text, x, y, size); pin labels read left to right as seen
 # on the board (J2/J3/J4/J5 are rotated 180 deg)
 LABELS = [
-    ("PARKSIDE X20V SLOT rev C", 57.0, 46.0, 0.9), ("FRONT (battery side)", 20.0, 1.3, 0.9),
+    ("PARKSIDE X20V SLOT rev C 2026-12", 58.0, 46.0, 0.8), ("FRONT (battery side)", 20.0, 1.3, 0.9),
     ("24V IN", 10.0, 45.6, 0.8), ("24V OUT", 41.0, 45.6, 0.8),
     # J3 pin labels inside its 1.5 mm band (y 1.3-2.8)
     ("ID", 34.0, 2.05, 0.8), ("GND", 39.0, 2.05, 0.8), ("B+", 44.0, 2.05, 0.8), ("SCL SDA GND 5V", 56.2, 37.6, 0.8),
@@ -216,7 +211,7 @@ for _i, ((_x, _y), _n) in enumerate(zip(_TP_XY, _TP_NETS), 1):
 SCH_TEXTS.append(("TEST POINTS", 20, 250))
 URL = "github.com/Gultak/parkside-charger"
 # board ID and project URL on the bottom too (mirrored, reads from below)
-LABELS += [("PARKSIDE X20V SLOT rev C", 18.0, 19.0, 1.0, "B"), (URL, 18.0, 21.0, 0.8, "B")]
+LABELS += [("PARKSIDE X20V SLOT rev C 2026-12", 18.0, 19.0, 1.0, "B"), (URL, 18.0, 21.0, 0.8, "B")]
 # top: at 1.0 mm (JLCPCB minimum) the URL is 28 mm long and no free strip is that wide; two lines
 # in the free area above the 24 V input fuse, left of J6
 LABELS += [("github.com/Gultak/", 25.0, 43.9, 0.8), ("parkside-charger", 25.0, 45.6, 0.8)]
@@ -225,6 +220,9 @@ MASK_EDGE_SETBACK = 0.5      # solder mask 0.5 mm back from the edge (no chippin
 FAB_RULES = "jlcpcb"         # JLCPCB custom DRC rules (labtroll/KiCad-DesignRules) in the .kicad_dru; refs + labels >= 1.0 mm
 COPPER_OZ = 1                # 1 oz outer copper (JLCPCB 4-layer default)
 RETURN_VIAS = True           # GND via next to every signal via
+TEARDROPS = True             # KiCad 9 curved teardrops on pads and vias
+FIDUCIALS = [(3.5, 3.0), (69.0, 42.5), (49.0, 26.5)]   # 3 asymmetric global fiducials for SMT assembly
+VIA_FENCE = (6.0, 2.0)       # perimeter GND stitching via fence
 VIA_IN_PAD_OK = {"U1.29"}    # the LTC4162's exposed pad keeps its 12 thermal vias (Peter, 2026-12-04)
 # pads that had their via on the pad before 2026-12-04: they get a stub + via next to the pad
 # (C5.1, R1.2 sit at the VOUT pour; C10.1 joins VCC2P5 on F.Cu from U1 pin 8)
@@ -233,11 +231,6 @@ FANOUT = ["U4.2", "U2.8", "U2.1", "C9.2", "C11.1", "R5.2", "R2.2", "R11.2", "U4.
 ROUTE_KEEPOUTS = [("B", [(24.2, 27.4), (27.8, 27.4), (27.8, 32.6), (24.2, 32.6)])]
 # nothing routed under L1 (Peter, 2026-12-05): its courtyard on both outer layers
 _L1_KEEP = [(24.65, 17.35), (31.95, 17.35), (31.95, 24.25), (24.65, 24.25)]   # body + 0.2 mm
-# no router vias on the NTC In2 / VCC2P5 In1 hops (outside the EP keepout)
-ROUTE_KEEPOUTS += [("B", [(24.8, 32.6), (25.9, 32.6), (25.9, 34.5), (24.8, 34.5)]),
-                   ("B", [(25.0, 27.4), (25.9, 27.4), (25.9, 26.6), (24.0, 23.4), (23.3, 23.9)]),
-                   ("B", [(23.55, 30.2), (24.25, 30.2), (24.25, 33.0), (23.55, 33.0)]),
-                   ("B", [(27.8, 29.7), (28.6, 29.7), (29.0, 30.1), (28.6, 30.4), (27.8, 30.4)])]
 ROUTE_KEEPOUTS += [("F", _L1_KEEP), ("B", _L1_KEEP)]
 ROUTE_ATTEMPTS = 12          # the slot board is tight without via-in-pad: give the net promotion more tries
 

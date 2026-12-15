@@ -79,7 +79,7 @@ PARTS = {
     "Q2": ("FDMC8327L", "pcl:NMOS_Power33", "Package_SON:VSON-8_3.3x3.3mm_P0.65mm_NexFET",
            {"1": "BAT", "2": "BAT", "3": "BAT", "4": "BATFET", "5": "VOUT"},
            "BATFET, 40 V logic-level N-MOSFET (only powers the IC from the battery)"),
-    "C9": ("4u7 10V", "Device:C", "Capacitor_SMD:C_0603_1608Metric",
+    "C9": ("4u7 35V", "Device:C", "Capacitor_SMD:C_0603_1608Metric",
            {"1": "INTVCC", "2": "GND"}, "X5R 35 V"),
     "C10": ("1u 10V", "Device:C", "Capacitor_SMD:C_0603_1608Metric",
             {"1": "VCC2P5", "2": "GND"}, "X7R"),
@@ -105,7 +105,7 @@ PARTS = {
     # next to the battery contacts. The pack's own NTC sits in series with its BMS
     # transistor on the ID contact and is pulsed, so it is not usable for the LTC4162.
     "RT1": ("10k NTC B3380", "Device:Thermistor", "Resistor_SMD:R_0603_1608Metric",
-            {"1": "NTC", "2": "GND"}, "Murata NCP18XH103F03RB (10k, B25/50 3380, 1%); leave out when J7 carries a pack NTC"),
+            {"1": "NTC", "2": "GND"}, "Murata NCP18XH103F03RB (10k, B25/50 3380, 1%); DNP when J7 carries a pack NTC"),
     # External NTC on wires (Peter, 2026-12-10): pressed against the pack in the slot, so the
     # LTC4162 reads the pack instead of the PCB. Fit EITHER RT1 OR a thermistor on J7, never both
     # (parallel NTCs read wrong); set ntc_r25 / ntc_beta in the slot's YAML to the fitted part.
@@ -116,7 +116,7 @@ PARTS = {
     # 4.55 V: BMS_FAULT high = line released (fault, deep discharge, no pack).
     "R15": ("10k", "Device:R", "Resistor_SMD:R_0603_1608Metric", {"1": "+5V", "2": "BMS"}, "ID pull-up"),
     "R16": ("100k", "Device:R", "Resistor_SMD:R_0603_1608Metric", {"1": "BMS", "2": "BMS_F"}, ""),
-    "C15": ("4u7 10V", "Device:C", "Capacitor_SMD:C_0603_1608Metric", {"1": "BMS_F", "2": "GND"}, "X5R 35 V"),
+    "C15": ("4u7 35V", "Device:C", "Capacitor_SMD:C_0603_1608Metric", {"1": "BMS_F", "2": "GND"}, "X5R 35 V"),
     "R17": ("10k", "Device:R", "Resistor_SMD:R_0603_1608Metric", {"1": "+5V", "2": "BMS_REF"}, ""),
     "R18": ("100k", "Device:R", "Resistor_SMD:R_0603_1608Metric", {"1": "BMS_REF", "2": "GND"}, "-> 4.55 V"),
     "U4": ("TLV7031DBV", "pcl:COMP_SOT23_5", "Package_TO_SOT_SMD:SOT-23-5",
@@ -130,7 +130,7 @@ PARTS = {
            {"1": "SDA_IN", "2": "SCL_IN", "3": "GND"}, "Nexperia PESD5V2S2UT-QR (about 72 pF per line at 5 V)"),
     "R6": ("100", "Device:R", "Resistor_SMD:R_0603_1608Metric", {"1": "SDA_IN", "2": "SDA"}, ""),
     "R7": ("100", "Device:R", "Resistor_SMD:R_0603_1608Metric", {"1": "SCL_IN", "2": "SCL"}, ""),
-    "C12": ("4u7 10V", "Device:C", "Capacitor_SMD:C_0603_1608Metric",
+    "C12": ("4u7 35V", "Device:C", "Capacitor_SMD:C_0603_1608Metric",
             {"1": "+5V", "2": "GND"}, "X5R 35 V, 5 V bulk"),
     "U2": ("PCA9554PW", "pcl:PCA9554", "Package_SO:TSSOP-16_4.4x5mm_P0.65mm",
            {"1": "GND", "2": "GND", "3": "GND", "4": "SW_IN", "5": "IO1", "6": "IO2", "7": "IO3",
@@ -154,7 +154,7 @@ PARTS = {
     "Q3": ("2N7002K", "Transistor_FET:Q_NMOS_GSD", "Package_TO_SOT_SMD:SOT-23",
            {"1": "BLEED_G", "2": "GND", "3": "BLEED_D"}, "60 V, 0.3 A"),
     "R13": ("100 2W", "Device:R", "Resistor_THT:R_Axial_DIN0414_L11.9mm_D4.5mm_P15.24mm_Horizontal",
-            {"1": "BAT_F", "2": "BLEED_M"}, "metal film 2 W (Vishay PR02), mount 2-3 mm above the board"),
+            {"1": "BAT", "2": "BLEED_M"}, "metal film 2 W (Vishay PR02), fused via F2; mount 2-3 mm above the board"),
     "R14": ("100 2W", "Device:R", "Resistor_THT:R_Axial_DIN0414_L11.9mm_D4.5mm_P15.24mm_Horizontal",
             {"1": "BLEED_M", "2": "BLEED_D"}, "metal film 2 W (Vishay PR02), mount 2-3 mm above the board"),
 }
@@ -191,6 +191,7 @@ for _i, _n in enumerate(TEST_POINTS, 1):
 # left out of fab/slot_board_bom.csv (the DigiKey order list); listed in fab/slot_board_bom_all.csv
 NOT_IN_ORDER_BOM = {
     **{f"TP{_i}": "test point (bare pad)" for _i in range(1, len(TEST_POINTS) + 1)},
+    "RT1": "DNP (external pack NTC on J7 is standard; fit RT1 or J7, never both)",
     "J1": "at hand (XT30PW-M)", "J6": "at hand (XT30PW-F)",
     "J4": "at hand (2.54 mm pin header)", "J5": "at hand (2.54 mm pin header)", "J7": "at hand (2.54 mm pin header)",
     "J3": "at hand (3-pole 5.0 mm screw terminal)",

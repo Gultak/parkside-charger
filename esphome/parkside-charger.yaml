@@ -144,7 +144,7 @@ sensor:
       reference_temperature: 25°C
       reference_resistance: 10kOhm
     filters:
-      - sliding_window_moving_average: { window_size: 6, send_every: 3 }
+      - sliding_window_moving_average: { window_size: 6, send_every: 3, send_first_at: 1 }
   # room temperature from Home Assistant (safety interlock B)
   - platform: homeassistant
     id: room_temp

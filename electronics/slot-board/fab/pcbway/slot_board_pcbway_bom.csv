@@ -3,7 +3,7 @@ Item #,Designator,Qty,Manufacturer,Mfg Part #,Description / Value,Package/Footpr
 2,"C2,C5,C11,C13,C14,C16",6,Murata,GRT188R71H104KE13D,Capacitor 100 nF 50 V X7R 0603 (100n 50V / 100n),C_0603_1608Metric,SMD,
 3,"C3,C4,C7,C8",4,Taiyo Yuden,UMK316BBJ106ML-T,Capacitor 10 uF 50 V X5R 1206 (10u 50V),C_1206_3216Metric,SMD,
 4,C6,1,Samsung,CL10B223KB8NNNC,Capacitor 22 nF 50 V X7R 0603 (22n),C_0603_1608Metric,SMD,
-5,"C9,C12,C15",3,Samsung,CL10A475KL8NRNC,Capacitor 4.7 uF 35 V X5R 0603 (4u7 10V),C_0603_1608Metric,SMD,
+5,"C9,C12,C15",3,Samsung,CL10A475KL8NRNC,Capacitor 4.7 uF 35 V X5R 0603 (4u7 35V),C_0603_1608Metric,SMD,
 6,C10,1,Samsung,CL10B105KP8NNNC,Capacitor 1 uF 10 V X7R 0603 (1u 10V),C_0603_1608Metric,SMD,
 7,"C17,C18,C19,C20",4,Samsung,CL32B106KBJNNNE,Capacitor 10 uF 50 V X7R 1210 (10u 50V X7R),C_1210_3225Metric,SMD,
 8,D1,1,Vishay,SMB10J26A-E3/52,"TVS diode 26 V unidirectional, SMB (SMBJ26A)",D_SMB,SMD,
@@ -21,13 +21,13 @@ Item #,Designator,Qty,Manufacturer,Mfg Part #,Description / Value,Package/Footpr
 20,R8,1,Yageo,RC0603FR-07560RL,Resistor 560 Ohm 1% 0603 (560),R_0603_1608Metric,SMD,
 21,"R9,R10",2,Yageo,RC0603FR-07270RL,Resistor 270 Ohm 1% 0603 (270),R_0603_1608Metric,SMD,
 22,"R12,R15,R17",3,Panasonic,ERJ-3EKF1002V,Resistor 10 k 1% 0603 (10k),R_0603_1608Metric,SMD,
-23,RT1,1,Murata,NCP18XH103F03RB,NTC thermistor 10 k B3380 1% 0603 (10k NTC B3380),R_0603_1608Metric,SMD,
-24,U1,1,Analog Devices,LTC4162EUFD-LAD#PBF,"Li-ion charger, I2C, QFN-28 4x5 (must be the -LAD) (LTC4162EUFD-LAD)",QFN-28-1EP_4x5mm_P0.5mm_EP2.65x3.65mm_ThermalVias,SMD,Must be the -LAD version; no substitute
-25,U2,1,Texas Instruments,TCA9554PWR,8-bit I2C I/O expander TSSOP-16 (PCA9554PW),TSSOP-16_4.4x5mm_P0.65mm,SMD,
-26,U3,1,Nexperia,PESD5V2S2UT-QR,ESD protection 5 V SOT-23 (PESD5V2S2UT),SOT-23,SMD,
-27,U4,1,Texas Instruments,TLV7031DBVR,Comparator push-pull SOT-23-5 (TLV7031DBV),SOT-23-5,SMD,
-28,J2,1,JST,B4B-XH-A(LF)(SN),JST-XH header 4-pin vertical (I2C),JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical,THT,
-29,"R13,R14",2,Vishay,PR02000201000JR500,"Resistor 100 Ohm 2 W metal film, axial; mount 2-3 mm above the board (100 2W)",R_Axial_DIN0414_L11.9mm_D4.5mm_P15.24mm_Horizontal,THT,Mount 2-3 mm above the board (heat)
+23,U1,1,Analog Devices,LTC4162EUFD-LAD#PBF,"Li-ion charger, I2C, QFN-28 4x5 (must be the -LAD) (LTC4162EUFD-LAD)",QFN-28-1EP_4x5mm_P0.5mm_EP2.65x3.65mm_ThermalVias,SMD,Must be the -LAD version; no substitute
+24,U2,1,Texas Instruments,TCA9554PWR,8-bit I2C I/O expander TSSOP-16 (PCA9554PW),TSSOP-16_4.4x5mm_P0.65mm,SMD,
+25,U3,1,Nexperia,PESD5V2S2UT-QR,ESD protection 5 V SOT-23 (PESD5V2S2UT),SOT-23,SMD,
+26,U4,1,Texas Instruments,TLV7031DBVR,Comparator push-pull SOT-23-5 (TLV7031DBV),SOT-23-5,SMD,
+27,J2,1,JST,B4B-XH-A(LF)(SN),JST-XH header 4-pin vertical (I2C),JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical,THT,
+28,"R13,R14",2,Vishay,PR02000201000JR500,"Resistor 100 Ohm 2 W metal film, axial; mount 2-3 mm above the board (100 2W)",R_Axial_DIN0414_L11.9mm_D4.5mm_P15.24mm_Horizontal,THT,Mount 2-3 mm above the board (heat)
+29,RT1,1,Murata,NCP18XH103F03RB,NTC thermistor 10 k B3380 1% 0603 (10k NTC B3380),R_0603_1608Metric,SMD,DO NOT PLACE (customer fits it)
 30,J1,1,Amass,XT30PW-M,"XT30 PCB connector, right angle, male (24V IN)",AMASS_XT30PW-M_1x02_P2.50mm_Horizontal,THT,DO NOT PLACE (customer fits it)
 31,J3,1,Phoenix Contact,1715035,"Screw terminal 3-pole 5.0 mm (MKDS 1,5/3) (BATTERY)","TerminalBlock_Phoenix_MKDS-1,5-3_1x03_P5.00mm_Horizontal",THT,DO NOT PLACE (customer fits it)
 32,"J4,J7",2,generic,-,Pin header 1x2 2.54 mm (NTC / SWITCH),PinHeader_1x02_P2.54mm_Vertical,THT,DO NOT PLACE (customer fits it)

@@ -25,6 +25,7 @@ ISSUE = {
  "s9": "review Dec 2026 (S-9): keeps >= 10 µF at BAT and VOUT under DC bias",
  "tvs": "review Dec 2026: battery-side TVS (optional extra)",
  "benchled": "Dec 2026: test-bench LED across the power-LED header J8 (shares R17); same chip type (GaAsP/GaP) and Vf (2.0/2.5 V) as the Lumex case LED, so the two share the current evenly",
+ "audit2612": "Dec 2026 adversarial audit: B340A-13-F Schottkys (D5/D6 block USB-C/TSR back-feed, D7 clamps +24V_SW inductive kickback) and BSS138LT1G (Vgs(th) <= 1.5 V for solid 3.3 V buzzer/PWM/bus drive)",
 }
 BLOCK = {"inductor", "crimp"}
 def status(t, issue):

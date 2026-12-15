@@ -34,11 +34,14 @@ PARTS = {
     "R2": ("100k", "Device:R", "Resistor_SMD:R_0603_1608Metric", {"1": "PGATE", "2": "PG_DRV"}, "gate drive: sets the ramp"),
     "C11": ("22n", "Device:C", "Capacitor_SMD:C_0603_1608Metric", {"1": "PGATE", "2": "+24V_SW"},
             "X7R 50 V, gate-drain (Miller) cap: limits the bus dV/dt"),
-    "Q2": ("2N7002K", "Transistor_FET:Q_NMOS_GSD", "Package_TO_SOT_SMD:SOT-23",
-           {"1": "BUS_EN", "2": "GND", "3": "PG_DRV"}, ""),
+    "Q2": ("BSS138", "Transistor_FET:Q_NMOS_GSD", "Package_TO_SOT_SMD:SOT-23",
+           {"1": "BUS_EN", "2": "GND", "3": "PG_DRV"}, "onsemi BSS138LT1G (50 V, 200 mA, Vgs(th) <= 1.5 V: solid 3.3 V drive)"),
     "R3": ("100", "Device:R", "Resistor_SMD:R_0603_1608Metric", {"1": "BUS_EN_IO", "2": "BUS_EN"}, ""),
     "R4": ("10k", "Device:R", "Resistor_SMD:R_0603_1608Metric", {"1": "BUS_EN", "2": "GND"},
            "default off while the ESP boots / resets: 10 k against GPIO19's weak pull-up (~45 k) in reset -> 0.6 V"),
+    # Freewheeling Schottky on +24V_SW: clamps negative inductive kickback on daisy-chain cables when Q1 opens
+    "D7": ("B340A", "Device:D_Schottky", "Diode_SMD:D_SMA",
+           {"1": "+24V_SW", "2": "GND"}, "Diodes Inc. B340A-13-F (40 V 3 A SMA): freewheeling clamp on switched 24 V bus"),
     # XT30 female, vertical: the chain cable plugs in from above. Same pin assignment on every
     # XT30 in the system: 1 = GND, 2 = +24V
     "J2": ("24V OUT A", "Connector_Generic:Conn_01x02",
@@ -56,7 +59,14 @@ PARTS = {
     "C4": ("100n", "Device:C", "Capacitor_SMD:C_0603_1608Metric", {"1": "VS_IN", "2": "GND"}, ""),
     # --------------------------------------------------------------- 5 V ---
     "U1": ("TSR 1-2450", "pcl:DCDC_3PIN", "Converter_DCDC:Converter_DCDC_RECOM_R-78E-0.5_THT",
-           {"1": "+24V", "2": "GND", "3": "+5V"}, "TRACO TSR 1-2450 (6.5-36 V in, 5 V 1 A) or RECOM R-78E5.0-1.0"),
+           {"1": "+24V", "2": "GND", "3": "+5V_REG"}, "TRACO TSR 1-2450 (6.5-36 V in, 5 V 1 A) or RECOM R-78E5.0-1.0"),
+    # Back-feed / OR-ing Schottkys (Dec 2026 audit): D5 prevents reverse-biasing TSR 1-2450 VOUT;
+    # D6 prevents ESP32 USB-C VBUS from back-feeding +5V / all 16 slot rails when 24 V PSU is OFF
+    # (and prevents dual-5V contention when both PSU and USB-C are connected).
+    "D5": ("B340A", "Device:D_Schottky", "Diode_SMD:D_SMA",
+           {"1": "+5V", "2": "+5V_REG"}, "Diodes Inc. B340A-13-F (40 V 3 A SMA): blocks reverse bias into TSR 1-2450"),
+    "D6": ("B340A", "Device:D_Schottky", "Diode_SMD:D_SMA",
+           {"1": "+5V_ESP", "2": "+5V"}, "Diodes Inc. B340A-13-F (40 V 3 A SMA): blocks USB-C back-feed into +5V and slots"),
     "C5": ("10u 50V", "Device:C", "Capacitor_SMD:C_1206_3216Metric", {"1": "+24V", "2": "GND"}, ""),
     "C6": ("22u 10V", "Device:C", "Capacitor_SMD:C_1206_3216Metric", {"1": "+5V", "2": "GND"}, ""),
     "F2": ("0.5A PTC", "Device:Polyfuse", "Fuse:Fuse_1206_3216Metric",
@@ -71,7 +81,7 @@ PARTS = {
     "U2": ("ESP32-C6-D1", "pcl:ESP32_C6_D1", "pcl:ESP32_C6_D1_Socket",
            {"2": "MUX_RST", "3": "IO5", "4": "VS_IN", "5": "VS_OUT", "6": "IO6", "7": "IO7", "8": "+3V3",
             "9": "TX", "10": "RX", "11": "SCL", "12": "SDA", "13": "BUS_EN_IO", "14": "BUZ_IO",
-            "15": "GND", "16": "+5V"},
+            "15": "GND", "16": "+5V_ESP"},
            "xyzroe ESP32_C6_D1 in 2x 1x8 female Dupont headers (2.54 mm, rows 22.86 mm apart)"),
     "R9": ("4k7", "Device:R", "Resistor_SMD:R_0603_1608Metric", {"1": "+3V3", "2": "SDA"}, ""),
     "R10": ("4k7", "Device:R", "Resistor_SMD:R_0603_1608Metric", {"1": "+3V3", "2": "SCL"}, ""),
@@ -79,8 +89,8 @@ PARTS = {
     # ------------------------------------------------------------- buzzer --
     "BZ1": ("5V active", "Device:Buzzer", "Buzzer_Beeper:Buzzer_12x9.5RM7.6",
             {"1": "+5V", "2": "BUZ_N"}, "12 mm active buzzer 5 V"),
-    "Q3": ("2N7002K", "Transistor_FET:Q_NMOS_GSD", "Package_TO_SOT_SMD:SOT-23",
-           {"1": "BUZ", "2": "GND", "3": "BUZ_N"}, ""),
+    "Q3": ("BSS138", "Transistor_FET:Q_NMOS_GSD", "Package_TO_SOT_SMD:SOT-23",
+           {"1": "BUZ", "2": "GND", "3": "BUZ_N"}, "onsemi BSS138LT1G (50 V, 200 mA, Vgs(th) <= 1.5 V: solid 3.3 V drive)"),
     "R12": ("100", "Device:R", "Resistor_SMD:R_0603_1608Metric", {"1": "BUZ_IO", "2": "BUZ"}, ""),
     "R13": ("10k", "Device:R", "Resistor_SMD:R_0603_1608Metric", {"1": "BUZ", "2": "GND"}, "buzzer off while GPIO18's weak pull-up is on in reset"),
     "D3": ("1N4148W", "Device:D", "Diode_SMD:D_SOD-123", {"1": "+5V", "2": "BUZ_N"}, ""),
@@ -102,11 +112,11 @@ PARTS = {
            {"1": "GND", "2": "+12V_FAN", "3": "IO7", "4": "FAN_PWM"}, "4-pin PC fan header (Molex 47053-1000 or KF2510-4A)"),
     "J9": ("12V FAN IN", "Connector_Generic:Conn_01x02", "Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical",
            {"1": "+12V_FAN", "2": "GND"}, "JST PH 2-pin, same pinout as the PSU's CN101: 1:1 lead"),
-    "Q4": ("2N7002K", "Transistor_FET:Q_NMOS_GSD", "Package_TO_SOT_SMD:SOT-23",
-           {"1": "FAN_G", "2": "GND", "3": "FAN_PWM"}, "fan PWM, open drain"),
+    "Q4": ("BSS138", "Transistor_FET:Q_NMOS_GSD", "Package_TO_SOT_SMD:SOT-23",
+           {"1": "FAN_G", "2": "GND", "3": "FAN_PWM"}, "onsemi BSS138LT1G: fan PWM open drain (Vgs(th) <= 1.5 V)"),
     "R14": ("100", "Device:R", "Resistor_SMD:R_0603_1608Metric", {"1": "IO6", "2": "FAN_G"}, ""),
     "R15": ("100k", "Device:R", "Resistor_SMD:R_0603_1608Metric", {"1": "FAN_G", "2": "GND"}, ""),
-    "R16": ("100k", "Device:R", "Resistor_SMD:R_0603_1608Metric", {"1": "+3V3", "2": "IO7"}, "fan tach pull-up (slow signal, < 200 Hz)"),
+    "R16": ("10k", "Device:R", "Resistor_SMD:R_0603_1608Metric", {"1": "+3V3", "2": "IO7"}, "fan tach pull-up (10 k for noise immunity on fan cable)"),
     "J8": ("PWR LED", "Connector_Generic:Conn_01x02", "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical",
            {"1": "LED_A", "2": "GND"}, "2-pin header: power LED (Lumex SSI-LXMP059ID), anode on pin 1"),
     "R17": ("330", "Device:R", "Resistor_SMD:R_0603_1608Metric", {"1": "+5V", "2": "LED_A"}, "power LED, about 9 mA"),
@@ -158,7 +168,8 @@ for s in range(1, 17):  # same pin order as the slot board's J2: 5V GND SDA SCL 
 NO_CONNECT = {"U2": ["1"]}
 
 DEFAULT_WIDTH = 0.2
-NET_WIDTH = {"+5V": 0.6, "+5V_SLOT_A": 0.5, "+5V_SLOT_B": 0.5, "+3V3": 0.4, "+24V": 0.6, "MUX_RST": 0.25, "+12V_FAN": 0.4}
+NET_WIDTH = {"+5V": 0.6, "+5V_REG": 0.6, "+5V_ESP": 0.6, "+5V_SLOT_A": 0.5, "+5V_SLOT_B": 0.5,
+             "+3V3": 0.4, "+24V": 0.6, "MUX_RST": 0.25, "+12V_FAN": 0.4}
 # fmt: on
 
 

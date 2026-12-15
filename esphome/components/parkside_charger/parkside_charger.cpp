@@ -375,7 +375,12 @@ void ParksideSlot::update() {
     if (this->chip_ok_)
       ESP_LOGW(TAG, "Slot %u: lost contact with the charger board", this->slot_number_);
     this->chip_ok_ = false;
-    this->phase_ = Phase::NO_BOARD;
+    if (this->seen_board_) {
+      this->phase_ = Phase::FAULT;
+      this->fault_text_ = "Lost contact with charger board";
+    } else {
+      this->phase_ = Phase::NO_BOARD;
+    }
     this->wants_power_ = false;
     this->allocation_ = 0;
     this->present_ = false;
@@ -384,6 +389,11 @@ void ParksideSlot::update() {
     return;
   }
   this->chip_ok_ = true;
+  this->seen_board_ = true;
+  if (this->phase_ == Phase::FAULT && this->fault_text_ == "Lost contact with charger board") {
+    this->phase_ = Phase::EMPTY;
+    this->fault_text_.clear();
+  }
   this->charger_state_ = st;
   this->charge_status_ = cs;
   this->vbat_ = vb * 192.4e-6f * this->cells_;
@@ -840,6 +850,20 @@ void ParksideCharger::update() {
     } else if (this->overtemp_ && t < this->max_ambient_ - 3.0f) {
       this->overtemp_ = false;
     }
+  }
+  bool any_lost = false;
+  for (auto *s : this->slots_) {
+    if (s->board_lost()) {
+      any_lost = true;
+      break;
+    }
+  }
+  if (any_lost && !this->board_lost_trip_) {
+    ESP_LOGW(TAG, "A previously-seen slot lost I2C/5V - cutting 24 V bus to prevent uncontrolled 3.2 A charging");
+    this->board_lost_trip_ = true;
+  } else if (!any_lost && this->board_lost_trip_) {
+    ESP_LOGI(TAG, "All seen slot boards back online - releasing lost-board bus cutoff");
+    this->board_lost_trip_ = false;
   }
   if (this->enable_out_ != nullptr) {
     bool en = this->is_enabled();

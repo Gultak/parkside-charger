@@ -7,10 +7,10 @@ Qty,References,Value,Footprint,MPN / notes
 1,C6,22n,C_0603_1608Metric,"X7R >= 6.3 V, BOOST cap"
 1,C7,10u 50V,C_1206_3216Metric,"X5R 50 V, BATSENS+ bypass"
 1,C8,10u 50V,C_1206_3216Metric,"X5R 50 V, battery-side bulk"
-2,C9 C15,4u7 10V,C_0603_1608Metric,X5R 35 V
+2,C9 C15,4u7 35V,C_0603_1608Metric,X5R 35 V
 1,C10,1u 10V,C_0603_1608Metric,X7R
 1,C11,100n,C_0603_1608Metric,DVCC bypass
-1,C12,4u7 10V,C_0603_1608Metric,"X5R 35 V, 5 V bulk"
+1,C12,4u7 35V,C_0603_1608Metric,"X5R 35 V, 5 V bulk"
 1,C13,100n,C_0603_1608Metric,
 1,C14,100n,C_0603_1608Metric,debounce
 1,C16,100n,C_0603_1608Metric,U4 bypass
@@ -35,11 +35,11 @@ Qty,References,Value,Footprint,MPN / notes
 1,R9,270,R_0603_1608Metric,green
 1,R10,270,R_0603_1608Metric,blue
 2,R12 R17,10k,R_0603_1608Metric,
-2,R13 R14,100 2W,R_Axial_DIN0414_L11.9mm_D4.5mm_P15.24mm_Horizontal,"metal film 2 W (Vishay PR02), mount 2-3 mm above the board"
+1,R13,100 2W,R_Axial_DIN0414_L11.9mm_D4.5mm_P15.24mm_Horizontal,"metal film 2 W (Vishay PR02), fused via F2; mount 2-3 mm above the board"
+1,R14,100 2W,R_Axial_DIN0414_L11.9mm_D4.5mm_P15.24mm_Horizontal,"metal film 2 W (Vishay PR02), mount 2-3 mm above the board"
 1,R15,10k,R_0603_1608Metric,ID pull-up
 1,R16,100k,R_0603_1608Metric,
 1,R18,100k,R_0603_1608Metric,-> 4.55 V
-1,RT1,10k NTC B3380,R_0603_1608Metric,"Murata NCP18XH103F03RB (10k, B25/50 3380, 1%); leave out when J7 carries a pack NTC"
 1,U1,LTC4162EUFD-LAD,QFN-28-1EP_4x5mm_P0.5mm_EP2.65x3.65mm_ThermalVias,Analog Devices LTC4162EUFD-LAD#PBF (I2C adjustable!)
 1,U2,PCA9554PW,TSSOP-16_4.4x5mm_P0.65mm,"NXP PCA9554PW (or TCA9554PWR), address 0x20"
 1,U3,PESD5V2S2UT,SOT-23,Nexperia PESD5V2S2UT-QR (about 72 pF per line at 5 V)

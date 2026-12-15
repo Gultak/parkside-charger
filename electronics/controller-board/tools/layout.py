@@ -47,9 +47,11 @@ PLACE = {
     "R1": (48.0, 43.4, 0), "D2": (48.0, 45.8, 0), "C2": (48.0, 48.6, 0),
     "R2": (54.0, 43.4, 0), "Q2": (58.6, 44.8, 0), "R3": (64.0, 43.4, 0), "R4": (64.0, 45.4, 0),
     "C11": (57.5, 49.0, 0),   # gate-drain soft-start cap, between the gate network and Q1
+    "D7": (70.5, 49.0, 0),    # freewheeling Schottky on +24V_SW right above Q1/J2
     "J2": (77.0, 58.4, 180), "J3": (92.5, 58.4, 180),
-    # 5 V regulator above OUT B
+    # 5 V regulator above OUT B + back-feed blocking Schottkys D5 (TSR out) and D6 (ESP 5V in)
     "U1": (80.5, 46.0, 0), "C5": (78.5, 49.6, 0), "C6": (84.5, 49.6, 0), "F2": (91.5, 44.0, 0),
+    "D5": (84.5, 37.0, 0), "D6": (71.5, 44.2, 180),
     "C7": (89.5, 49.6, 0), "F3": (91.5, 41.2, 0), "C12": (91.5, 38.6, 0),
     # mounting holes in the bottom corners
     "H1": (5.5, 60.0, 0), "H2": (106.5, 60.0, 0),
@@ -93,11 +95,11 @@ THERMAL_SPOKE_NET = {"+24V_IN": 1.0, "+24V": 1.0, "+24V_SW": 1.0, "GND": 0.8}
 KELVIN = [("Q1", "1", "D2", "2")]
 # slot pairs in physical order (outermost connector first), then the shared nets
 ROUTE_ORDER_FIRST = [f"S{s}_{l}" for s in (1, 8, 2, 7, 3, 6, 4, 5, 9, 16, 10, 15, 11, 14, 12, 13)
-                     for l in ("SDA", "SCL")] + ["SDA", "SCL", "MUX_RST", "+3V3", "+5V", "+5V_SLOT_A", "+5V_SLOT_B"]
+                     for l in ("SDA", "SCL")] + ["SDA", "SCL", "MUX_RST", "+3V3", "+5V_REG", "+5V", "+5V_ESP", "+5V_SLOT_A", "+5V_SLOT_B"]
 ROUTE_ORDER_LAST = []
 
 LABELS = [
-    ("PARKSIDE CHARGER CONTROLLER rev C", ESP_X, 38.0, 1.0),
+    ("PARKSIDE CHARGER CONTROLLER rev C 2026-12", ESP_X, 38.0, 0.9),
     ("PSU 24V DC", 21.5, 52.15, 0.8), ("OUT A: +24V GND", 74.5, 62.9, 0.8),
     ("OUT B: +24V GND", 90.0, 62.9, 0.8), ("15 A", 48.1, 50.4, 0.8),
     ("NTC", 33.0, 9.8, 0.8), ("FAN", 86.2, 7.6, 0.8), ("LED", 25.7, 6.4, 0.8),
@@ -121,10 +123,10 @@ COMMENTS = ["ESP32-C6 D1 (Dupont sockets), 2x TCA9548A -> 16 slots, switched 24 
 PAPER = "A2"
 SCH_PLACE = {
     "J1": (30, 50), "F1": (55, 45), "D1": (70, 55), "C1": (82, 55), "Q1": (115, 45),
-    "R1": (100, 70), "D2": (112, 75), "C2": (124, 75), "R2": (140, 70), "Q2": (155, 80), "C11": (128, 55),
+    "R1": (100, 70), "D2": (112, 75), "C2": (124, 75), "R2": (140, 70), "Q2": (155, 80), "C11": (128, 55), "D7": (145, 45),
     "R3": (172, 82), "R4": (185, 92), "J2": (165, 40), "J3": (185, 40),
     "R5": (205, 45), "R6": (215, 55), "C3": (225, 55), "R7": (240, 45), "R8": (250, 55), "C4": (260, 55),
-    "U1": (300, 50), "C5": (285, 60), "C6": (320, 60), "F2": (340, 45), "C7": (355, 60), "F3": (340, 75), "C12": (355, 90),
+    "U1": (300, 50), "D5": (315, 42), "D6": (315, 78), "C5": (285, 60), "C6": (325, 60), "F2": (345, 45), "C7": (360, 60), "F3": (345, 75), "C12": (360, 90),
     "U2": (290, 150), "R9": (240, 135), "R10": (250, 135), "R11": (330, 130),
     "BZ1": (380, 140), "Q3": (400, 160), "R12": (370, 165), "R13": (385, 175), "D3": (405, 135),
     "RT1": (430, 50), "R18": (445, 40), "C10": (460, 50), "J6": (500, 50),
@@ -159,7 +161,7 @@ SCH_TEXTS.append(("TEST POINTS", 410, 155))
 URL = "github.com/Gultak/parkside-charger"
 LABELS.append((URL, ESP_X, 39.7, 0.8))
 # board ID and project URL on the bottom too (mirrored, reads from below)
-LABELS += [("PARKSIDE CHARGER CONTROLLER rev C", 56.0, 36.0, 1.0, "B"), (URL, 56.0, 38.0, 0.8, "B")]
+LABELS += [("PARKSIDE CHARGER CONTROLLER rev C 2026-12", 56.0, 36.0, 1.0, "B"), (URL, 56.0, 38.0, 0.8, "B")]
 # thermal vias around the bus switch Q1 (AOD4185, up to 10 A): its drain tab (+24V_SW) to the
 # B.Cu copy of the pour; they go round the tab, never into it
 VIA_FIELDS = [("+24V_SW", (60.2, 53.2, 69.6, 61.2), 1.2)]
@@ -168,6 +170,9 @@ MASK_EDGE_SETBACK = 0.5      # solder mask 0.5 mm back from the edge (no chippin
 FAB_RULES = "jlcpcb"         # JLCPCB custom DRC rules (labtroll/KiCad-DesignRules) in the .kicad_dru; refs + labels >= 1.0 mm
 COPPER_OZ = 1                # 1 oz outer copper (JLCPCB 4-layer default)
 RETURN_VIAS = True           # GND via next to every signal via
+TEARDROPS = True             # KiCad 9 curved teardrops on pads and vias
+FIDUCIALS = [(11.5, 60.5), (100.0, 60.5), (30.5, 4.0)]   # 3 asymmetric global fiducials for SMT assembly
+VIA_FENCE = (6.0, 2.0)       # perimeter GND stitching via fence (skips ESP32 antenna keepout)
 # pads that had their via on the pad before 2026-12-04: they get a stub + via next to the pad
 FANOUT = ["C3.2", "C9.2", "R13.2", "R5.1", "R11.1", "R18.1", "U3.24", "R9.1", "R17.1", "RN7.5", "RN2.5", "RN8.5", "RN6.8", "F2.2",
           "RN6.5", "RN5.5", "C7.1", "R3.2", "R4.1", "R3.1", "R13.1", "R12.2", "R12.1", "Q3.3", "R15.1",

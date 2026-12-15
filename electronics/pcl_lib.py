@@ -38,8 +38,8 @@ SYMBOLS["PCA9554"] = ic_symbol(
     width=15.24, desc="8-bit I2C I/O expander with interrupt")
 
 SYMBOLS["ESD_2CH"] = ic_symbol(
-    "ESD_2CH", "U", "PESD5V0S2UT", "Package_TO_SOT_SMD:SOT-23",
-    "https://assets.nexperia.com/documents/data-sheet/PESD5V0S2UT.pdf",
+    "ESD_2CH", "U", "PESD5V2S2UT", "Package_TO_SOT_SMD:SOT-23",
+    "https://assets.nexperia.com/documents/data-sheet/PESD5V2S2UT.pdf",
     left=[("1", "IO1", "passive"), ("2", "IO2", "passive")], right=[], bottom=[("3", "GND", "passive")],
     width=7.62, desc="Double ESD protection diode array, common anode")
 
@@ -161,8 +161,10 @@ MPN = {
     ("22u 10V", "C_1206_3216Metric"): ("Samsung", "CL31B226KPHNNNE", "Capacitor 22 uF 10 V X7R 1206"),
     ("22n", "C_0603_1608Metric"): ("Samsung", "CL10B223KB8NNNC", "Capacitor 22 nF 50 V X7R 0603"),
     ("4u7 10V", "C_0603_1608Metric"): ("Samsung", "CL10A475KL8NRNC", "Capacitor 4.7 uF 35 V X5R 0603"),
+    ("4u7 35V", "C_0603_1608Metric"): ("Samsung", "CL10A475KL8NRNC", "Capacitor 4.7 uF 35 V X5R 0603"),
     ("1u 10V", "C_0603_1608Metric"): ("Samsung", "CL10B105KP8NNNC", "Capacitor 1 uF 10 V X7R 0603"),
     ("SMBJ26A", "D_SMB"): ("Vishay", "SMB10J26A-E3/52", "TVS diode 26 V unidirectional, SMB"),
+    ("B340A", "D_SMA"): ("Diodes Inc.", "B340A-13-F", "Schottky diode 40 V 3 A, SMA"),
     ("BZT52C12", "D_SOD-123"): ("onsemi", "MMSZ5242BT1G", "Zener 12 V SOD-123"),
     ("1N4148W", "D_SOD-123"): ("onsemi", "MMSD4148T1G", "Diode 1N4148W SOD-123"),
     ("5A fast", "Fuse_1206_3216Metric"): ("Bel Fuse", "C1Q 5", "Fuse 5 A fast 1206"),
@@ -188,6 +190,7 @@ MPN = {
     ("6.8u", "L_Vishay_IHLP-2525"): ("Vishay", "IHLP2525CZER6R8M01", "Power inductor 6.8 uH shielded, IHLP-2525"),
     ("FDMC8327L", None): ("onsemi", "FDMC8327L", "N-MOSFET 40 V Power33"),
     ("2N7002K", "SOT-23"): ("Diodes Inc.", "2N7002K-7", "N-MOSFET 60 V SOT-23"),
+    ("BSS138", "SOT-23"): ("onsemi", "BSS138LT1G", "N-MOSFET 50 V 200 mA logic-level SOT-23 (Vgs(th) <= 1.5 V)"),
     ("AOD4185", "TO-252-2"): ("Alpha & Omega", "AOD4185", "P-MOSFET -40 V TO-252"),
     ("10m 1%", "R_2512_6332Metric"): ("Vishay", "WSL2512R0100FEA", "Current-sense resistor 10 mOhm 1% 1 W 2512"),
     ("10k 0.1%", "R_0603_1608Metric"): ("Bourns", "CRT0603-BY-1002ELF", "Resistor 10 k 0.1% 25 ppm 0603"),

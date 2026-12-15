@@ -150,6 +150,7 @@ class ParksideSlot : public PollingComponent, public i2c::I2CDevice {
   bool is_charging() const { return this->phase_ == Phase::CHARGING; }
   // hub: suspend the charger now (before the 24 V bus is switched off)
   void suspend_now();
+  bool board_lost() const { return this->seen_board_ && !this->chip_ok_; }
   Phase phase() const { return this->phase_; }
 
  protected:
@@ -215,6 +216,7 @@ class ParksideSlot : public PollingComponent, public i2c::I2CDevice {
   Phase phase_{Phase::NO_BOARD};
   std::string fault_text_;
   bool chip_ok_{false};
+  bool seen_board_{false};
   uint32_t last_update_ms_{0};
   uint32_t last_config_ms_{0};
   uint16_t charger_state_{0}, charge_status_{0};
@@ -299,7 +301,9 @@ class ParksideCharger : public PollingComponent {
   void set_interlock(bool active, const std::string &reason = "");
   bool interlock_active() const { return this->interlock_; }
 
-  bool is_enabled() const { return this->enabled_ && !this->overtemp_ && !this->interlock_; }
+  bool is_enabled() const {
+    return this->enabled_ && !this->overtemp_ && !this->interlock_ && !this->board_lost_trip_;
+  }
   const std::vector<ParksideSlot *> &slots() const { return this->slots_; }
   float storage_after_days() const;
 
@@ -316,6 +320,7 @@ class ParksideCharger : public PollingComponent {
   bool enabled_{true};
   bool overtemp_{false};
   bool interlock_{true};  // fail safe: the YAML interval releases it once all inputs are fine
+  bool board_lost_trip_{false};  // a previously-seen slot lost I2C/5V: cut 24 V bus to prevent 3.2 A default charging
   bool bus_on_{false};
   std::string interlock_reason_{"starting up"};
   std::string last_status_;
