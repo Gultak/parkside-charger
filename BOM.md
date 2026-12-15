@@ -102,13 +102,13 @@ DigiKey total: **€109.31**
 | 20 | Resistor 100 Ω 2 W, axial | Vishay | PR02000201000JR500 | 🛒 DigiKey | 56-PR02000201000JR500CT-ND | 5.68 | R13,R14 |
 | 10 | Capacitor 47 µF 35 V, aluminium electrolytic, 6.3 × 7.7 mm | Nichicon | UUD1V470MCL1GS | 🛒 DigiKey | 493-2287-1-ND | 3.95 | C1; electrolytic instead of hybrid polymer: fine (input bulk / damping) |
 | 40 | Capacitor 10 µF 50 V X5R, 1206 | Taiyo Yuden | UMK316BBJ106ML-T | 🛒 DigiKey | 587-3248-1-ND | 9.25 | C3,C4,C7,C8; X5R instead of X7R (no 10 µF 50 V X7R 1206 from a major maker in stock at DigiKey, Nov 2026); slot boards add 4 × 10 µF X7R 1210 for the DC-bias loss (review S-9) |
-| 50 | Capacitor 10 µF 50 V X7R, 1210 (40 + 10 spare) | Samsung | CL32B106KBJNNNE | 🛒 DigiKey | 1276-3387-1-ND | 19.48 | C17,C18,C19,C20; review Dec 2026 (S-9): keeps >= 10 µF at BAT and VOUT under DC bias |
+| 50 | Capacitor 10 µF 50 V X7R, 1210 (40 + 10 spare) | Samsung | CL32B106KBJNNNF | 🛒 DigiKey | 1276-CL32B106KBJNNNFCT-ND | 19.48 | C17,C18,C19,C20; review Dec 2026 (S-9): keeps >= 10 µF at BAT and VOUT under DC bias |
 | 12 | TVS 22 V unidirectional, SOD-123FL (10 + 2 spare) | Littelfuse | SZSMF22AT1G | 🛒 DigiKey | 18-SZSMF22AT1GCT-ND | 6.43 | D2; review Dec 2026: battery-side TVS (optional extra) |
 | 60 | Capacitor 100 nF 50 V X7R, 0603 | Murata | GRT188R71H104KE13D | 🛒 DigiKey | 490-GRT188R71H104KE13DCT-ND | 7.65 | C2,C5,C11,C13,C14,C16 |
 | 30 | Capacitor 4.7 µF 35 V X5R, 0603 | Samsung | CL10A475KL8NRNC | 🛒 DigiKey | 1276-6794-1-ND | 9.96 | C9,C12,C15; X5R 35 V instead of X7R 10 V: fine (less DC-bias loss, rated to 85 °C) |
 | 10 | Capacitor 1 µF 10 V X7R, 0603 | Samsung | CL10B105KP8NNNC | 🛒 DigiKey | 1276-1946-1-ND | 0.44 | C10 |
 | 10 | Capacitor 22 nF 50 V X7R, 0603 | Samsung | CL10B223KB8NNNC | 🛒 DigiKey | 1276-1104-1-ND | 0.39 | C6 |
-| 30 | Resistor 10 kΩ 1%, 0603 | Panasonic | ERJ-3EKF1002V | 🛒 DigiKey | P10.0KHCT-ND | 0.95 | R12,R15,R17 |
+| 30 | Resistor 10 kΩ 1%, 0603 | Yageo | RC0603FR-0710KL | 🛒 DigiKey | 311-10.0KHRCT-ND | 0.95 | R12,R15,R17 |
 | 30 | Resistor 100 kΩ 1%, 0603 | KOA Speer | RK73H1JTTD1003F | 🛒 DigiKey | 2019-RK73H1JTTD1003FCT-ND | 0.65 | R5,R16,R18 |
 | 30 | Resistor 100 Ω 1%, 0603 | KOA Speer | RK73H1JTTD1000F | 🛒 DigiKey | 2019-RK73H1JTTD1000FCT-ND | 0.65 | R6,R7,R11 |
 | 20 | Resistor 270 Ω 1%, 0603 | Yageo | RC0603FR-07270RL | 🛒 DigiKey | 311-270HRCT-ND | 0.54 | R9,R10 |
