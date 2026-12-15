@@ -92,7 +92,7 @@ Both boards use JLCPCB 4-layer 1 oz rules (`FAB_RULES = "jlcpcb"`, `COPPER_OZ = 
 
 ## Open Technical Items
 - [ ] **PCBWay ordering reminder:** Specify **resin-plugged & capped vias (VIPPO)** (or segmented window-pane paste aperture) on `slot-board` for `U1.29` (12 open thermal vias inside the QFN-28 exposed pad), and confirm `RT1` stays DNP (external pack NTC on `J7`).
-- [ ] Verify physical dimensions: `xt30_nose` (10.2 × 5.2 mm) and `xt30_gap` (2.6 mm from PCB top to nose center) on `XT30PW-M`/`F`. *(Verified Dec 15: 22 AWG cable OD, spade tab `ear_w`, Lumex LED `led_cut`/`led_panel_t`, fan screws all fit.)*
+- [x] Verify physical dimensions: 22 AWG cable OD, spade tab `ear_w`, Lumex LED `led_cut`/`led_panel_t`, fan screws, `xt30_nose` (`[10.2, 5.2, 0]`, no chamfer), `xt30_gap` (`2.6`, flush on PCB) — all verified Dec 15.
 - [ ] Test-print updated `end_gauge` (includes switch pin channel + `contact_len = 9.0`), `joint_gauge` (`jt_clear = 0.10`, `jt_tip = 9`), `switch_pins`, and `ntc_holder`/`ntc_plunger`.
 - [ ] Bench-test `N-C2` (`Q1` temp at full 10 A budget), controller 5 V `F2`/`F3` short trip behavior (`NANOSMDC035F` fallback if 5 V sags), and `D5`/`D6` USB-C/TSR back-feed isolation.
 - [ ] Current-limited hardware bring-up (see `docs/firmware.md` bring-up checklist; first real ESPHome 2026.11.3 / ESP-IDF 5.5.6 ESP32-C6 compile passed with all 16 slots: RAM 38.9 %, Flash 61.1 %).

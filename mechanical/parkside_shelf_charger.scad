@@ -192,8 +192,8 @@ tongue_h   = 2.5;    // the cover's front tongue goes this far up into a slot un
 tongue_w   = 54;     // its width (the end wall is 2 * outer_x wide)
 // Back face: closed except for the XT30 noses and the I2C cable (2026-11-29: was two wide cut-outs)
 cov_xt30_x  = [-28.15, 5.5];   // X centres of the J1 / J6 XT30 noses (courtyard centres, board x - 36)
-xt30_nose   = [10.2, 5.2, 1.2];  // XT30 nose: width, height, corner chamfer (on the side away from the PCB)  CHECK
-xt30_gap    = 2.6;  // nose centre below the PCB's component side (10.6 below the plate)  CHECK
+xt30_nose   = [10.2, 5.2, 0];    // XT30 nose: width, height, corner chamfer (verified Dec 15: plain rectangular cutout)
+xt30_gap    = 2.6;  // nose centre below the PCB's component side (verified Dec 15: sits flush on PCB)
 xt30_cl     = 0.3;  // clearance around the nose in the cover's hole
 cov_drop    = cov_t / 2 + 0.3;   // the holes reach this much further down: the back face slides onto the
                     // noses this far below its seat, then rises into the V furrow
@@ -626,7 +626,9 @@ module slot_cover() {
         for (x = cov_xt30_x) let (w = xt30_nose[0] / 2 + xt30_cl, h = xt30_nose[1] / 2 + xt30_cl,
                                   c = xt30_nose[2], zc = -pcb_z - pcb_t - xt30_gap)
             translate([x, cov_back_y() - eps, zc]) rotate([-90, 0, 0]) linear_extrude(cov_t + 2 * eps)
-                let (hb = h + cov_drop) polygon([[-w, -h], [w, -h], [w, hb - c], [w - c, hb], [-w + c, hb], [-w, hb - c]]);
+                let (hb = h + cov_drop) polygon(c > 0
+                    ? [[-w, -h], [w, -h], [w, hb - c], [w - c, hb], [-w + c, hb], [-w, hb - c]]
+                    : [[-w, -h], [w, -h], [w, hb], [-w, hb]]);
         if (cov_vents) {
             // floor: two columns of slots along X, clear of the spring tabs and the front web
             for (y = [cov_tab_y() + tab_l + 2 : 2 * cov_vent_w + 1 : cov_back_y() - 5], s = [-1, 1])
