@@ -9,6 +9,10 @@ and hang from rails, as they do on a tool. Each slot has its **own CC/CV charger
 temperature, internal resistance, estimated capacity, self-discharge and an overall health
 verdict** for every slot to Home Assistant.
 
+| Controller board (3D) | Slot board (3D) |
+|---|---|
+| ![Controller board 3D](electronics/controller-board/img/pcb_3d_top.png) | ![Slot board 3D](electronics/slot-board/img/pcb_3d_top.png) |
+
 | | |
 |---|---|
 | Slots | 1–16 printed modules, 90 mm pitch, one per battery. They **slot into each other** with a full-length sliding dovetail. Peter's setup: two rows of 7 = 14 slots (63.0 cm each, with left and right end modules) |

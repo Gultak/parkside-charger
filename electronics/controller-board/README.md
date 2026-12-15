@@ -4,8 +4,10 @@ The controller board is the hub of the charger. It holds the **xyzroe ESP32-C6 D
 switches the 24 V for the slot chains, and runs one I²C channel to each of up to **16 slots**.
 **112 × 64 mm (rev C), 4 layers** (In1/In2 = GND), all parts on one side.
 
-| Top (parts side) with silkscreen | Bottom copper |
+| 3D Top | 3D Bottom |
 |---|---|
+| ![3D top view](img/pcb_3d_top.png) | ![3D bottom view](img/pcb_3d_bottom.png) |
+| **Top (parts side) with silkscreen** | **Bottom copper** |
 | ![Top side with silkscreen](img/pcb_top_silkscreen.png) | ![Bottom copper, coloured by net](img/pcb_bottom.png) |
 | **Inner layer 1** (In1) | **Inner layer 2** (In2) |
 | ![Inner layer 1](img/pcb_inner1.png) | ![Inner layer 2](img/pcb_inner2.png) |

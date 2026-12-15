@@ -5,8 +5,10 @@ One per battery slot. It holds the LTC4162-LAD 5S Li-ion charger, the PCA9554 sl
 **72 × 47.5 mm, 4 layers** (In1/In2 = solid GND planes), all parts on the top side. A **10 mm
 hole** at (40.5, 25) gives screwdriver access to the module's rear mounting screw.
 
-| Top (parts side) with silkscreen | Bottom copper |
+| 3D Top | 3D Bottom |
 |---|---|
+| ![3D top view](img/pcb_3d_top.png) | ![3D bottom view](img/pcb_3d_bottom.png) |
+| **Top (parts side) with silkscreen** | **Bottom copper** |
 | ![Top side with silkscreen](img/pcb_top_silkscreen.png) | ![Bottom copper, coloured by net](img/pcb_bottom.png) |
 | **Inner layer 1** (In1) | **Inner layer 2** (In2) |
 | ![Inner layer 1](img/pcb_inner1.png) | ![Inner layer 2](img/pcb_inner2.png) |
