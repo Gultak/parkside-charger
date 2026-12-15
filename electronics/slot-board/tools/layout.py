@@ -234,8 +234,15 @@ _L1_KEEP = [(24.65, 17.35), (31.95, 17.35), (31.95, 24.25), (24.65, 24.25)]   # 
 ROUTE_KEEPOUTS += [("F", _L1_KEEP), ("B", _L1_KEEP)]
 ROUTE_ATTEMPTS = 12          # the slot board is tight without via-in-pad: give the net promotion more tries
 
-# 3D: KiCad 9 ships no model for the EP 2.65 x 3.65 variant; the 3.25 one has the same 4 x 5 x 0.75 body
-MODEL_SUBST = {"U1": "${KICAD9_3DMODEL_DIR}/Package_DFN_QFN.3dshapes/QFN-28-1EP_4x5mm_P0.5mm_EP2.65x3.25mm.step"}
+# 3D: KiCad 9 ships no model for the EP 2.65 x 3.65 variant (3.25 has the same 4 x 5 x 0.75 body),
+# NANO2 fuse, or AMASS XT30PW connectors; substitute the last three with agent-tools parametric VRMLs
+_M3D = "${KIPRJMOD}/../../tools/agent-tools/models3d"
+MODEL_SUBST = {
+    "U1": "${KICAD9_3DMODEL_DIR}/Package_DFN_QFN.3dshapes/QFN-28-1EP_4x5mm_P0.5mm_EP2.65x3.25mm.step",
+    "F2": f"{_M3D}/Fuse_Littelfuse-NANO2-451_453.wrl",
+    "J1": f"{_M3D}/AMASS_XT30PW-M_1x02_P2.50mm_Horizontal.wrl",
+    "J6": f"{_M3D}/AMASS_XT30PW-F_1x02_P2.50mm_Horizontal.wrl",
+}
 # silkscreen designators (Peter, 2026-12-05): test points carry their net name, so no "TPx"; every
 # other part gets a silk reference, if need be farther out or between pads under a body
 REF_FAB_ONLY = ("TP*",)

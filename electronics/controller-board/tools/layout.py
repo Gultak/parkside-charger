@@ -184,3 +184,13 @@ FANOUT = ["C3.2", "C9.2", "R13.2", "R5.1", "R11.1", "R18.1", "U3.24", "R9.1", "R
 REF_FAB_ONLY = ("TP*", "J1??")
 REF_FALLBACK_R = 3.0
 ROUTE_ATTEMPTS = 10
+
+# 3D: KiCad 9 ships no model for JST B6P-VH, AMASS XT30UPB-F, or our custom ESP32-C6 D1-mini socket
+_M3D = "${KIPRJMOD}/../../tools/agent-tools/models3d"
+MODEL_SUBST = {
+    "J1": f"{_M3D}/JST_VH_B6P-VH_1x06_P3.96mm_Vertical.wrl",
+    "J2": f"{_M3D}/AMASS_XT30UPB-F_1x02_P5.0mm_Vertical.wrl",
+    "J3": f"{_M3D}/AMASS_XT30UPB-F_1x02_P5.0mm_Vertical.wrl",
+    "U2": f"{_M3D}/ESP32_C6_D1_Socket.wrl",
+}
+
