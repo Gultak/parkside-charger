@@ -71,6 +71,15 @@ SYMBOLS["DCDC_3PIN"] = ic_symbol(
     left=[("1", "VIN", "power_in")], right=[("3", "VOUT", "power_out")], bottom=[("2", "GND", "power_in")],
     width=10.16, desc="3-pin SIP switching regulator (TRACO TSR 1 / RECOM R-78E pinout)")
 
+SYMBOLS["RJ45_Dual_RJHSE5380"] = ic_symbol(
+    "RJ45_Dual_RJHSE5380", "J", "RJHSE538002", "Connector_RJ:RJ45_Amphenol_RJHSE538X-02",
+    "https://www.amphenol-cs.com/product-series/rjhse.html",
+    left=[(str(i), f"A{i}", "passive") for i in range(1, 9)] + [None] +
+         [(str(i), f"B{i - 12}", "passive") for i in range(13, 21)],
+    right=[(str(i), f"NC{i}", "passive") for i in (9, 10, 11, 12, 21, 22, 23, 24)],
+    bottom=[("SH", "SH", "passive")],
+    width=15.24, desc="Amphenol RJHSE538002 dual-port 1x2 right-angle shielded RJ45 jack (no LEDs, no magnetics)")
+
 SYMBOLS["NMOS_Power33"] = '''  (symbol "NMOS_Power33" (in_bom yes) (on_board yes)
     (property "Reference" "Q" (at 5.08 1.27 0) (effects (font (size 1.27 1.27)) (justify left)))
     (property "Value" "NMOS_Power33" (at 5.08 -1.27 0) (effects (font (size 1.27 1.27)) (justify left)))
@@ -177,6 +186,8 @@ MPN = {
     (None, "AMASS_XT30PW-F_1x02_P2.50mm_Horizontal"): ("Amass", "XT30PW-F", "XT30 PCB connector, right angle, female"),
     (None, "AMASS_XT30UPB-F_1x02_P5.0mm_Vertical"): ("Amass", "XT30UPB-F", "XT30 PCB connector, vertical, female"),
     (None, "JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical"): ("JST", "B4B-XH-A(LF)(SN)", "JST-XH header 4-pin vertical"),
+    (None, "JST_XH_S4B-XH-A-1_1x04_P2.50mm_Horizontal"): ("JST", "S4B-XH-A-1(LF)(SN)", "JST-XH header 4-pin right angle"),
+    (None, "RJ45_Amphenol_RJHSE538X-02"): ("Amphenol ICC", "RJHSE538002", "RJ45 dual-port 1x2 right-angle shielded jack (no magnetics, no LEDs)"),
     (None, "JST_SH_SM04B-SRSS-TB_1x04-1MP_P1.00mm_Horizontal"): ("JST", "SM04B-SRSS-TB(LF)(SN)", "JST-SH header 4-pin (Qwiic)"),
     (None, "FanPinHeader_1x04_P2.54mm_Vertical"): ("Molex", "0470531000", "4-pin PC fan header"),
     (None, "TerminalBlock_Phoenix_MKDS-1,5-3_1x03_P5.00mm_Horizontal"): ("Phoenix Contact", "1715035", "Screw terminal 3-pole 5.0 mm (MKDS 1,5/3)"),

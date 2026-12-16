@@ -58,7 +58,7 @@ so it isn't worth the risk.
   slot's YAML to the part fitted. The pack's own NTC is in series with its BMS transistor on ID and
   pulsed, and the pack's 4th contact (near −) is a fixed ~10-12 kΩ resistor (Peter measured no
   change between 12 and 22 °C), so neither is used.
-- **I²C:** J2 (JST-XH 4: 5V, GND, SDA, SCL) has 100 Ω series resistors and a PESD5V0S2UT.
+- **I²C:** J2 (right-angle JST-XH 4-pin `S4B-XH-A-1` protruding the rear edge alongside J1/J6: `5V, GND, SDA, SCL`) has 100 Ω series resistors and a PESD5V0S2UT.
   LTC4162 @0x68 and PCA9554 @0x20 share the bus. The slot bus runs at 5 V; the TCA9548A on the
   controller shifts the level.
 - **PCA9554:**

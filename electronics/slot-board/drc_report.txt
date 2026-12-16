@@ -1,12 +1,12 @@
 ** Drc report for slot_board.kicad_pcb **
-** Created on 2026-12-15T21:51:24+0000 **
+** Created on 2026-12-16T13:00:20+0000 **
 ** Report includes: Errors, Warnings, Exclusions **
 
-** Found 25 DRC violations **
+** Found 35 DRC violations **
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; warning
-    @(146.0300 mm, 150.5600 mm): Segment of J6 on F.Silkscreen
-    @(158.0000 mm, 146.0000 mm): PCB text 'PARKSIDE X20V SLOT rev C 2026-12' on F.Silkscreen
+    @(124.5000 mm, 141.2000 mm): PCB text 'PARKSIDE X20V SLOT rev C' on F.Silkscreen
+    @(135.8500 mm, 141.4000 mm): Arc of J6 on F.Silkscreen
 [silk_overlap]: Silkscreen overlap (Pad to Silkscreen clearance 0.1500 mm; actual 0.1400 mm)
     Rule: Pad to Silkscreen; warning
     @(103.5000 mm, 119.2000 mm): Circle of TP3 on F.Silkscreen
@@ -29,7 +29,28 @@
     @(128.3000 mm, 113.6000 mm): Pad 1 [/BAT] of TP5 on F.Cu
 [silk_over_copper]: Silkscreen clipped by solder mask
     Local override; warning
-    @(158.0000 mm, 146.0000 mm): PCB text 'PARKSIDE X20V SLOT rev C 2026-12' on F.Silkscreen
+    @(136.9700 mm, 150.5600 mm): Segment of J6 on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(146.0300 mm, 150.5600 mm): Segment of J6 on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(149.9400 mm, 150.2100 mm): Segment of J2 on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(162.5600 mm, 150.2100 mm): Segment of J2 on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(152.2500 mm, 144.1000 mm): Rectangle of J2 on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(154.7500 mm, 144.1000 mm): Rectangle of J2 on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(157.2500 mm, 144.1000 mm): Rectangle of J2 on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(159.7500 mm, 144.1000 mm): Rectangle of J2 on F.Silkscreen
 [silk_over_copper]: Silkscreen clipped by solder mask
     Local override; warning
     @(102.7900 mm, 147.5100 mm): Segment of J1 on F.Silkscreen
@@ -48,19 +69,41 @@
 [silk_over_copper]: Silkscreen clipped by solder mask
     Local override; warning
     @(113.5000 mm, 146.4000 mm): Arc of J1 on F.Silkscreen
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(136.9700 mm, 150.5600 mm): Segment of J6 on F.Silkscreen
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(146.0300 mm, 150.5600 mm): Segment of J6 on F.Silkscreen
 [silk_over_copper]: Silkscreen clipped by solder mask
     Local override; warning
     @(144.0000 mm, 100.6800 mm): Polygon of J3 on F.Silkscreen
 [silk_edge_clearance]: Silkscreen clipped by board edge
     Rule: board setup constraints silk; warning
-    @(172.0000 mm, 101.5000 mm): Segment on Edge.Cuts
-    @(158.0000 mm, 146.0000 mm): PCB text 'PARKSIDE X20V SLOT rev C 2026-12' on F.Silkscreen
+    @(170.5000 mm, 147.5000 mm): Segment on Edge.Cuts
+    @(136.9700 mm, 150.5600 mm): Segment of J6 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(170.5000 mm, 147.5000 mm): Segment on Edge.Cuts
+    @(146.0300 mm, 150.5600 mm): Segment of J6 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(170.5000 mm, 147.5000 mm): Segment on Edge.Cuts
+    @(149.9400 mm, 150.2100 mm): Segment of J2 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(170.5000 mm, 147.5000 mm): Segment on Edge.Cuts
+    @(162.5600 mm, 150.2100 mm): Segment of J2 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(170.5000 mm, 147.5000 mm): Segment on Edge.Cuts
+    @(152.2500 mm, 144.1000 mm): Rectangle of J2 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(170.5000 mm, 147.5000 mm): Segment on Edge.Cuts
+    @(154.7500 mm, 144.1000 mm): Rectangle of J2 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(170.5000 mm, 147.5000 mm): Segment on Edge.Cuts
+    @(157.2500 mm, 144.1000 mm): Rectangle of J2 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(170.5000 mm, 147.5000 mm): Segment on Edge.Cuts
+    @(159.7500 mm, 144.1000 mm): Rectangle of J2 on F.Silkscreen
 [silk_edge_clearance]: Silkscreen clipped by board edge
     Rule: board setup constraints silk; warning
     @(170.5000 mm, 147.5000 mm): Segment on Edge.Cuts
@@ -85,14 +128,6 @@
     Rule: board setup constraints silk; warning
     @(170.5000 mm, 147.5000 mm): Segment on Edge.Cuts
     @(113.5000 mm, 146.4000 mm): Arc of J1 on F.Silkscreen
-[silk_edge_clearance]: Silkscreen clipped by board edge
-    Rule: board setup constraints silk; warning
-    @(170.5000 mm, 147.5000 mm): Segment on Edge.Cuts
-    @(136.9700 mm, 150.5600 mm): Segment of J6 on F.Silkscreen
-[silk_edge_clearance]: Silkscreen clipped by board edge
-    Rule: board setup constraints silk; warning
-    @(170.5000 mm, 147.5000 mm): Segment on Edge.Cuts
-    @(146.0300 mm, 150.5600 mm): Segment of J6 on F.Silkscreen
 
 ** Found 0 unconnected pads **
 

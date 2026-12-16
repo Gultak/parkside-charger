@@ -21,7 +21,7 @@ Qty,References,Value,Footprint,MPN / notes,Source
 1,F1,5A fast,Fuse_1206_3216Metric,"Bel Fuse C1Q 5 (1206, 5 A fast; 24 V bus side, the PSU limits the fault current)",DigiKey (this CSV)
 1,F2,5A NANO2,Fuse_Littelfuse-NANO2-451_453,"Littelfuse 0451005.MRL (NANO2, 5 A very fast, 300 A @ 32 VDC) - mandatory, battery side",DigiKey (this CSV)
 1,J1,24V IN,AMASS_XT30PW-M_1x02_P2.50mm_Horizontal,"Amass XT30PW-M (male, right angle): 24 V from the previous slot / controller",at hand (XT30PW-M)
-1,J2,I2C,JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical,"JST B4B-XH-A: 5V, GND, SDA, SCL",DigiKey (this CSV)
+1,J2,I2C,JST_XH_S4B-XH-A-1_1x04_P2.50mm_Horizontal,"JST S4B-XH-A-1 (right-angle, rear edge): 5V, GND, SDA, SCL",DigiKey (this CSV)
 1,J3,BATTERY,"TerminalBlock_Phoenix_MKDS-1,5-3_1x03_P5.00mm_Horizontal","5.0 mm 3-pole screw terminal (e.g. Phoenix MKDS 1,5/3-5,0 or any KF301/DG301-5.0): B+, B-, pack ID contact",at hand (3-pole 5.0 mm screw terminal)
 1,J4,SWITCH,PinHeader_1x02_P2.54mm_Vertical,"2.54 mm pin header (Dupont cable): presence microswitch, closes to GND",at hand (2.54 mm pin header)
 1,J5,LED,PinHeader_1x04_P2.54mm_Vertical,"2.54 mm pin header in the LED's lead order (Inolux INL-5TB4URGB25: 1 B, 2 R, 3 common cathode, 4 G): a straight 4-pin Dupont cable",at hand (2.54 mm pin header)

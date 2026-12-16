@@ -1,70 +1,244 @@
 ** Drc report for controller_board.kicad_pcb **
-** Created on 2026-12-15T21:51:38+0000 **
+** Created on 2026-12-16T13:24:05+0000 **
 ** Report includes: Errors, Warnings, Exclusions **
 
-** Found 16 DRC violations **
+** Found 63 DRC violations **
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; warning
-    @(156.0000 mm, 138.0000 mm): PCB text 'PARKSIDE CHARGER CONTROLLER rev C 2026-12' on F.Silkscreen
-    @(135.8000 mm, 134.5000 mm): Circle of BZ1 on F.Silkscreen
+    @(113.0000 mm, 170.3000 mm): PCB text 'OUT A 24V' on F.Silkscreen
+    @(112.6600 mm, 169.8050 mm): Segment of J102 on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; warning
-    @(173.5000 mm, 137.5000 mm): Circle of TP7 on F.Silkscreen
-    @(156.0000 mm, 138.0000 mm): PCB text 'PARKSIDE CHARGER CONTROLLER rev C 2026-12' on F.Silkscreen
+    @(114.5000 mm, 161.5000 mm): PCB text 'S7-8' on F.Silkscreen
+    @(112.6600 mm, 169.8050 mm): Segment of J102 on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; warning
-    @(180.9900 mm, 135.3500 mm): Segment of D5 on F.Silkscreen
-    @(178.5000 mm, 135.6500 mm): PCB text 'BUS_EN' on F.Silkscreen
+    @(114.5000 mm, 145.7000 mm): PCB text 'S5-6' on F.Silkscreen
+    @(112.6600 mm, 169.8050 mm): Segment of J102 on F.Silkscreen
 [silk_overlap]: Silkscreen overlap
     Rule: board setup constraints silk; warning
-    @(180.9900 mm, 135.3500 mm): Segment of D5 on F.Silkscreen
-    @(178.5000 mm, 135.6500 mm): PCB text 'BUS_EN' on F.Silkscreen
+    @(114.5000 mm, 109.7000 mm): PCB text 'S1-2' on F.Silkscreen
+    @(112.6600 mm, 133.8050 mm): Segment of J101 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(112.6600 mm, 133.8050 mm): Segment of J101 on F.Silkscreen
+    @(114.5000 mm, 125.5000 mm): PCB text 'S3-4' on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(132.1400 mm, 179.3900 mm): Segment of J1 on F.Silkscreen
+    @(133.0000 mm, 179.3000 mm): PCB text '+V' on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(133.0000 mm, 179.3000 mm): PCB text '+V' on F.Silkscreen
+    @(130.9400 mm, 179.3900 mm): Segment of J1 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(143.0000 mm, 177.8000 mm): PCB text 'PSU 24V DC' on F.Silkscreen
+    @(132.1400 mm, 177.6900 mm): Segment of J1 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(143.0000 mm, 169.5000 mm): PCB text '15 A' on F.Silkscreen
+    @(141.3600 mm, 169.7000 mm): Segment of F1 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(152.8000 mm, 179.3000 mm): PCB text '-V' on F.Silkscreen
+    @(153.6600 mm, 177.6900 mm): Segment of J1 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(152.8000 mm, 179.3000 mm): PCB text '-V' on F.Silkscreen
+    @(153.6600 mm, 179.3900 mm): Segment of J1 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(203.3400 mm, 137.3450 mm): Segment of J104 on F.Silkscreen
+    @(201.5000 mm, 145.7000 mm): PCB text 'S13-14' on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(201.5000 mm, 161.5000 mm): PCB text 'S15-16' on F.Silkscreen
+    @(203.3400 mm, 137.3450 mm): Segment of J104 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(203.3400 mm, 137.3450 mm): Segment of J104 on F.Silkscreen
+    @(203.0000 mm, 170.3000 mm): PCB text 'OUT B 24V' on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(203.3850 mm, 169.8250 mm): Segment of J104 on F.Silkscreen
+    @(203.0000 mm, 170.3000 mm): PCB text 'OUT B 24V' on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(183.5000 mm, 101.3000 mm): PCB text 'EXP:3V3 GND IO5 IO6 IO7 TX RX' on F.Silkscreen
+    @(171.5000 mm, 100.8000 mm): Segment of U2 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(183.5000 mm, 101.3000 mm): PCB text 'EXP:3V3 GND IO5 IO6 IO7 TX RX' on F.Silkscreen
+    @(173.2200 mm, 101.6200 mm): Segment of J6 on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(173.2200 mm, 103.0000 mm): Segment of J6 on F.Silkscreen
+    @(183.5000 mm, 101.3000 mm): PCB text 'EXP:3V3 GND IO5 IO6 IO7 TX RX' on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(203.3400 mm, 101.3450 mm): Segment of J103 on F.Silkscreen
+    @(201.5000 mm, 109.7000 mm): PCB text 'S9-10' on F.Silkscreen
+[silk_overlap]: Silkscreen overlap
+    Rule: board setup constraints silk; warning
+    @(201.5000 mm, 125.5000 mm): PCB text 'S11-12' on F.Silkscreen
+    @(203.3400 mm, 101.3450 mm): Segment of J103 on F.Silkscreen
 [silk_overlap]: Silkscreen overlap (Pad to Silkscreen clearance 0.1500 mm; actual 0.1400 mm)
     Rule: Pad to Silkscreen; warning
-    @(173.5000 mm, 134.0000 mm): Circle of TP3 on F.Silkscreen
-    @(173.5000 mm, 134.0000 mm): Pad 1 [/+3V3] of TP3 on F.Cu
+    @(174.5000 mm, 134.0000 mm): Circle of TP3 on F.Silkscreen
+    @(174.5000 mm, 134.0000 mm): Pad 1 [/+3V3] of TP3 on F.Cu
 [silk_overlap]: Silkscreen overlap (Pad to Silkscreen clearance 0.1500 mm; actual 0.1400 mm)
     Rule: Pad to Silkscreen; warning
-    @(173.5000 mm, 137.5000 mm): Circle of TP7 on F.Silkscreen
-    @(173.5000 mm, 137.5000 mm): Pad 1 [/MUX_RST] of TP7 on F.Cu
+    @(174.5000 mm, 137.5000 mm): Circle of TP7 on F.Silkscreen
+    @(174.5000 mm, 137.5000 mm): Pad 1 [/MUX_RST] of TP7 on F.Cu
 [silk_overlap]: Silkscreen overlap (Pad to Silkscreen clearance 0.1500 mm; actual 0.1400 mm)
     Rule: Pad to Silkscreen; warning
-    @(173.5000 mm, 130.5000 mm): Circle of TP2 on F.Silkscreen
-    @(173.5000 mm, 130.5000 mm): Pad 1 [/+5V] of TP2 on F.Cu
-[silk_overlap]: Silkscreen overlap (Pad to Silkscreen clearance 0.1500 mm; actual 0.1400 mm)
-    Rule: Pad to Silkscreen; warning
-    @(178.5000 mm, 130.5000 mm): Circle of TP5 on F.Silkscreen
-    @(178.5000 mm, 130.5000 mm): Pad 1 [/SCL] of TP5 on F.Cu
-[silk_overlap]: Silkscreen overlap (Pad to Silkscreen clearance 0.1500 mm; actual 0.1400 mm)
-    Rule: Pad to Silkscreen; warning
-    @(178.5000 mm, 134.0000 mm): Circle of TP6 on F.Silkscreen
-    @(178.5000 mm, 134.0000 mm): Pad 1 [/BUS_EN] of TP6 on F.Cu
-[silk_overlap]: Silkscreen overlap (Pad to Silkscreen clearance 0.1500 mm; actual 0.1280 mm)
-    Rule: Pad to Silkscreen; warning
-    @(178.5000 mm, 135.6500 mm): PCB text 'BUS_EN' on F.Silkscreen
-    @(182.5000 mm, 137.0000 mm): Pad 1 [/+5V] of D5 on F.Cu
-[silk_overlap]: Silkscreen overlap (Pad to Silkscreen clearance 0.1500 mm; actual 0.1400 mm)
-    Rule: Pad to Silkscreen; warning
-    @(173.5000 mm, 127.0000 mm): Circle of TP1 on F.Silkscreen
-    @(173.5000 mm, 127.0000 mm): Pad 1 [/GND] of TP1 on F.Cu
-[silk_overlap]: Silkscreen overlap (Pad to Silkscreen clearance 0.1500 mm; actual 0.1400 mm)
-    Rule: Pad to Silkscreen; warning
-    @(178.5000 mm, 127.0000 mm): Circle of TP4 on F.Silkscreen
-    @(178.5000 mm, 127.0000 mm): Pad 1 [/SDA] of TP4 on F.Cu
+    @(179.5000 mm, 134.0000 mm): Circle of TP6 on F.Silkscreen
+    @(179.5000 mm, 134.0000 mm): Pad 1 [/BUS_EN] of TP6 on F.Cu
 [silk_overlap]: Silkscreen overlap (Pad to Silkscreen clearance 0.1500 mm; actual 0.0000 mm)
     Rule: Pad to Silkscreen; warning
-    @(156.0000 mm, 138.0000 mm): PCB text 'PARKSIDE CHARGER CONTROLLER rev C 2026-12' on F.Silkscreen
-    @(173.5000 mm, 137.5000 mm): Pad 1 [/MUX_RST] of TP7 on F.Cu
-[silk_overlap]: Silkscreen overlap (Pad to Silkscreen clearance 0.1500 mm; actual 0.1312 mm)
+    @(201.5000 mm, 145.7000 mm): PCB text 'S13-14' on F.Silkscreen
+    @(198.9000 mm, 146.1000 mm): Pad 6 [/+5V_SLOT_B] of RN7 on F.Cu
+[silk_overlap]: Silkscreen overlap (Pad to Silkscreen clearance 0.1500 mm; actual 0.1036 mm)
     Rule: Pad to Silkscreen; warning
-    @(109.9857 mm, 160.0000 mm): Reference field of H1
-    @(111.5000 mm, 160.5000 mm): Pad [<no net>] of FID1 on F.Cu
+    @(201.5000 mm, 145.7000 mm): PCB text 'S13-14' on F.Silkscreen
+    @(198.9000 mm, 145.3000 mm): Pad 7 [/+5V_SLOT_B] of RN7 on F.Cu
+[silk_overlap]: Silkscreen overlap (Pad to Silkscreen clearance 0.1500 mm; actual 0.0000 mm)
+    Rule: Pad to Silkscreen; warning
+    @(201.5000 mm, 161.5000 mm): PCB text 'S15-16' on F.Silkscreen
+    @(198.9000 mm, 161.9000 mm): Pad 6 [/+5V_SLOT_B] of RN8 on F.Cu
+[silk_overlap]: Silkscreen overlap (Pad to Silkscreen clearance 0.1500 mm; actual 0.1036 mm)
+    Rule: Pad to Silkscreen; warning
+    @(201.5000 mm, 161.5000 mm): PCB text 'S15-16' on F.Silkscreen
+    @(198.9000 mm, 161.1000 mm): Pad 7 [/+5V_SLOT_B] of RN8 on F.Cu
+[silk_overlap]: Silkscreen overlap (Pad to Silkscreen clearance 0.1500 mm; actual 0.1400 mm)
+    Rule: Pad to Silkscreen; warning
+    @(174.5000 mm, 127.0000 mm): Circle of TP1 on F.Silkscreen
+    @(174.5000 mm, 127.0000 mm): Pad 1 [/GND] of TP1 on F.Cu
+[silk_overlap]: Silkscreen overlap (Pad to Silkscreen clearance 0.1500 mm; actual 0.1400 mm)
+    Rule: Pad to Silkscreen; warning
+    @(174.5000 mm, 130.5000 mm): Circle of TP2 on F.Silkscreen
+    @(174.5000 mm, 130.5000 mm): Pad 1 [/+5V] of TP2 on F.Cu
+[silk_overlap]: Silkscreen overlap (Pad to Silkscreen clearance 0.1500 mm; actual 0.1400 mm)
+    Rule: Pad to Silkscreen; warning
+    @(179.5000 mm, 127.0000 mm): Circle of TP4 on F.Silkscreen
+    @(179.5000 mm, 127.0000 mm): Pad 1 [/SDA] of TP4 on F.Cu
+[silk_overlap]: Silkscreen overlap (Pad to Silkscreen clearance 0.1500 mm; actual 0.1400 mm)
+    Rule: Pad to Silkscreen; warning
+    @(179.5000 mm, 130.5000 mm): Circle of TP5 on F.Silkscreen
+    @(179.5000 mm, 130.5000 mm): Pad 1 [/SCL] of TP5 on F.Cu
+[silk_overlap]: Silkscreen overlap (Pad to Silkscreen clearance 0.1500 mm; actual 0.0000 mm)
+    Rule: Pad to Silkscreen; warning
+    @(201.5000 mm, 109.7000 mm): PCB text 'S9-10' on F.Silkscreen
+    @(198.9000 mm, 110.1000 mm): Pad 6 [/+5V_SLOT_B] of RN5 on F.Cu
+[silk_overlap]: Silkscreen overlap (Pad to Silkscreen clearance 0.1500 mm; actual 0.0679 mm)
+    Rule: Pad to Silkscreen; warning
+    @(201.5000 mm, 109.7000 mm): PCB text 'S9-10' on F.Silkscreen
+    @(198.9000 mm, 109.3000 mm): Pad 7 [/+5V_SLOT_B] of RN5 on F.Cu
+[silk_overlap]: Silkscreen overlap (Pad to Silkscreen clearance 0.1500 mm; actual 0.0000 mm)
+    Rule: Pad to Silkscreen; warning
+    @(201.5000 mm, 125.5000 mm): PCB text 'S11-12' on F.Silkscreen
+    @(198.9000 mm, 125.9000 mm): Pad 6 [/+5V_SLOT_B] of RN6 on F.Cu
+[silk_overlap]: Silkscreen overlap (Pad to Silkscreen clearance 0.1500 mm; actual 0.1036 mm)
+    Rule: Pad to Silkscreen; warning
+    @(201.5000 mm, 125.5000 mm): PCB text 'S11-12' on F.Silkscreen
+    @(198.9000 mm, 125.1000 mm): Pad 7 [/+5V_SLOT_B] of RN6 on F.Cu
 [silk_over_copper]: Silkscreen clipped by solder mask
     Local override; warning
-    @(156.0000 mm, 138.0000 mm): PCB text 'PARKSIDE CHARGER CONTROLLER rev C 2026-12' on F.Silkscreen
+    @(201.5000 mm, 109.7000 mm): PCB text 'S9-10' on F.Silkscreen
 [silk_over_copper]: Silkscreen clipped by solder mask
     Local override; warning
-    @(109.9857 mm, 160.0000 mm): Reference field of H1
+    @(201.5000 mm, 125.5000 mm): PCB text 'S11-12' on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(201.5000 mm, 145.7000 mm): PCB text 'S13-14' on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(201.5000 mm, 161.5000 mm): PCB text 'S15-16' on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(96.6900 mm, 101.3250 mm): Segment of J101 on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(96.6900 mm, 133.8050 mm): Segment of J101 on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(219.3100 mm, 101.3450 mm): Segment of J103 on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(219.3100 mm, 133.8250 mm): Segment of J103 on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(219.3100 mm, 174.9700 mm): Segment of J3 on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(219.3100 mm, 184.0300 mm): Segment of J3 on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(96.6900 mm, 137.3250 mm): Segment of J102 on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(96.6900 mm, 169.8050 mm): Segment of J102 on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(96.6900 mm, 174.9700 mm): Segment of J2 on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(96.6900 mm, 184.0300 mm): Segment of J2 on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(219.3100 mm, 137.3450 mm): Segment of J104 on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(219.3100 mm, 169.8250 mm): Segment of J104 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(101.5000 mm, 101.5000 mm): Arc on Edge.Cuts
+    @(96.6900 mm, 101.3250 mm): Segment of J101 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(100.0000 mm, 186.5000 mm): Segment on Edge.Cuts
+    @(96.6900 mm, 133.8050 mm): Segment of J101 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(214.5000 mm, 101.5000 mm): Arc on Edge.Cuts
+    @(219.3100 mm, 101.3450 mm): Segment of J103 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(216.0000 mm, 101.5000 mm): Segment on Edge.Cuts
+    @(219.3100 mm, 133.8250 mm): Segment of J103 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(216.0000 mm, 101.5000 mm): Segment on Edge.Cuts
+    @(219.3100 mm, 174.9700 mm): Segment of J3 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(216.0000 mm, 101.5000 mm): Segment on Edge.Cuts
+    @(219.3100 mm, 184.0300 mm): Segment of J3 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(100.0000 mm, 186.5000 mm): Segment on Edge.Cuts
+    @(96.6900 mm, 137.3250 mm): Segment of J102 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(100.0000 mm, 186.5000 mm): Segment on Edge.Cuts
+    @(96.6900 mm, 169.8050 mm): Segment of J102 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(100.0000 mm, 186.5000 mm): Segment on Edge.Cuts
+    @(96.6900 mm, 174.9700 mm): Segment of J2 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(100.0000 mm, 186.5000 mm): Segment on Edge.Cuts
+    @(96.6900 mm, 184.0300 mm): Segment of J2 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(216.0000 mm, 101.5000 mm): Segment on Edge.Cuts
+    @(219.3100 mm, 137.3450 mm): Segment of J104 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: board setup constraints silk; warning
+    @(216.0000 mm, 101.5000 mm): Segment on Edge.Cuts
+    @(219.3100 mm, 169.8250 mm): Segment of J104 on F.Silkscreen
 
 ** Found 0 unconnected pads **
 

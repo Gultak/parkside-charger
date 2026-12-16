@@ -197,8 +197,8 @@ xt30_gap    = 2.6;  // nose centre below the PCB's component side (verified Dec 
 xt30_cl     = 0.3;  // clearance around the nose in the cover's hole
 cov_drop    = cov_t / 2 + 0.3;   // the holes reach this much further down: the back face slides onto the
                     // noses this far below its seat, then rises into the V furrow
-cov_i2c     = [13, 27.5, 17, 26];   // closed hole for the JST-XH cable: X range, Z range below the plate;
-                    // big enough to pass the 4-pin plug (12.4 x 6 mm) with its wires
+cov_i2c     = [13.6, 26.9, 10.3, 19.1];   // closed hole for the right-angle S4B-XH-A-1 nose (J2 at board x=56.25,
+                    // protruding 2.65 mm past rear edge; includes cov_drop = 1.2 mm slide-on clearance)
 tab_z      = [-32, -24];     // spring tabs rising from the floor near the rear corners
 tab_l      = 8;      // their length along Y
 hook       = 0.8;    // hook height (into the side-wall grooves)
@@ -210,13 +210,14 @@ tab_root   = 2;      // the tabs' inner face flares out by this much towards the
 cov_vents  = true;
 cov_vent_w = 2.5;    // slot width (finger-safe)
 
-/* [Controller box (controller board 112 x 64 mm, rev B)] */
-ctl_pcb  = [112, 64];
-ctl_gap  = 4;             // PCB to inner wall
-ctl_wall = 2.4;
-ctl_standoff = 8;         // PCB above the base
-ctl_holes = [[5.5, 60], [106.5, 60], [36.5, 4], [79.5, 4]];        // PCB mounting holes (board coords)
-ctl_chan = 12;            // cable channel between the board's bottom edge and the PSU partition
+/* [Controller box (controller board 116 x 88 mm, rev C)] */
+ctl_pcb   = [116, 88];
+ctl_gap   = 4;             // PCB front/rear gap to inner wall (ESP32 antenna overhangs 3.5 mm at front)
+ctl_gap_x = 0.85;          // PCB left/right gap to inner wall (0.85 + 2.4 wall = 3.25 mm -> RJ45 & XT30PW-F flush outside)
+ctl_wall  = 2.4;
+ctl_standoff = 8;          // PCB above the base
+ctl_holes = [[24, 84], [92, 84], [24, 4], [92, 4]];        // PCB mounting holes (board coords, inboard of L/R jacks)
+ctl_chan  = 4;             // clearance between the board's rear edge and the PSU partition (PSU leads only)
 
 /* [Built-in power supply (Mean Well LOP open frame)] */
 psu = "LOP-300";          // [LOP-400, LOP-300, none]
@@ -681,8 +682,8 @@ module end_gauge() {
 function psu_spec() = psu == "LOP-300" ? [[101.6, 50.8, 25.4], [3.175, 3.175], [95.25, 44.45]]
                                        : [[127, 76.2, 27.5], [5.7, 5.7], [115.6, 64.8]];
 function has_psu() = psu != "none";
-function ctl_ix() = max(ctl_pcb[0] + 2 * ctl_gap, has_psu() ? psu_spec()[0][0] + 2 * psu_gap : 0);
-function ctl_iz() = 48;   // room above the board for the vertical XT30 plugs (OUT A/B) and their cables
+function ctl_ix() = max(ctl_pcb[0] + 2 * ctl_gap_x, has_psu() ? psu_spec()[0][0] + 2 * psu_gap : 0);
+function ctl_iz() = 48;   // room above the board for the ESP32, PSU leads, and airflow
 function ctl_y1() = ctl_wall + ctl_gap + ctl_pcb[1] + (has_psu() ? ctl_chan : ctl_gap);  // end of LV cavity
 function psu_y0() = ctl_y1() + part_t;                                                   // start of PSU cavity
 function psu_y1() = psu_y0() + psu_spec()[0][1] + 2 * psu_gap + (mains_entry == "gland" ? mains_bay : 0);
@@ -697,11 +698,16 @@ function ctl_ears() = let(o = ctl_o())
              : concat([[-1, 3], [1, 3], [-1, o[1] - 22], [1, o[1] - 22]], has_psu() ? [[-1, psu_y0() + 2], [1, psu_y0() + 2]] : []);
 function ctl_pz() = ctl_wall + ctl_standoff + 1.6;      // controller board top face
 function cable_z() = ctl_pz() + cable_floor;
-// cable notches: [wall, from, to]; L/R side walls (along Y), F front wall / B rear wall (along X)
-function ctl_notches() = concat(
-    [["L", ctl_pcb_xy([0, 0.5])[1], ctl_y1() - 3], ["R", ctl_pcb_xy([0, 0.5])[1], ctl_y1() - 3]],
-    [["F", ctl_pcb_xy([68.5, 0])[0], ctl_pcb_xy([77, 0])[0]]],   // expansion header
-    has_psu() ? [] : [["B", ctl_pcb_xy([14, 0])[0], ctl_pcb_xy([92, 0])[0]]]);
+// wall cutouts: [wall, from, to, z_bot, z_fin]; open to the lid so the PCB drops in straight down,
+// then the lid's tongue-and-groove fins close each cutout down to z_fin right above the connector.
+function ctl_notches() = let(pz = ctl_pz()) concat(
+    // L/R: 2x dual-port RJ45 (RJHSE538002, 13.5 mm tall) + 1x XT30PW-F (5.2 mm tall), flush with outer walls
+    [["L", ctl_pcb_xy([0, 1.0])[1],  ctl_pcb_xy([0, 70.2])[1], pz - 0.3, pz + 14.0],
+     ["L", ctl_pcb_xy([0, 74.0])[1], ctl_pcb_xy([0, 85.0])[1], pz - 0.3, pz + 5.8],
+     ["R", ctl_pcb_xy([0, 1.0])[1],  ctl_pcb_xy([0, 70.2])[1], pz - 0.3, pz + 14.0],
+     ["R", ctl_pcb_xy([0, 74.0])[1], ctl_pcb_xy([0, 85.0])[1], pz - 0.3, pz + 5.8]],
+    [["F", ctl_pcb_xy([70.5, 0])[0], ctl_pcb_xy([79.0, 0])[0], cable_z(), cable_z() + cable_gap]],   // expansion header
+    has_psu() ? [] : [["B", ctl_pcb_xy([14, 0])[0], ctl_pcb_xy([92, 0])[0], cable_z(), cable_z() + cable_gap]]);
 // snaps: [wall, position along it]
 function ctl_snaps() = let(o = ctl_o(), ym = (psu_y0() + psu_y1()) / 2)
     concat([["F", -46], ["F", 38], ["B", -30], ["B", 30]], has_psu() ? [["L", ym], ["R", ym]] : []);
@@ -749,13 +755,13 @@ module controller_box() {
             translate([sx * (o[0] / 2 + 6), y, -eps]) cylinder(d = screw_d, h = 5);
         for (e = ctl_ears())
             translate([e[0] * (o[0] / 2 + 4), e[1] + 4, top - 6]) cylinder(d = 4.2, h = 6 + eps);
-        // ---- cable notches, open towards the lid; the lid's fins close them down to a slot
+        // ---- connector & cable cutouts, open towards the lid; the lid's fins close them down to n[4]
         for (n = ctl_notches()) {
-            wall_block(n[0], n[1], n[2], cable_z(), top + 1, 0, [-1, 1]);
+            wall_block(n[0], n[1], n[2], n[3], top + 1, 0, [-1, 1]);
             // grooves in the notch's vertical edges: the lid fin's tongues slide down in them
             let(g = (ctl_wall - fin_groove[0]) / 2) {
-                wall_block(n[0], n[1] - fin_groove[1], n[1] + eps, cable_z() + cable_gap - 0.3, top + 1, 0, [g, -g]);
-                wall_block(n[0], n[2] - eps, n[2] + fin_groove[1], cable_z() + cable_gap - 0.3, top + 1, 0, [g, -g]);
+                wall_block(n[0], n[1] - fin_groove[1], n[1] + eps, n[4] - 0.3, top + 1, 0, [g, -g]);
+                wall_block(n[0], n[2] - eps, n[2] + fin_groove[1], n[4] - 0.3, top + 1, 0, [g, -g]);
             }
         }
         // ---- USB-C of the ESP32 module: hole for the receptacle, pocket for the plug from outside
@@ -825,13 +831,13 @@ module controller_lid_installed() {
                                : [ctl_wall + 0.3, o[1] - ctl_wall - 8.3];
             for (sx = [-1, 1]) for (y = lips_y)
                 translate([sx > 0 ? ix / 2 - 8.3 : -ix / 2 + 0.3, y, top - 3]) cube([8, 8, 3 + eps]);
-            // fins that close the cable notches down to a cable_gap slot
+            // fins that close the connector/cable cutouts down to n[4]
             for (n = ctl_notches()) {
-                wall_block(n[0], n[1], n[2], cable_z() + cable_gap, top + eps, 0.3, [0.15, -0.15]);
+                wall_block(n[0], n[1], n[2], n[4], top + eps, 0.3, [0.15, -0.15]);
                 // tongues into the grooves (0.2 mm play all round)
                 let(g = (ctl_wall - fin_groove[0] + 0.4) / 2) {
-                    wall_block(n[0], n[1] - fin_groove[1] + 0.2, n[1] + 0.3 + eps, cable_z() + cable_gap, top + eps, 0, [g, -g]);
-                    wall_block(n[0], n[2] - 0.3 - eps, n[2] + fin_groove[1] - 0.2, cable_z() + cable_gap, top + eps, 0, [g, -g]);
+                    wall_block(n[0], n[1] - fin_groove[1] + 0.2, n[1] + 0.3 + eps, n[4], top + eps, 0, [g, -g]);
+                    wall_block(n[0], n[2] - 0.3 - eps, n[2] + fin_groove[1] - 0.2, n[4], top + eps, 0, [g, -g]);
                 }
             }
             // snap tabs with a hook at the tip (45 deg lead-in, flat catch)

@@ -2,7 +2,7 @@
 
 The controller board is the hub of the charger. It holds the **xyzroe ESP32-C6 D1** in female Dupont headers,
 switches the 24 V for the slot chains, and runs one I²C channel to each of up to **16 slots**.
-**112 × 64 mm (rev C), 4 layers** (In1/In2 = GND), all parts on one side.
+**116 × 88 mm (rev C), 4 layers** (In1/In2 = GND), all parts on one side.
 
 | 3D Top | 3D Bottom |
 |---|---|
@@ -33,10 +33,26 @@ ground pour around them, and the 24 V band stays separate. The extra cost is sma
 |---|---|
 | Top edge, centre | **ESP32-C6 D1** in 2 × 1×8 female Dupont headers (holes 1.0 mm, rows 22.86 mm apart). The **antenna end sticks out 3.5 mm over the top edge**; the 2.6 mm strip of it still over the board has **no copper on any layer**. The USB-C points into the board: a 15 × 9.5 mm area in front of it is kept free of parts for the plug (the build checks it), and USB is plugged in with the box lid off |
 | Beside the module | Left: **J8** power LED (2-pin) with the onboard bench LED **D4** across it (shares R17), the enclosure NTC **RT1** (10 kΩ, read on IO5), the I²C pull-ups and the buzzer. Right: **J6** expansion (3V3 GND IO5 IO6 IO7 TX RX, vertical), the voltage dividers, **J7** 4-pin PC fan header with its PWM driver, and **J9** (JST PH 2-pin), the +12 V input from the PSU's fan connector CN101, wired 1:1 |
-| Left / right edge | **J101–J108**: slots 1–8. **J109–J116**: slots 9–16, at a 7 mm pitch. All are JST-XH 4-pin, `5V GND SDA SCL`, the same order as the slot board's J2, so cables are wired 1:1 |
-| Bottom edge | **J1** 24 V from the PSU (JST B6P-VH, pins 1-3 +V, 4-6 −V, as on the LOP-300 output) → **15 A mini blade fuse** → TVS → AOD4185 bus switch (gate-drain soft start, GPIO19) → **J2 OUT A** and **J3 OUT B** (vertical XT30 females, two slot daisy chains). Above OUT B: the **TSR 1-2450** 5 V regulator and two 0.5 A PTCs: F3 for 5V_SLOT_A (slots 1–8), F2 for 5V_SLOT_B (slots 9–16) |
+| Left edge (flush outside case) | **J101** (slots 1–4) and **J102** (slots 5–8): 2× dual-port right-angle shielded RJ45 (`RJHSE538002`, no magnetics/LEDs, 2 slots per 8P8C port), plus **J2 OUT A** (`XT30PW-F`, right-angle 24 V output to chain A) |
+| Right edge (flush outside case) | **J103** (slots 9–12) and **J104** (slots 13–16): 2× dual-port right-angle shielded RJ45 (`RJHSE538002`), plus **J3 OUT B** (`XT30PW-F`, right-angle 24 V output to chain B) |
+| Bottom edge | **J1** 24 V from the PSU (JST B6P-VH, pins 1-3 +V, 4-6 −V, as on the LOP-300 output) → **15 A mini blade fuse** → TVS → AOD4185 bus switch (gate-drain soft start, GPIO19) → **J2 OUT A** (left) and **J3 OUT B** (right). Above Q1: the **TSR 1-2450** 5 V regulator, back-feed blocking Schottkys **D5/D6**, and two 0.5 A PTCs: F3 for 5V_SLOT_A (slots 1–8), F2 for 5V_SLOT_B (slots 9–16) |
 | Between module and connectors | 2 × TCA9548A (0x70 for slots 1–8, 0x71 for 9–16), rotated so each pin row faces its connectors, plus 8 × 2.2 kΩ pull-up arrays to 5V_SLOT_A/B (bus at 50 kHz) |
-| Corners | 4 × M3 mounting holes |
+| Inboard of side jacks | 4 × M3 mounting holes at `(24, 4)`, `(92, 4)`, `(24, 84)`, `(92, 84)` |
+
+### RJ45 → 2× Slot Cable Pinout (T568B)
+
+Each of the 8 RJ45 ports carries **2 slots** over standard Cat5e/Cat6 twisted-pair cable (crimped T568B on the RJ45 plug, split to two 4-pin `XHP-4` housings at the slot end). Every striped wire carries an I²C signal and its twisted partner carries power (`GND` or `+5V`) so `SDA` and `SCL` never share a twisted pair:
+
+| RJ45 Pin | T568B Wire Colour | Twisted Pair | Signal | Slot `XHP-4` Pin |
+|---|---|---|---|---|
+| 1 | White / Orange | Pair 2 (Slot A) | `SDA` (odd slot) | Slot A, Pin 3 |
+| 2 | Orange | Pair 2 (Slot A) | `GND` | Slot A, Pin 2 |
+| 3 | White / Green | Pair 3 (Slot A) | `SCL` (odd slot) | Slot A, Pin 4 |
+| 6 | Green | Pair 3 (Slot A) | `+5V_SLOT` | Slot A, Pin 1 |
+| 5 | White / Blue | Pair 1 (Slot B) | `SDA` (even slot) | Slot B, Pin 3 |
+| 4 | Blue | Pair 1 (Slot B) | `GND` | Slot B, Pin 2 |
+| 7 | White / Brown | Pair 4 (Slot B) | `SCL` (even slot) | Slot B, Pin 4 |
+| 8 | Brown | Pair 4 (Slot B) | `+5V_SLOT` | Slot B, Pin 1 |
 
 The 24 V input, the switched 24 V, and the PSU-to-switch section are pours on both outer layers
 (fuse 15 A, load budget 10 A).

@@ -26,10 +26,10 @@ Item #,Designator,Qty,Manufacturer,Mfg Part #,Description / Value,Package/Footpr
 25,F1,1,Keystone,3568,"Mini blade fuse holder, PCB (fuse not included) (15A mini blade)",Fuseholder_Blade_Mini_Keystone_3568,THT,Holder only; no fuse
 26,J7,1,Molex,0470531000,4-pin PC fan header (FAN),FanPinHeader_1x04_P2.54mm_Vertical,THT,
 27,J9,1,JST,B2B-PH-K-S(LF)(SN),JST-PH header 2-pin vertical (12V FAN IN),JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical,THT,
-28,"J101,J102,J103,J104,J105,J106,J107,J108,J109,J110,J111,J112,J113,J114,J115,J116",16,JST,B4B-XH-A(LF)(SN),JST-XH header 4-pin vertical (SLOT 1 / SLOT 2 / SLOT 3 / SLOT 4 / SLOT 5 / SLOT 6 / SLOT 7 / SLOT 8 / SLOT 9 / SLOT 10 / SLOT 11 / SLOT 12 / SLOT 13 / SLOT 14 / SLOT 15 / SLOT 16),JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical,THT,
+28,"J101,J102,J103,J104",4,Amphenol ICC,RJHSE538002,"RJ45 dual-port 1x2 right-angle shielded jack (no magnetics, no LEDs) (SLOTS 1-4 / SLOTS 5-8 / SLOTS 9-12 / SLOTS 13-16)",RJ45_Amphenol_RJHSE538X-02,THT,
 29,U1,1,TRACO Power,TSR 1-2450,"5 V 1 A switching regulator, SIP-3 (TSR 1-2450)",Converter_DCDC_RECOM_R-78E-0.5_THT,THT,
 30,J1,1,JST,B6P-VH,JST-VH header 6-pin vertical (24V PSU IN),JST_VH_B6P-VH_1x06_P3.96mm_Vertical,THT,DO NOT PLACE (customer fits it)
-31,"J2,J3",2,Amass,XT30UPB-F,"XT30 PCB connector, vertical, female (24V OUT A / 24V OUT B)",AMASS_XT30UPB-F_1x02_P5.0mm_Vertical,THT,DO NOT PLACE (customer fits it)
+31,"J2,J3",2,Amass,XT30PW-F,"XT30 PCB connector, right angle, female (24V OUT A / 24V OUT B)",AMASS_XT30PW-F_1x02_P2.50mm_Horizontal,THT,DO NOT PLACE (customer fits it)
 32,J6,1,generic,-,Pin header 1x7 2.54 mm (EXP),PinHeader_1x07_P2.54mm_Vertical,THT,DO NOT PLACE (customer fits it)
 33,J8,1,generic,-,Pin header 1x2 2.54 mm (PWR LED),PinHeader_1x02_P2.54mm_Vertical,THT,DO NOT PLACE (customer fits it)
 34,U2,1,Sullins,2x PPTC081LFBN-RC,Socket for the ESP32-C6 D1: 2x female header 1x8 2.54 mm (ESP32-C6-D1),ESP32_C6_D1_Socket,THT,DO NOT PLACE (customer fits it)

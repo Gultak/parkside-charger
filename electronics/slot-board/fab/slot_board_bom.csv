@@ -20,7 +20,7 @@ Qty,References,Value,Footprint,MPN / notes
 1,D2,SMF22A,D_SOD-123F,"Littelfuse SZSMF22AT1G (SMF22A, AEC-Q101), TVS 22 V unidirectional, SOD-123FL (K = pin 1)"
 1,F1,5A fast,Fuse_1206_3216Metric,"Bel Fuse C1Q 5 (1206, 5 A fast; 24 V bus side, the PSU limits the fault current)"
 1,F2,5A NANO2,Fuse_Littelfuse-NANO2-451_453,"Littelfuse 0451005.MRL (NANO2, 5 A very fast, 300 A @ 32 VDC) - mandatory, battery side"
-1,J2,I2C,JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical,"JST B4B-XH-A: 5V, GND, SDA, SCL"
+1,J2,I2C,JST_XH_S4B-XH-A-1_1x04_P2.50mm_Horizontal,"JST S4B-XH-A-1 (right-angle, rear edge): 5V, GND, SDA, SCL"
 1,L1,6.8u,L_Vishay_IHLP-2525,"Vishay IHLP2525CZER6R8M01 (6.8 uH, IHLP-2525)"
 1,Q1,FDMC8327L,VSON-8_3.3x3.3mm_P0.65mm_NexFET,"INFET, 40 V logic-level N-MOSFET (Power33). onsemi land pattern checked against this TI VSON footprint (Dec 2026): compatible"
 1,Q2,FDMC8327L,VSON-8_3.3x3.3mm_P0.65mm_NexFET,"BATFET, 40 V logic-level N-MOSFET (only powers the IC from the battery)"

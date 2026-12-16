@@ -40,7 +40,7 @@ PLACE = {
     "R15": (6.0, 6.0, 0), "R16": (10.5, 6.0, 0), "R17": (15.0, 6.0, 0), "R18": (19.5, 6.0, 0),
     "C15": (6.0, 10.5, 0), "U4": (12.0, 11.0, 0), "C16": (18.0, 11.0, 0),
     # logic, right half
-    "U2": (52.85, 34.0, 0), "C13": (56.8, 29.6, 0), "J2": (60.0, 42.5, 180), "U3": (65.0, 35.5, 0),
+    "U2": (52.85, 34.0, 0), "C13": (56.8, 29.6, 0), "J2": (52.5, 42.5, 0), "U3": (65.0, 35.5, 0),
     "R6": (60.0, 32.0, 0), "R7": (60.0, 35.0, 0), "C12": (69.0, 36.0, 90),
     "J4": (54.0, 4.0, 270), "C14": (54.0, 10.5, 0), "J5": (66.5, 4.0, 270),
     "R8": (61.0, 10.5, 90), "R9": (63.6, 10.5, 90), "R10": (66.2, 10.5, 90),
@@ -53,8 +53,8 @@ PLACE = {
 # must match pcb_hole in mechanical/parkside_shelf_charger.scad)
 CUTOUTS = [(40.5, 25.0, 10.0)]
 
-# the XT30 bodies reach past the rear edge into the cable cut-out of the bay cover
-OVERHANG = {"J1", "J6"}
+# the XT30 and right-angle JST-XH bodies reach past the rear edge into the cutouts of the bay cover
+OVERHANG = {"J1", "J6", "J2"}
 
 # copper pours on F.Cu: (net, priority, polygon)
 POURS = [
@@ -145,10 +145,10 @@ ROUTE_ORDER_LAST = ["VCC2P5"]
 # silkscreen labels: (text, x, y, size); pin labels read left to right as seen
 # on the board (J2/J3/J4/J5 are rotated 180 deg)
 LABELS = [
-    ("PARKSIDE X20V SLOT rev C 2026-12", 58.0, 46.0, 0.8), ("FRONT (battery side)", 20.0, 1.3, 0.9),
+    ("PARKSIDE X20V SLOT rev C", 24.5, 41.2, 0.8), ("FRONT (battery side)", 20.0, 1.3, 0.9),
     ("24V IN", 10.0, 45.6, 0.8), ("24V OUT", 41.0, 45.6, 0.8),
     # J3 pin labels inside its 1.5 mm band (y 1.3-2.8)
-    ("ID", 34.0, 2.05, 0.8), ("GND", 39.0, 2.05, 0.8), ("B+", 44.0, 2.05, 0.8), ("SCL SDA GND 5V", 56.2, 37.6, 0.8),
+    ("ID", 34.0, 2.05, 0.8), ("GND", 39.0, 2.05, 0.8), ("B+", 44.0, 2.05, 0.8), ("5V GND SDA SCL", 56.25, 37.8, 0.8),
     ("GND SW", 54.0, 6.6, 0.8), ("G GND R B", 63.5, 6.6, 0.8),
 ]
 

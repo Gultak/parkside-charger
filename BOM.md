@@ -18,7 +18,7 @@ Prices are DigiKey line totals including VAT, from the sheets. DigiKey ships fre
 
 | Qty | Part | Manufacturer | Part number | Status | DigiKey # | € (DigiKey, incl. VAT) | Used for / note |
 |---:|---|---|---|---|---|---:|---|
-| 1 | Controller PCB, 112 × 64 mm, 4 layers | JLCPCB | electronics/controller-board/fab | 🏭 PCB fab |  |  |  |
+| 1 | Controller PCB, 116 × 88 mm, 4 layers | JLCPCB | electronics/controller-board/fab | 🏭 PCB fab |  |  |  |
 | 1 | ESP32-C6 module board | xyzroe | ESP32_C6_D1 | ✅ at hand |  |  | U2 |
 | 2 | Female header 1×8, 2.54 mm (ESP32 socket) | Sullins | PPTC081LFBN-RC | ✅ at hand |  |  | U2 |
 | 2 | I²C multiplexer, 8 channels, TSSOP-24 | NXP | PCA9548APW,118 | 🛒 DigiKey | 568-10297-1-ND | 3.32 | U3,U4 |
@@ -48,10 +48,10 @@ Prices are DigiKey line totals including VAT, from the sheets. DigiKey ships fre
 | 1 | Resistor 47 kΩ 1%, 0603 | Panasonic | ERJ-3EKF4702V | 🛒 DigiKey | P47.0KHCT-ND | 0.11 | R1 |
 | 1 | Resistor 330 Ω 1%, 0603 | Panasonic | ERJ-3EKF3300V | 🛒 DigiKey | P330HCT-ND | 0.11 | R17 |
 | 3 | LED red 0603, high-efficiency red GaAsP/GaP (1 + 2 spare) | Kingbright | APT1608EC | 🛒 DigiKey | 754-1117-1-ND | 0.63 | D4; Dec 2026: test-bench LED across the power-LED header J8 (shares R17); same chip type (GaAsP/GaP) and Vf (2.0/2.5 V) as the Lumex case LED, so the two share the current evenly |
-| 16 | JST-XH header 4-pin, vertical | JST | B4B-XH-A(LF)(SN) | 🛒 DigiKey | 455-B4B-XH-A-ND | 2.52 | J101-J116 |
+| 5 | RJ45 dual-port 1×2 jack, right-angle, shielded, no magnetics/LEDs (4 + 1 spare) | Amphenol ICC | RJHSE538002 | 🛒 DigiKey | 664-RJHSE538002-ND | 18.35 | J101-J104 |
 | 1 | 4-pin PC fan header | Molex | 0470531000 | 🛒 DigiKey | WM4330-ND | 0.55 | J7 |
 | 1 | JST-VH header 6-pin | JST | B6P-VH | ✅ at hand |  |  | J1 |
-| 2 | XT30 PCB socket, vertical, female | Amass | XT30UPB-F | ✅ at hand |  |  | J2,J3 |
+| 2 | XT30 PCB socket, right angle, female | Amass | XT30PW-F | ✅ at hand |  |  | J2,J3 |
 | 1 | Pin header 1×7, 2.54 mm | generic | – | ✅ at hand |  |  | J6 |
 | 1 | Pin header 1×2, 2.54 mm | generic | – | ✅ at hand |  |  | J8 |
 | 1 | JST PH header 2-pin, vertical | JST | B2B-PH-K-S(LF)(SN) | 🛒 DigiKey | 455-1704-ND | 0.14 | J9 |
@@ -79,7 +79,7 @@ Prices are DigiKey line totals including VAT, from the sheets. DigiKey ships fre
 | 1 | Steel or aluminium sheet, 0.5–1 mm | generic | – | ✅ at hand |  |  |  |
 | – | Filament PETG / PETG V-0 | generic | – | ✅ at hand |  |  |  |
 
-DigiKey total: **€109.31**
+DigiKey total: **€125.14**
 
 ## 10 charger slots
 
@@ -114,7 +114,7 @@ DigiKey total: **€109.31**
 | 20 | Resistor 270 Ω 1%, 0603 | Yageo | RC0603FR-07270RL | 🛒 DigiKey | 311-270HRCT-ND | 0.54 | R9,R10 |
 | 10 | Resistor 560 Ω 1%, 0603 | Yageo | RC0603FR-07560RL | 🛒 DigiKey | 311-560HRCT-ND | 0.31 | R8 |
 | 10 | Resistor 63.4 kΩ 1%, 0603 | Vishay | CRCW060363K4FKEA | 🛒 DigiKey | 541-63.4KHCT-ND | 0.34 | R4 |
-| 10 | JST-XH header 4-pin, vertical | JST | B4B-XH-A(LF)(SN) | 🛒 DigiKey | 455-B4B-XH-A-ND | 1.57 | J2 |
+| 12 | JST-XH header 4-pin, right angle (10 + 2 spare) | JST | S4B-XH-A-1(LF)(SN) | 🛒 DigiKey | 455-S4B-XH-A-1-ND | 2.64 | J2 |
 | 20 | JST-XH housing 4-pin | JST | XHP-4 | 🛒 DigiKey | 455-2267-ND | 1.43 | slot cables |
 | 90 | JST-XH crimp contact (80 + 10 spare), 22-26 AWG, insulation 1.3-1.9 mm | JST | SXH-001T-P0.6N | 🛒 DigiKey | 455-4220-100-ND | 6.10 | slot cables |
 | 10 | Microswitch with lever | Omron | D2F-01L | 🛒 DigiKey | SW154-ND | 12.98 | on J4 |
@@ -133,4 +133,4 @@ DigiKey total: **€109.31**
 | 10 | Wood screw 4 × 25, countersunk | generic | – | ✅ at hand |  |  |  |
 | 10 | Wood screw 4 × 25, pan head | generic | – | ✅ at hand |  |  |  |
 
-DigiKey total: **€286.36** for 10 slots (€28.64 per slot)
+DigiKey total: **€287.43** for 10 slots (€28.74 per slot)

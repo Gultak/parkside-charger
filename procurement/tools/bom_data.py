@@ -2,7 +2,7 @@
 # (the DigiKey column), with its real manufacturer / part number. Unticked rows: at hand.
 # (qty, part, manufacturer, part number, ticked, digikey #, € line total at DigiKey, refs, issue)
 CTL = [
- (1, "Controller PCB, 112 × 64 mm, 4 layers", "JLCPCB", "electronics/controller-board/fab", "pcb", "", None, "", ""),
+ (1, "Controller PCB, 116 × 88 mm, 4 layers", "JLCPCB", "electronics/controller-board/fab", "pcb", "", None, "", ""),
  (1, "ESP32-C6 module board", "xyzroe", "ESP32_C6_D1", False, "", None, "U2", ""),
  (2, "Female header 1×8, 2.54 mm (ESP32 socket)", "Sullins", "PPTC081LFBN-RC", False, "", None, "U2", ""),
  (2, "I²C multiplexer, 8 channels, TSSOP-24", "NXP", "PCA9548APW,118", True, "568-10297-1-ND", 3.32, "U3,U4", ""),
@@ -32,10 +32,10 @@ CTL = [
  (1, "Resistor 47 kΩ 1%, 0603", "Panasonic", "ERJ-3EKF4702V", True, "P47.0KHCT-ND", 0.11, "R1", ""),
  (1, "Resistor 330 Ω 1%, 0603", "Panasonic", "ERJ-3EKF3300V", True, "P330HCT-ND", 0.11, "R17", ""),
  (3, "LED red 0603, high-efficiency red GaAsP/GaP (1 + 2 spare)", "Kingbright", "APT1608EC", True, "754-1117-1-ND", 0.63, "D4", "benchled"),
- (16, "JST-XH header 4-pin, vertical", "JST", "B4B-XH-A(LF)(SN)", True, "455-B4B-XH-A-ND", 2.52, "J101-J116", ""),
+ (5, "RJ45 dual-port 1×2 jack, right-angle, shielded, no magnetics/LEDs (4 + 1 spare)", "Amphenol ICC", "RJHSE538002", True, "664-RJHSE538002-ND", 18.35, "J101-J104", "extconn"),
  (1, "4-pin PC fan header", "Molex", "0470531000", True, "WM4330-ND", 0.55, "J7", ""),
  (1, "JST-VH header 6-pin", "JST", "B6P-VH", False, "", None, "J1", ""),
- (2, "XT30 PCB socket, vertical, female", "Amass", "XT30UPB-F", False, "", None, "J2,J3", ""),
+ (2, "XT30 PCB socket, right angle, female", "Amass", "XT30PW-F", False, "", None, "J2,J3", ""),
  (1, "Pin header 1×7, 2.54 mm", "generic", "–", False, "", None, "J6", ""),
  (1, "Pin header 1×2, 2.54 mm", "generic", "–", False, "", None, "J8", ""),
  (1, "JST PH header 2-pin, vertical", "JST", "B2B-PH-K-S(LF)(SN)", True, "455-1704-ND", 0.14, "J9", ""),
@@ -93,7 +93,7 @@ SLOTS = [
  (20, "Resistor 270 Ω 1%, 0603", "Yageo", "RC0603FR-07270RL", True, "311-270HRCT-ND", 0.54, "R9,R10", ""),
  (10, "Resistor 560 Ω 1%, 0603", "Yageo", "RC0603FR-07560RL", True, "311-560HRCT-ND", 0.31, "R8", ""),
  (10, "Resistor 63.4 kΩ 1%, 0603", "Vishay", "CRCW060363K4FKEA", True, "541-63.4KHCT-ND", 0.34, "R4", ""),
- (10, "JST-XH header 4-pin, vertical", "JST", "B4B-XH-A(LF)(SN)", True, "455-B4B-XH-A-ND", 1.57, "J2", ""),
+ (12, "JST-XH header 4-pin, right angle (10 + 2 spare)", "JST", "S4B-XH-A-1(LF)(SN)", True, "455-S4B-XH-A-1-ND", 2.64, "J2", "extconn"),
  (20, "JST-XH housing 4-pin", "JST", "XHP-4", True, "455-2267-ND", 1.43, "slot cables", ""),
  (90, "JST-XH crimp contact (80 + 10 spare), 22-26 AWG, insulation 1.3-1.9 mm", "JST", "SXH-001T-P0.6N", True, "455-4220-100-ND", 6.10, "slot cables", ""),
  (10, "Microswitch with lever", "Omron", "D2F-01L", True, "SW154-ND", 12.98, "on J4", ""),

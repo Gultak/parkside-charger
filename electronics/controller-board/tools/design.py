@@ -42,14 +42,14 @@ PARTS = {
     # Freewheeling Schottky on +24V_SW: clamps negative inductive kickback on daisy-chain cables when Q1 opens
     "D7": ("B340A", "Device:D_Schottky", "Diode_SMD:D_SMA",
            {"1": "+24V_SW", "2": "GND"}, "Diodes Inc. B340A-13-F (40 V 3 A SMA): freewheeling clamp on switched 24 V bus"),
-    # XT30 female, vertical: the chain cable plugs in from above. Same pin assignment on every
-    # XT30 in the system: 1 = GND, 2 = +24V
+    # XT30 female, right-angle: protruding out the left (J2) and right (J3) case walls.
+    # Same pin assignment on every XT30 in the system: 1 = GND, 2 = +24V
     "J2": ("24V OUT A", "Connector_Generic:Conn_01x02",
-           "Connector_AMASS:AMASS_XT30UPB-F_1x02_P5.0mm_Vertical",
-           {"1": "GND", "2": "+24V_SW"}, "Amass XT30UPB-F: to the first slot of chain A (slot J1 IN)"),
+           "Connector_AMASS:AMASS_XT30PW-F_1x02_P2.50mm_Horizontal",
+           {"1": "GND", "2": "+24V_SW"}, "Amass XT30PW-F (right-angle, left edge): to the first slot of chain A (slot J1 IN)"),
     "J3": ("24V OUT B", "Connector_Generic:Conn_01x02",
-           "Connector_AMASS:AMASS_XT30UPB-F_1x02_P5.0mm_Vertical",
-           {"1": "GND", "2": "+24V_SW"}, "Amass XT30UPB-F: to the first slot of chain B"),
+           "Connector_AMASS:AMASS_XT30PW-F_1x02_P2.50mm_Horizontal",
+           {"1": "GND", "2": "+24V_SW"}, "Amass XT30PW-F (right-angle, right edge): to the first slot of chain B"),
     # voltage sensing (24.5 V -> 2.2 V at the ADC)
     "R5": ("100k", "Device:R", "Resistor_SMD:R_0603_1608Metric", {"1": "+24V_SW", "2": "VS_OUT"}, ""),
     "R6": ("10k", "Device:R", "Resistor_SMD:R_0603_1608Metric", {"1": "VS_OUT", "2": "GND"}, ""),
@@ -159,13 +159,34 @@ for n in range(1, 9):   # slot 2n-1 and 2n, both lines, to the 5 V slot rail
     PARTS[f"RN{n}"] = ("2k2 x4", "Device:R_Pack04", "Resistor_SMD:R_Array_Convex_4x0603",
                        {"1": f"S{a}_SDA", "2": f"S{a}_SCL", "3": f"S{b}_SDA", "4": f"S{b}_SCL",
                         "5": _rail(a), "6": _rail(a), "7": _rail(a), "8": _rail(a)}, "slot bus pull-ups")
-for s in range(1, 17):  # same pin order as the slot board's J2: 5V GND SDA SCL -> 1:1 cables
-    PARTS[f"J{100 + s}"] = (f"SLOT {s}", "Connector_Generic:Conn_01x04",
-                            "Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical",
-                            {"1": _rail(s), "2": "GND", "3": f"S{s}_SDA", "4": f"S{s}_SCL"},
-                            f"slot {s} I2C (JST B4B-XH-A)")
+def _rj45_port(off, s1, s2):
+    # T568B twisted-pair pinout (2 slots per 8P8C port, zero SDA/SCL crosstalk):
+    # striped wire = signal, solid wire = power (GND or +5V_SLOT)
+    #   Orange: 1 W/Org = SDA1, 2 Org = GND     Green: 3 W/Grn = SCL1, 6 Grn = +5V
+    #   Blue:   5 W/Blu = SDA2, 4 Blu = GND     Brown: 7 W/Brn = SCL2, 8 Brn = +5V
+    return {
+        str(off + 1): f"S{s1}_SDA", str(off + 2): "GND",
+        str(off + 3): f"S{s1}_SCL", str(off + 4): "GND",
+        str(off + 5): f"S{s2}_SDA", str(off + 6): _rail(s1),
+        str(off + 7): f"S{s2}_SCL", str(off + 8): _rail(s2),
+    }
 
-NO_CONNECT = {"U2": ["1"]}
+# 4x dual-port right-angle shielded RJ45 (Amphenol RJHSE538002, no LEDs, no magnetics):
+# Left edge (rot=90): Port B (13..20) is front/top, Port A (1..8) is rear/bottom.
+# Right edge (rot=270): Port A (1..8) is front/top, Port B (13..20) is rear/bottom.
+_RJ45_SPEC = [
+    ("J101", "SLOTS 1-4",   (3, 4),   (1, 2)),    # left front:  top=S1-2, bot=S3-4
+    ("J102", "SLOTS 5-8",   (7, 8),   (5, 6)),    # left rear:   top=S5-6, bot=S7-8
+    ("J103", "SLOTS 9-12",  (9, 10),  (11, 12)),  # right front: top=S9-10, bot=S11-12
+    ("J104", "SLOTS 13-16", (13, 14), (15, 16)),  # right rear:  top=S13-14, bot=S15-16
+]
+for _ref, _val, (_a1, _a2), (_b1, _b2) in _RJ45_SPEC:
+    PARTS[_ref] = (_val, "pcl:RJ45_Dual_RJHSE5380", "Connector_RJ:RJ45_Amphenol_RJHSE538X-02",
+                   {**_rj45_port(0, _a1, _a2), **_rj45_port(12, _b1, _b2), "SH": "GND"},
+                   f"Amphenol RJHSE538002 dual-port RJ45 ({_val}, T568B 2 slots/port)")
+
+_RJ45_NC = ["9", "10", "11", "12", "21", "22", "23", "24"]   # LED pads not populated on RJHSE538002
+NO_CONNECT = {"U2": ["1"], "J101": _RJ45_NC, "J102": _RJ45_NC, "J103": _RJ45_NC, "J104": _RJ45_NC}
 
 DEFAULT_WIDTH = 0.2
 NET_WIDTH = {"+5V": 0.6, "+5V_REG": 0.6, "+5V_ESP": 0.6, "+5V_SLOT_A": 0.5, "+5V_SLOT_B": 0.5,
@@ -185,6 +206,6 @@ NOT_IN_ORDER_BOM = {
     "J1": "at hand (JST B6P-VH)", "U2": "at hand (ESP32-C6 D1 + headers)",
     "J6": "at hand (2.54 mm pin header)",
     "J8": "at hand (2.54 mm pin header)",
-    "J2": "at hand (XT30UPB-F)", "J3": "at hand (XT30UPB-F)",
+    "J2": "at hand (XT30PW-F)", "J3": "at hand (XT30PW-F)",
     "H1": "mounting hole", "H2": "mounting hole", "H3": "mounting hole", "H4": "mounting hole",
 }

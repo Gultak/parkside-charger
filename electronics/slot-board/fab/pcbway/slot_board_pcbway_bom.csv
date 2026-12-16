@@ -25,7 +25,7 @@ Item #,Designator,Qty,Manufacturer,Mfg Part #,Description / Value,Package/Footpr
 24,U2,1,Texas Instruments,TCA9554PWR,8-bit I2C I/O expander TSSOP-16 (PCA9554PW),TSSOP-16_4.4x5mm_P0.65mm,SMD,
 25,U3,1,Nexperia,PESD5V2S2UT-QR,ESD protection 5 V SOT-23 (PESD5V2S2UT),SOT-23,SMD,
 26,U4,1,Texas Instruments,TLV7031DBVR,Comparator push-pull SOT-23-5 (TLV7031DBV),SOT-23-5,SMD,
-27,J2,1,JST,B4B-XH-A(LF)(SN),JST-XH header 4-pin vertical (I2C),JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical,THT,
+27,J2,1,JST,S4B-XH-A-1(LF)(SN),JST-XH header 4-pin right angle (I2C),JST_XH_S4B-XH-A-1_1x04_P2.50mm_Horizontal,THT,
 28,"R13,R14",2,Vishay,PR02000201000JR500,"Resistor 100 Ohm 2 W metal film, axial; mount 2-3 mm above the board (100 2W)",R_Axial_DIN0414_L11.9mm_D4.5mm_P15.24mm_Horizontal,THT,Mount 2-3 mm above the board (heat)
 29,RT1,1,Murata,NCP18XH103F03RB,NTC thermistor 10 k B3380 1% 0603 (10k NTC B3380),R_0603_1608Metric,SMD,DO NOT PLACE (customer fits it)
 30,J1,1,Amass,XT30PW-M,"XT30 PCB connector, right angle, male (24V IN)",AMASS_XT30PW-M_1x02_P2.50mm_Horizontal,THT,DO NOT PLACE (customer fits it)

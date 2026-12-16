@@ -19,22 +19,10 @@ Qty,References,Value,Footprint,MPN / notes
 1,F3,0.5A PTC,Fuse_1206_3216Metric,"Littelfuse NANOSMDC050F - slot 5 V rail, slots 1-8"
 1,J7,FAN,FanPinHeader_1x04_P2.54mm_Vertical,4-pin PC fan header (Molex 47053-1000 or KF2510-4A)
 1,J9,12V FAN IN,JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical,"JST PH 2-pin, same pinout as the PSU's CN101: 1:1 lead"
-1,J101,SLOT 1,JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical,slot 1 I2C (JST B4B-XH-A)
-1,J102,SLOT 2,JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical,slot 2 I2C (JST B4B-XH-A)
-1,J103,SLOT 3,JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical,slot 3 I2C (JST B4B-XH-A)
-1,J104,SLOT 4,JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical,slot 4 I2C (JST B4B-XH-A)
-1,J105,SLOT 5,JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical,slot 5 I2C (JST B4B-XH-A)
-1,J106,SLOT 6,JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical,slot 6 I2C (JST B4B-XH-A)
-1,J107,SLOT 7,JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical,slot 7 I2C (JST B4B-XH-A)
-1,J108,SLOT 8,JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical,slot 8 I2C (JST B4B-XH-A)
-1,J109,SLOT 9,JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical,slot 9 I2C (JST B4B-XH-A)
-1,J110,SLOT 10,JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical,slot 10 I2C (JST B4B-XH-A)
-1,J111,SLOT 11,JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical,slot 11 I2C (JST B4B-XH-A)
-1,J112,SLOT 12,JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical,slot 12 I2C (JST B4B-XH-A)
-1,J113,SLOT 13,JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical,slot 13 I2C (JST B4B-XH-A)
-1,J114,SLOT 14,JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical,slot 14 I2C (JST B4B-XH-A)
-1,J115,SLOT 15,JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical,slot 15 I2C (JST B4B-XH-A)
-1,J116,SLOT 16,JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical,slot 16 I2C (JST B4B-XH-A)
+1,J101,SLOTS 1-4,RJ45_Amphenol_RJHSE538X-02,"Amphenol RJHSE538002 dual-port RJ45 (SLOTS 1-4, T568B 2 slots/port)"
+1,J102,SLOTS 5-8,RJ45_Amphenol_RJHSE538X-02,"Amphenol RJHSE538002 dual-port RJ45 (SLOTS 5-8, T568B 2 slots/port)"
+1,J103,SLOTS 9-12,RJ45_Amphenol_RJHSE538X-02,"Amphenol RJHSE538002 dual-port RJ45 (SLOTS 9-12, T568B 2 slots/port)"
+1,J104,SLOTS 13-16,RJ45_Amphenol_RJHSE538X-02,"Amphenol RJHSE538002 dual-port RJ45 (SLOTS 13-16, T568B 2 slots/port)"
 1,Q1,AOD4185,TO-252-2,"P-MOSFET -40 V / -40 A, 15 mOhm (or SQD40P06-15L)"
 2,Q2 Q3,BSS138,SOT-23,"onsemi BSS138LT1G (50 V, 200 mA, Vgs(th) <= 1.5 V: solid 3.3 V drive)"
 1,Q4,BSS138,SOT-23,onsemi BSS138LT1G: fan PWM open drain (Vgs(th) <= 1.5 V)

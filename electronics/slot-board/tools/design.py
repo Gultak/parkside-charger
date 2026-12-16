@@ -124,8 +124,8 @@ PARTS = {
            "TI TLV7031DBVR (push-pull, rail-to-rail input)"),
     "C16": ("100n", "Device:C", "Capacitor_SMD:C_0603_1608Metric", {"1": "+5V", "2": "GND"}, "U4 bypass"),
     # ---------------------------------------------------------- I2C / logic --
-    "J2": ("I2C", "Connector_Generic:Conn_01x04", "Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical",
-           {"1": "+5V", "2": "GND", "3": "SDA_IN", "4": "SCL_IN"}, "JST B4B-XH-A: 5V, GND, SDA, SCL"),
+    "J2": ("I2C", "Connector_Generic:Conn_01x04", "Connector_JST:JST_XH_S4B-XH-A-1_1x04_P2.50mm_Horizontal",
+           {"1": "+5V", "2": "GND", "3": "SDA_IN", "4": "SCL_IN"}, "JST S4B-XH-A-1 (right-angle, rear edge): 5V, GND, SDA, SCL"),
     "U3": ("PESD5V2S2UT", "pcl:ESD_2CH", "Package_TO_SOT_SMD:SOT-23",
            {"1": "SDA_IN", "2": "SCL_IN", "3": "GND"}, "Nexperia PESD5V2S2UT-QR (about 72 pF per line at 5 V)"),
     "R6": ("100", "Device:R", "Resistor_SMD:R_0603_1608Metric", {"1": "SDA_IN", "2": "SDA"}, ""),
