@@ -246,52 +246,44 @@ For the end modules, add `-D joint_left=false` (leftmost, no groove) or `-D join
 
 ## Cabling: everything plugs in with the enclosures closed
 
-Only the slot's I²C plug has to be threaded through a part (the cover's back face) before it is connected.
+Every external connector on both the slot modules and the controller box is right-angle and accessible from outside — no cables need to be threaded through cover holes or wall slits.
 
-**Slot module.** The slot board's connectors all face down.
-- **Open bay:** without its cover the bay is open at the bottom and the rear. You reach the
-  **24 V IN (J1) / OUT (J6)** XT30s at the rear edge and the **JST-XH I²C plug (J2)** from below.
+**Slot module.** The slot board's rear connectors (`J1` XT30PW-M, `J6` XT30PW-F, `J2` right-angle JST-XH `S4B-XH-A-1`) all protrude out the rear edge into cut-outs in the bay cover.
+- **Open bay:** without its cover the bay is open at the bottom and the rear.
 - **Clip-on cover** (front face, floor and back face in one U-shaped part, no screws):
-  1. Thread the I²C cable's plug through the **hole** in the cover's back face
-     (it passes the JST-XH plug with its wires) and plug it in. Leave the XT30 cables off.
+  1. Leave the XT30 and I²C cables unplugged.
   2. **Rear first:** hold the cover with its front tilted down a few millimetres, so the front
      tongue is below the end wall. Hold the back face about 1 mm below its final height just
-     behind the board and push the cover forward until its two **XT30-shaped holes** are over
-     the XT30 noses, then lift the back so its **45° pointed top edge** seats in the **V furrow**
-     in the plate (the holes have 1.2 mm of room below the noses for this).
+     behind the board and push the cover forward over the two **XT30 noses** and the **J2 JST-XH
+     shroud**, then lift the back so its **45° pointed top edge** seats in the **V furrow** in the
+     plate (the holes include 1.2 mm of drop clearance for this).
   3. Swing the front up: the **tongue** goes up into the slot under the end wall (three short
-     pieces; the slot is solid at the contact pockets) and the two
-     **spring tabs** at the front corners click into the windows in the side walls. The XT30
-     noses now hold the back face, and the back face keeps the board in its card guides.
-  4. Plug in the XT30 cables from behind.
+     pieces; the slot is solid at the contact pockets) and the two **spring tabs** at the front
+     corners click into the windows in the side walls. The rear connector noses now hold the back
+     face, and the back face keeps the board in its card guides.
+  4. Plug in both XT30 cables and the 4-pin `XHP-4` I²C plug from behind.
 
-  To take it off, unplug the XT30s, press the two hooks in through the windows in the side walls
-  (the tab grooves go right through), swing the front down, then pull the cover back off the
+  To take it off, unplug the XT30s and `J2`, press the two hooks in through the windows in the side
+  walls (the tab grooves go right through), swing the front down, then pull the cover back off the
   noses.
-- **Internal wiring:** the battery contacts, microswitch and LED connect to the front of the
-  board (J3/J4/J5). Wire these once, before you slide the board in.
+- **Internal wiring:** the battery contacts, microswitch, LED and external NTC connect to the front
+  of the board (`J3`/`J4`/`J5`/`J7`). Wire these once, before you slide the board in.
 
-**Daisy chain:**
-- Each slot's 24 V OUT (J6, XT30 female) goes to the next slot's IN (J1, XT30 male) with a short
-  cable: a pre-made XT30 male-female extension, 16 AWG, 20 cm (about 8 cm of free wire is needed; tuck the slack behind the module). XT30s
-  are polarised and gendered, so a cable can't be plugged in reversed or OUT to OUT. The XT30s
-  stick out of the board's rear edge into the cover's XT30 cut-outs.
-- The controller's OUT A feeds the first slot of row 1, and OUT B the first slot of row 2.
-- One JST-XH 4-pin cable per slot runs to the controller, wired 1:1 (5V, GND, SDA, SCL). Run them
-  in a cable duct along the rear.
+**Daisy chain & I²C harnesses:**
+- Each slot's 24 V OUT (`J6`, XT30 female) goes to the next slot's IN (`J1`, XT30 male) with a short
+  cable: a pre-made XT30 male-female extension, 16 AWG, 20 cm (about 8 cm of free wire is needed;
+  tuck the slack behind the module). XT30s are polarised and gendered, so a cable can't be plugged
+  in reversed or OUT to OUT.
+- The controller's `J2` OUT A (left wall) feeds the first slot of row 1, and `J3` OUT B (right
+  wall) feeds the first slot of row 2.
+- Each of the 8 RJ45 ports on the controller carries **2 slots** over a Cat5e/Cat6 splitter cable
+  (T568B on the RJ45 plug → two 4-pin `XHP-4` housings at the slots; pinout table in
+  `electronics/controller-board/README.md`).
 
-**Controller box** (125 × 179 × 50 mm with the LOP-300; 148 × 204 × 50 mm with the LOP-400). Two compartments:
-- **Low-voltage side:** the board sits on 4 standoffs with its components facing the lid. The
-  cable openings are notches **open towards the lid**, 8 mm above the board (`cable_floor`); fins
-  on the lid come down into them and leave a **5 mm slot** (`cable_gap`) for the cables. Each fin
-  has a tongue on both ends that slides down a 1 × 1 mm groove in the notch's vertical edges
-  (`fin_groove`), so the fins stay in the wall plane and the cables can't push them aside. Lay the
-  cables in, then put the lid on:
-  - left and right walls: slot cables 1–8 and 9–16, and OUT A / OUT B. Those leave the board's
-    bottom edge, run along the 12 mm cable channel behind it and out at the side (row 1 left,
-    row 2 right)
-  - front wall (opposite the mains entry): one notch for the expansion header
-   
+**Controller box** (122.5 × 195.0 × 50.4 mm with the LOP-300; 147.8 × 220.4 × 50.4 mm with the LOP-400). Two compartments:
+- **Low-voltage side:** the 116 × 88 mm board sits on 4 standoffs (`ctl_holes = [[24, 84], [92, 84], [24, 4], [92, 4]]`) with its components facing the lid and only 0.85 mm side clearance (`ctl_gap_x`), so the protruding right-angle connectors (`3.25 mm` overhang = `0.85 + 2.4 mm` wall) sit **flush with the exterior left and right walls**:
+  - **Left & right walls:** two open-top U-cutouts per side — one for the 2× dual-port RJ45 jacks (`J101`/`J102` left, `J103`/`J104` right; 14.0 mm above PCB) and one for the right-angle `XT30PW-F` (`J2` OUT A left, `J3` OUT B right; 5.8 mm above PCB). Drop the populated PCB straight down onto the standoffs, then snap the lid on: stepped tongue-and-groove fins (`fin_groove`) on the lid close each U-cutout cleanly right down onto the top of the connector shells, leaving zero open cable slits.
+  - **Front wall** (opposite the mains entry): one small U-notch for the `J6` expansion header (closed to a 5 mm slot by a lid fin).
   - **ESP32 antenna and USB-C:** the ESP32-C6 D1's antenna end points at the front wall and
     stops 0.5 mm short of its inside face (it sticks out 3.5 mm over the board edge, for the WiFi
     range). Its USB-C points into the box, so USB is plugged in **with the lid off**; the board
@@ -302,7 +294,7 @@ Only the slot's I²C plug has to be threaded through a part (the cover's back fa
     plastic spacer of the module's pins, 1.6 mm module board and 1.6 mm to the receptacle's centre.
   - **power LED** (`power_led`, Lumex SSI-LXMP059ID snap-in) in the front wall, centred above
     the ESP32 (`led_pos`): cut-out `led_cut` 6.6 × 4.6 mm, wall thinned to `led_panel_t` = 1.6 mm
-    around it from inside. Check both against your part.
+    around it from inside.
 - **Snap-in lid** (`lid_snap`), no screws: six tabs on the lid hook into pockets in the walls
   (two in the front wall, two in the rear wall, one in each side wall of the mains compartment,
   above the vent slots). The pockets are closed on the outside by a 1 mm skin (`snap_skin`), so
@@ -337,7 +329,6 @@ Only the slot's I²C plug has to be threaded through a part (the cover's back fa
     Wagos, no ferrules needed. The Wagos lie in the
     wiring bay behind the PSU.
 
-Plug everything in, lay the cables into the notches, then screw the lid on through the six outer
-ears (corners plus a pair at the partition). The ears sit at the four corners, outside the notches, each on a 45° gusset, so the box
-prints base down without support. Mount the box with its base against the shelf, like the slot
-modules.
+Drop the controller board onto its standoffs, connect the internal PSU/fan/LED leads, snap the lid
+shut, and plug the RJ45 and XT30 cables in from outside. Mount the box with its base against the
+shelf, like the slot modules.

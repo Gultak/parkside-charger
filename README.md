@@ -17,12 +17,12 @@ verdict** for every slot to Home Assistant.
 |---|---|
 | Slots | 1–16 printed modules, 90 mm pitch, one per battery. They **slot into each other** with a full-length sliding dovetail. Peter's setup: two rows of 7 = 14 slots (63.0 cm each, with left and right end modules) |
 | Slot board | 72 × 47.5 mm, 4 layers. LTC4162-LAD: 5S Li-ion, I²C-programmable 3.81–4.20 V/cell, 0.1–3.2 A (firmware caps it at 2 A), telemetry and battery-resistance measurement. PCA9554 for switch, LED and bleed resistor. **KiCad design + Gerbers in `electronics/slot-board/`** |
-| Controller board | 112 × 64 mm, 4 layers. ESP32-C6 D1 in Dupont sockets, 2 × TCA9548A (16 I²C channels), switched 24 V to two slot chains, 5 V regulator, voltage sensing, buzzer. **KiCad design + Gerbers in `electronics/controller-board/`** |
-| Wiring | 24 V **daisy-chained** slot to slot with XT30 cables (polarised and gendered: a cable can only go OUT → IN, the right way round), plus one 4-wire JST-XH I²C cable per slot to the controller. Every cable can be plugged in with the enclosures closed |
+| Controller board | 116 × 88 mm, 4 layers. ESP32-C6 D1 in Dupont sockets, 2 × TCA9548A (16 I²C channels) driving 4 × dual-port shielded RJ45 jacks (2 slots/port), switched 24 V to two right-angle XT30 chains, 5 V regulator with back-feed Schottkys, voltage sensing, buzzer. **KiCad design + Gerbers in `electronics/controller-board/`** |
+| Wiring | 24 V **daisy-chained** slot to slot with XT30 cables (`XT30PW-M/F` protruding rear of slots and L/R walls of controller; polarised and gendered: OUT → IN only), plus 4 × dual-port RJ45 jacks on the controller (Cat5e/Cat6 T568B splitter cables, 2 slots/port → 4-pin `XHP-4` plugging into right-angle `S4B-XH-A-1` at each slot's rear edge). Every external connector is accessible from outside with zero cable slits |
 | Power | Mean Well **LOP-300-24** open-frame PSU with a PWM fan on the lid, built into the controller box in its own mains compartment. The battery-side budget (7 A, 10 A while the fan runs) is shared across the slots |
 | Presence | Microswitch per slot, with the pack's BMS signal (ID contact) and voltage as a fallback |
 | Safety | Per-slot fuses on both sides, the pack's BMS signal gates charging, slot NTC window 5–45 °C, charge timeout, fault latching, ambient limit, default-off soft-start bus switch, **70 °C thermal cut-out in the AC line** |
-| Estimated cost | DigiKey order about €102 for the controller and power supply plus about €23 per slot (€229 for 10), with the remaining parts at hand; PCBs extra ([BOM.md](BOM.md)) |
+| Estimated cost | DigiKey order about €125 for the controller and power supply plus about €29 per slot (€287 for 10), with the remaining parts at hand; PCBs extra ([BOM.md](BOM.md)) |
 
 ## Contents
 

@@ -12,8 +12,8 @@
    │ GPIO22/23 I2C ─► TCA9548A 0x70 (slots 1-8) + TCA9548A 0x71 (slots 9-16), RESET GPIO4             │
    │ GPIO0/1: PSU / bus voltage   GPIO18: buzzer   NTC on IO5, expansion header                      │
    └──────┬───────────────────────────────┬────────────────────────────────┬───────────────────────────┘
-          │ OUT A: 24 V daisy chain        │ OUT B: 24 V daisy chain         │ 16 × 4-wire cable (5V GND SDA SCL)
-          ▼                                ▼                                 │ one per slot, star topology
+          │ OUT A: 24 V daisy chain        │ OUT B: 24 V daisy chain         │ 4 × dual RJ45 (2 slots/port, T568B → 2 × XHP-4)
+          ▼                                ▼                                 │ star topology, flush with L/R case walls
    SLOT 1 J1 IN ─ J6 OUT ─► SLOT 2 … ─► SLOT 8      SLOT 9 … ─► SLOT 16 ◄─────┘
    (each slot board: LTC4162-L charger @0x68 + PCA9554 @0x20; battery B+, B−, ID/BMS signal)
 ```
@@ -138,7 +138,7 @@ faults, and the firmware stops charging when it does.
 | F_BAT (F2) | **5 A very fast Littelfuse NANO2 0451005.MRL right at the B+ wire** (300 A breaking at 32 VDC) | A Li-ion pack can supply hundreds of amps into a fault. This fuse is mandatory, and it needs a high DC breaking rating (the C1Q only breaks 50 A at 63 VDC) |
 | D2 | SZSMF22AT1G 22 V TVS (SOD-123FL), B+ to GND after F_BAT | Clamps hot-plug spikes on the battery side |
 | C_in | 2 × 10 µF/50 V X5R (1206) + 47 µF/35 V electrolytic | Per datasheet. The main-board bus switch soft-starts to limit inrush |
-| C_BAT, C_OUT | 2 × 10 µF/50 V X5R (1206) + 2 × 10 µF/50 V X7R (1210, Samsung CL32B106KBJNNNE) on each of BAT and VOUT | The LTC4162 needs ≥ 10 µF at BATSENS+ under DC bias; 1206 X5R parts keep only about 20 % at 21 V |
+| C_BAT, C_OUT | 2 × 10 µF/50 V X5R (1206) + 2 × 10 µF/50 V X7R (1210, Samsung CL32B106KBJNNNF) on each of BAT and VOUT | The LTC4162 needs ≥ 10 µF at BATSENS+ under DC bias; 1206 X5R parts keep only about 20 % at 21 V |
 
 ### 3.3 I/O expander: PCA9554 (or PCA9554A / TCA9554) at 0x20
 
@@ -164,30 +164,30 @@ off the PCB and away from plastic. If you don't fit them, delete `bleed_output:`
 | Connector | Type | Pins |
 |---|---|---|
 | J1 24 V IN / J6 24 V OUT | Amass **XT30PW-M** (IN, male) / **XT30PW-F** (OUT, female), right angle, sticking out of the rear edge | Connected straight through, so the slots **daisy-chain**. Polarised and gendered: a chain cable (1.5 mm², XT30 plug at each end) only fits OUT → IN, the right way round. Pin 1 GND, pin 2 +24 V on every XT30. Both sit in one row at the rear edge; seen from the top, + is on the right of IN and on the left of OUT, because a male and a female facing the same way are mirror images. 15 A |
-| J2 I²C | JST-XH 4-pin | 5V_SLOT, GND, SDA, SCL |
+| J2 I²C | JST-XH 4-pin right angle (`S4B-XH-A-1`), sticking out of the rear edge alongside J1/J6 | 5V_SLOT, GND, SDA, SCL (protrudes through `slot_cover`; plugs in from outside) |
 | J3 battery | 5.0 mm screw terminal, 3-pin | B+, B−, ID (the pack's BMS contact; the T contact is not used). The wires come straight from the crimp tabs in the contact block: 0.75 mm² (18 AWG) silicone, keep them short |
 | J4 switch | 2.54 mm pin header, 2-pin (Dupont cable) | IO0, GND |
 | J5 LED | 2.54 mm pin header, 4-pin (straight Dupont cable) | In the lead order of the Inolux INL-5TB4URGB25: 1 blue, 2 red, 3 common cathode (longest lead), 4 green. Red 560 Ω ≈ 5 mA, green/blue 270 Ω ≈ 7 mA from 5 V |
 
-## 4. Controller board, 112 × 64 mm, 4 layers
+## 4. Controller board, 116 × 88 mm, 4 layers
 
 **The complete KiCad 9 design is in [`controller-board/`](controller-board/README.md).** It covers
 up to **16 slots**.
 
 | Function | Part | Connection |
 |---|---|---|
-| MCU | **xyzroe ESP32-C6 D1** (ESP32-C6-MINI-1-N4, Wemos D1 form factor), plugged into **2 × 1×8 female Dupont headers** soldered into the board (holes 1.0 mm, rows 22.86 mm apart). antenna end over the board edge towards the box's front wall, USB-C towards the board centre (plug in with the lid off) | 5 V pin from the regulator. Its own 3.3 V LDO feeds the I²C side |
+| MCU | **xyzroe ESP32-C6 D1** (ESP32-C6-MINI-1-N4, Wemos D1 form factor), plugged into **2 × 1×8 female Dupont headers** soldered into the board (holes 1.0 mm, rows 22.86 mm apart). antenna end over the board edge towards the box's front wall, USB-C towards the board centre (plug in with the lid off) | 5 V pin from the regulator via D6 back-feed blocking Schottky. Its own 3.3 V LDO feeds the I²C side |
 | 24 V input | J1 (**JST B6P-VH**: pins 1-3 +V, 4-6 −V, the same pinout as the LOP-300 output), **15 A mini blade fuse** (0297015.WXNV), SMBJ26A, 47 µF | From the PSU: with a LOP-300 a 1:1 VH cable; with a LOP-400 (screw output) a VH plug on this end and ring lugs on the PSU end, 3 × 0.75 mm² per pole |
-| 24 V bus switch | AOD4185 P-MOSFET (−40 V/−40 A, TO-252). 12 V gate zener, 47 k gate pull-up, 2N7002 driver from **GPIO19** via 100 k, 22 nF gate-drain capacitor (C11) for the soft start (Miller ramp, about 4 ms, inrush about 4 A into 10 slots), and 1 µF gate-source (C2), which keeps the gate off when 24 V is hot-plugged and delays turn-on by about 10 ms; turn-off τ is R1 × C2 ≈ 47 ms (on-state Vgs −7.7 V) | Default off. Switches **OUT A (J2)** and **OUT B (J3)**, vertical XT30 females (XT30UPB-F): two slot daisy chains, e.g. one per shelf row |
-| 5 V | TRACO TSR 1-2450 (or RECOM R-78E5.0-1.0), 3-pin SIP, 1 A | Always on. Feeds the ESP and, via two 500 mA PTCs, the **5V_SLOT_A** (slots 1-8, F3) and **5V_SLOT_B** (slots 9-16, F2) rails, so a short in one row doesn't take down the other |
+| 24 V bus switch | AOD4185 P-MOSFET (−40 V/−40 A, TO-252). 12 V gate zener, 47 k gate pull-up, **BSS138** driver (Q2) from **GPIO19** via 100 k, 22 nF gate-drain capacitor (C11) for the soft start (Miller ramp, about 4 ms, inrush about 4 A into 10 slots), 1 µF gate-source (C2) to hold off on hot-plug (turn-off τ ≈ 47 ms, on-state Vgs −7.7 V), plus **D7** (B340A) freewheeling Schottky on +24V_SW | Default off. Switches **OUT A (J2, left edge)** and **OUT B (J3, right edge)**, right-angle XT30 females (`XT30PW-F`) protruding flush with the outer case walls: two slot daisy chains, e.g. one per shelf row |
+| 5 V | TRACO TSR 1-2450 (or RECOM R-78E5.0-1.0), 3-pin SIP, 1 A, plus **D5/D6** (`B340A`) back-feed blocking Schottkys | Always on. Feeds the ESP (via D6, blocking USB-C back-feed) and, via two 500 mA PTCs, the **5V_SLOT_A** (slots 1-8, F3) and **5V_SLOT_B** (slots 9-16, F2) rails, so a short in one row doesn't take down the other |
 | I²C | GPIO22 = SDA, GPIO23 = SCL, 4.7 k to 3.3 V | |
-| Muxes | 2 × TCA9548APWR: **0x70** (slots 1–8) and **0x71** (slots 9–16). VCC = 3.3 V, RESET on **GPIO4** (10 k pull-up) | Channel → slot order follows the layout; ESPHome uses the same table |
+| Muxes | 2 × TCA9548APWR: **0x70** (slots 1–8) and **0x71** (slots 9–16). VCC = 3.3 V, RESET on **GPIO4** (100 k pull-up) | Channel → slot order follows the layout; ESPHome uses the same table |
 | Slot bus pull-ups | 8 × 2.2 k ×4 resistor arrays (EXB-38V222JV) to 5V_SLOT_A/B, bus at 50 kHz | The TCA9548A shifts the level between 3.3 V and 5 V |
-| Slot connectors | 16 × JST-XH 4 (5V, GND, SDA, SCL): slots 1–8 on the left edge, 9–16 on the right | Same pin order as the slot board's J2, so cables are wired 1:1 |
+| Slot connectors | **4 × dual-port right-angle shielded RJ45** (`Amphenol RJHSE538002`, no magnetics/LEDs, flush with outer L/R walls): **J101/J102** left (slots 1–8), **J103/J104** right (slots 9–16) | 2 slots per 8P8C port using T568B twisted-pair pinout (striped = SDA/SCL, solid = GND/+5V; see `controller-board/README.md`) → splits to 2 × `XHP-4` at the slots |
 | Supply sensing | 100 k / 10 k dividers: PSU voltage → **GPIO0**, switched bus voltage → **GPIO1** | Firmware entities *PSU voltage* and *Slot bus voltage* |
-| Buzzer | 12 mm 5 V active buzzer, 2N7002 from **GPIO18** | Sounds on any slot fault or enclosure > 50 °C |
-| PSU fan | **J7** standard 4-pin PC fan header (GND, +12 V, tach, PWM). +12 V comes from the PSU's own +12 V aux fan output (LOP-300 CN101) to **J9**, a 2-pin JST PH header with the same pinout (1 +12 V, 2 GND): a 1:1 lead, two pre-crimped PH wires in a PHR-2 at each end. PWM from **GPIO6** through a 2N7002 (open drain, 25 kHz), tach into **GPIO7** with a 10 k pull-up to 3.3 V | 90/92 mm fan on the lid, blowing onto the PSU. Firmware: see "PSU fan" in docs/firmware.md |
-| Power LED | **J8** 2-pin header: +5 V through 330 Ω (about 9 mA), anode on pin 1 | Lumex SSI-LXMP059ID snap-in panel LED in the lid |
+| Buzzer | 12 mm 5 V active buzzer, **BSS138** (Q3) from **GPIO18** | Sounds on any slot fault or enclosure > 50 °C |
+| PSU fan | **J7** standard 4-pin PC fan header (GND, +12 V, tach, PWM). +12 V comes from the PSU's own +12 V aux fan output (LOP-300 CN101) to **J9**, a 2-pin JST PH header with the same pinout (1 +12 V, 2 GND): a 1:1 lead, two pre-crimped PH wires in a PHR-2 at each end. PWM from **GPIO6** through a **BSS138** (Q4, open drain, 25 kHz), tach into **GPIO7** with a 10 k pull-up to 3.3 V | 90/92 mm fan on the lid, blowing onto the PSU. Firmware: see "PSU fan" in docs/firmware.md |
+| Power LED | **J8** 2-pin header: +5 V through 330 Ω (about 9 mA), anode on pin 1, with onboard bench LED **D4** (`APT1608EC`) across J8 | Lumex SSI-LXMP059ID snap-in panel LED in the front wall |
 | Enclosure temperature | **RT1**, 10 kΩ NTC (Murata NCP18XH103F03RB, B3380) to GND with R18 10 kΩ to 3.3 V and C10 100 nF, read by the ADC on **GPIO5**. On the board left of the ESP32, so it reads the box air plus 1–2 °C | |
 | Headers | 7-pin expansion (3V3 GND IO5 IO6 IO7 TX RX; IO5 is the NTC, IO6/IO7 are the fan's PWM/tach) | |
 

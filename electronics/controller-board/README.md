@@ -91,12 +91,12 @@ The 24 V input, the switched 24 V, and the PSU-to-switch section are pours on bo
 1. **Review the routing in KiCad.** The custom router routed this board automatically, and
    the KiCad DRC, with the JLCPCB custom rules from
    [labtroll/KiCad-DesignRules](https://github.com/labtroll/KiCad-DesignRules) in
-   `controller_board.kicad_dru`, shows **no errors or unconnected items** and 0 parity issues
-   (2026-12-04). What's left: the KiCad library test-point circles sit 0.14 mm from their pads
-   (rule 0.15). All silkscreen text is at least 1.0 mm high; references with no free spot at
-   that size (most J101-J116, which have S1-S16 labels, plus J1, J7, C4, D3, R8, TP2, TP5) are on
-   the assembly drawing (F.Fab) only. Worth a look: the I²C, buzzer and ADC lines that now cross under the ESP32.
+   shows **no errors or unconnected items** and 0 parity issues. What's left: the KiCad library
+   test-point circles sit 0.14 mm from their pads (rule 0.15) and expected silkscreen notices on
+   overhanging connectors. All silkscreen text is at least 1.0 mm high; `J101–J104` (marked
+   `S1-2`..`S15-16`) and `TP1–TP7` (marked by net name) keep their references on F.Fab only.
 2. Standard 2.54 mm female headers fit the 1.0 mm holes; no special parts needed.
-3. **Power connectors:** J1 (VH, from the PSU through the partition notch) and the vertical XT30
-   females J2/J3 take their plugs from above; the chain cables then run along the cable channel
-   to the side-wall notches. The box is 48 mm tall inside to leave room for the XT30 plugs.
+3. **External connectors:** `J101`/`J102` (slots 1–8) + `J2` (`XT30PW-F`, OUT A) protrude 3.25 mm
+   past the left edge, and `J103`/`J104` (slots 9–16) + `J3` (`XT30PW-F`, OUT B) mirror them on the
+   right edge so all six sit flush with the exterior case walls. `J1` (VH, from the PSU through the
+   partition notch) stays vertical inside the box.
