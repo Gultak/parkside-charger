@@ -129,8 +129,9 @@ DigiKey total: **€125.14**
 | 10 | Dupont cable 2-pin | generic | – | ✅ at hand |  |  |  |
 | 10 | Dupont cable 4-pin | generic | – | ✅ at hand |  |  |  |
 | 30 | 6.3 mm male crimp tab with locking lance | generic | – | ✅ at hand |  |  |  |
-| – | Wire 0.75 mm², 3 colours | generic | – | ✅ at hand |  |  |  |
+| 40 | Wire ferrule, 1.5 mm² (16 AWG) × 8 mm, black (DIN 46228-4; 30 + 10 spare) | Phoenix Contact | 3200043 (AI 1,5-8 BK) | 🛒 DigiKey | 277-2190-ND | 4.00 | J3 |
+| – | Wire 16 AWG (1.3 mm²), 3 colours | generic | – | ✅ at hand |  |  |  |
 | 10 | Wood screw 4 × 25, countersunk | generic | – | ✅ at hand |  |  |  |
 | 10 | Wood screw 4 × 25, pan head | generic | – | ✅ at hand |  |  |  |
 
-DigiKey total: **€287.43** for 10 slots (€28.74 per slot)
+DigiKey total: **€291.43** for 10 slots (€29.14 per slot)

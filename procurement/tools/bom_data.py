@@ -108,7 +108,8 @@ SLOTS = [
  (10, "Dupont cable 2-pin", "generic", "–", False, "", None, "", ""),
  (10, "Dupont cable 4-pin", "generic", "–", False, "", None, "", ""),
  (30, "6.3 mm male crimp tab with locking lance", "generic", "–", False, "", None, "", ""),
- ("–", "Wire 0.75 mm², 3 colours", "generic", "–", False, "", None, "", ""),
+ (40, "Wire ferrule, 1.5 mm² (16 AWG) × 8 mm, black (DIN 46228-4; 30 + 10 spare)", "Phoenix Contact", "3200043 (AI 1,5-8 BK)", True, "277-2190-ND", 4.00, "J3", ""),
+ ("–", "Wire 16 AWG (1.3 mm²), 3 colours", "generic", "–", False, "", None, "", ""),
  (10, "Wood screw 4 × 25, countersunk", "generic", "–", False, "", None, "", ""),
  (10, "Wood screw 4 × 25, pan head", "generic", "–", False, "", None, "", ""),
 ]
