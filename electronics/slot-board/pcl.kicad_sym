@@ -2,7 +2,7 @@
   (symbol "LTC4162-LAD" (in_bom yes) (on_board yes)
     (property "Reference" "U" (at -11.43 21.59 0) (effects (font (size 1.27 1.27)) (justify left bottom)))
     (property "Value" "LTC4162-LAD" (at 11.43 21.59 0) (effects (font (size 1.27 1.27)) (justify right bottom)))
-    (property "Footprint" "Package_DFN_QFN:QFN-28-1EP_4x5mm_P0.5mm_EP2.65x3.65mm_ThermalVias" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
+    (property "Footprint" "pcl:QFN-28-1EP_4x5mm_P0.5mm_EP2.65x3.65mm_ThermalVias_0.3mm" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
     (property "Datasheet" "https://www.analog.com/en/products/ltc4162-l.html" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
     (property "ki_description" "35V/3.2A multicell Li-ion step-down charger, PowerPath, I2C telemetry (I2C adjustable)" (at 0 0 0) (effects (font (size 1.27 1.27)) hide))
     (symbol "LTC4162-LAD_0_1"

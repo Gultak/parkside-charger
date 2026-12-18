@@ -12,7 +12,7 @@ SYMBOLS = {}
 
 SYMBOLS["LTC4162-LAD"] = ic_symbol(
     "LTC4162-LAD", "U", "LTC4162-LAD",
-    "Package_DFN_QFN:QFN-28-1EP_4x5mm_P0.5mm_EP2.65x3.65mm_ThermalVias",
+    "pcl:QFN-28-1EP_4x5mm_P0.5mm_EP2.65x3.65mm_ThermalVias_0.3mm",
     "https://www.analog.com/en/products/ltc4162-l.html",
     left=[("7", "VIN", "power_in"), ("6", "INFET", "output"), ("5", "CLP", "input"),
           ("4", "CLN", "input"), ("3", "VOUTA", "power_in"), ("27", "VOUT", "power_in"),
@@ -156,7 +156,45 @@ def _esp32_c6_d1_socket():
 '''
 
 
-FOOTPRINTS = {"ESP32_C6_D1_Socket": _esp32_c6_d1_socket}
+def _qfn28_ltc4162_03mm():
+    """Stock KiCad QFN-28-1EP_4x5mm_P0.5mm_EP2.65x3.65mm_ThermalVias with 8x 0.3 mm drill / 0.6 mm pad
+    thermal vias (2x4 grid at x=+-0.70, y=-1.35/-0.45/+0.45/+1.35) instead of 12x 0.2 mm vias.
+    Same copper barrel cross-section as 12x 0.2 mm, avoids 0.2 mm drill upcharges at JLCPCB/PCBWay."""
+    import re
+    from pathlib import Path
+    src = Path("/usr/share/kicad/footprints/Package_DFN_QFN.pretty/"
+               "QFN-28-1EP_4x5mm_P0.5mm_EP2.65x3.65mm_ThermalVias.kicad_mod").read_text()
+    src = src.replace(
+        '"QFN-28-1EP_4x5mm_P0.5mm_EP2.65x3.65mm_ThermalVias"',
+        '"QFN-28-1EP_4x5mm_P0.5mm_EP2.65x3.65mm_ThermalVias_0.3mm"',
+        1,
+    )
+    # Remove the 12x 0.2 mm thru_hole pad "29" blocks and insert 8x 0.3 mm / 0.6 mm blocks
+    via_re = re.compile(r'\t\(pad "29" thru_hole circle\n.*?\n\t\)\n', re.S)
+    src = via_re.sub("", src)
+    vias = []
+    for x in (-0.70, 0.70):
+        for y in (-1.35, -0.45, 0.45, 1.35):
+            vias.append(
+                f'\t(pad "29" thru_hole circle\n'
+                f'\t\t(at {x:.2f} {y:.2f})\n'
+                f'\t\t(size 0.6 0.6)\n'
+                f'\t\t(drill 0.3)\n'
+                f'\t\t(property pad_prop_heatsink)\n'
+                f'\t\t(layers "*.Cu")\n'
+                f'\t\t(remove_unused_layers no)\n'
+                f'\t)\n'
+            )
+    idx = src.rfind("\t(embedded_fonts")
+    if idx < 0:
+        idx = src.rfind("\t(model ")
+    return src[:idx] + "".join(vias) + src[idx:]
+
+
+FOOTPRINTS = {
+    "ESP32_C6_D1_Socket": _esp32_c6_d1_socket,
+    "QFN-28-1EP_4x5mm_P0.5mm_EP2.65x3.65mm_ThermalVias_0.3mm": _qfn28_ltc4162_03mm,
+}
 
 
 # ---------------- PCBWay BOM

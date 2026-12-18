@@ -21,7 +21,7 @@ Item #,Designator,Qty,Manufacturer,Mfg Part #,Description / Value,Package/Footpr
 20,R8,1,Yageo,RC0603FR-07560RL,Resistor 560 Ohm 1% 0603 (560),R_0603_1608Metric,SMD,
 21,"R9,R10",2,Yageo,RC0603FR-07270RL,Resistor 270 Ohm 1% 0603 (270),R_0603_1608Metric,SMD,
 22,"R12,R15,R17",3,Panasonic,ERJ-3EKF1002V,Resistor 10 k 1% 0603 (10k),R_0603_1608Metric,SMD,
-23,U1,1,Analog Devices,LTC4162EUFD-LAD#PBF,"Li-ion charger, I2C, QFN-28 4x5 (must be the -LAD) (LTC4162EUFD-LAD)",QFN-28-1EP_4x5mm_P0.5mm_EP2.65x3.65mm_ThermalVias,SMD,Must be the -LAD version; no substitute
+23,U1,1,Analog Devices,LTC4162EUFD-LAD#PBF,"Li-ion charger, I2C, QFN-28 4x5 (must be the -LAD) (LTC4162EUFD-LAD)",QFN-28-1EP_4x5mm_P0.5mm_EP2.65x3.65mm_ThermalVias_0.3mm,SMD,Must be the -LAD version; no substitute
 24,U2,1,Texas Instruments,TCA9554PWR,8-bit I2C I/O expander TSSOP-16 (PCA9554PW),TSSOP-16_4.4x5mm_P0.65mm,SMD,
 25,U3,1,Nexperia,PESD5V2S2UT-QR,ESD protection 5 V SOT-23 (PESD5V2S2UT),SOT-23,SMD,
 26,U4,1,Texas Instruments,TLV7031DBVR,Comparator push-pull SOT-23-5 (TLV7031DBV),SOT-23-5,SMD,

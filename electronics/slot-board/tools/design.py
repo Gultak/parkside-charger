@@ -37,7 +37,7 @@ PARTS = {
            {"1": "CLP", "2": "VOUT"}, "RSNSI, 1 W current sense"),
     # ------------------------------------------------------------- charger --
     "U1": ("LTC4162EUFD-LAD", "pcl:LTC4162-LAD",
-           "Package_DFN_QFN:QFN-28-1EP_4x5mm_P0.5mm_EP2.65x3.65mm_ThermalVias",
+           "pcl:QFN-28-1EP_4x5mm_P0.5mm_EP2.65x3.65mm_ThermalVias_0.3mm",
            {"1": "BOOST", "2": "INTVCC", "3": "VOUT", "4": "VOUT", "5": "CLP", "6": "INFET",
             "7": "VIN", "8": "VCC2P5", "9": "NTCBIAS", "10": "NTC", "11": "RT", "12": "ALERT",
             "13": "SCL", "14": "SDA", "15": "+5V", "16": "GND", "17": "VCC2P5", "18": "VCC2P5",

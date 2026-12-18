@@ -87,7 +87,7 @@ The layout follows the LTC4162 datasheet's *PCB Layout Considerations*:
   up past C3 towards RT1) and the CELLS strap VCC2P5 on In1 (pins 17/18 to pin 8).
 - **Kelvin traces:** CLP/CLN go to the RSNSI pads, and CSP/CSN/BATSENS+ go to the RSNSB pads.
 - The INTVCC, VCC2P5 and VOUTA capacitors sit next to their pins. Every GND pad has its own via
-  to the planes, and the exposed pad has 12 thermal vias.
+  to the planes, and the exposed pad has 8 × 0.3 mm thermal vias (standard 0.3 mm drill tier).
 - The input parts (TVS, bulk capacitor, fuse) sit in the left column next to the input FET, so
   the 24 V terminals and the I²C connector are as far forward as possible.
 - The pack-ID circuit (R15–R18, C15, C16, comparator U4) sits in the front-left corner next to
@@ -105,7 +105,7 @@ The layout follows the LTC4162 datasheet's *PCB Layout Considerations*:
 - **No vias on SMD pads** (solder would wick into them). The router keeps every via at least
   0.1 mm off any SMD pad; pins that are boxed in by their neighbours get a short stub to a via of
   their own (`FANOUT`, and hand-placed escapes for U1 pins 7, 17/18, 22 in `layout.py`). The only
-  vias in a pad are the 12 thermal vias of the LTC4162's exposed pad, which the datasheet asks for
+  vias in a pad are the 8 × 0.3 mm thermal vias of the LTC4162's exposed pad, which the datasheet asks for
   (kept on purpose). The build prints `via-in-pad: 0` after the DRC.
 - **Thermal relief** on all through-hole pads in pours (easier hand soldering): 4 spokes per layer,
   1.0 mm wide on +24V / VIN (XT30 chain current up to 10 A), 0.8 mm on GND and BAT_F, SMD pads solid.
