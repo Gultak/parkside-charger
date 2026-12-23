@@ -10,7 +10,7 @@ Under-shelf modular charger rack for Parkside X20V (20 V / 5S Li-ion) battery pa
 | `mechanical/parkside_shelf_charger.scad`, `mechanical/stl/` | Parametric OpenSCAD for all printed parts (`part = "..."`); re-export STLs after every parameter change |
 | `docs/{mechanical,firmware}.md`, `docs/components/` | Mechanical assembly, firmware strategy, and ESPHome component docs |
 | `electronics/electronics.md`, `electronics/pcl_lib.py` | Electronics architecture + project KiCad library (`pcl`: symbols, footprints, MPNs, render colours) |
-| `electronics/{slot-board,controller-board}/` | `tools/{design,layout,build}.py`, KiCad 9 projects, `fab/`, `img/`, `drc_report.txt` |
+| `electronics/{slot-board,controller-board}/` | `tools/{design,layout,build}.py`, KiCad 9 projects, `*.glb` 3D models, `fab/`, `img/`, `drc_report.txt` |
 | `tools/agent-tools/` | Pinned git submodule (`Gultak/agent-tools`: `kicadgen`, `pcbtools`, `bom/bomgen.py`) |
 | `esphome/` | `parkside-charger.yaml`, `slot.yaml`, `components/parkside_charger/`, `tests/sim/` (host C++ simulator) |
 

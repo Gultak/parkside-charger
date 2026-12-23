@@ -13,6 +13,8 @@ hole** at (40.5, 25) gives screwdriver access to the module's rear mounting scre
 | **Inner layer 1** (In1) | **Inner layer 2** (In2) |
 | ![Inner layer 1](img/pcb_inner1.png) | ![Inner layer 2](img/pcb_inner2.png) |
 
+3D model (glTF binary): **[`slot_board.glb`](slot_board.glb)**
+
 **Why 4 layers?** Two would work electrically, but the LTC4162 is a 1.5 MHz buck converter
 switching several amps: a solid GND plane directly under the top layer keeps the hot loop small,
 the current-sense lines quiet and the EMI low, and spreads the heat of the QFN, inductor and
@@ -25,6 +27,7 @@ so it isn't worth the risk.
 | `slot_board.kicad_dru` | Custom DRC rules: JLCPCB (labtroll/KiCad-DesignRules) + thermal spokes, generated |
 | `pcl.kicad_sym`, `sym-lib-table` | Custom symbols (LTC4162-LAD, PCA9554, Power33 MOSFET, ESD array, ...) |
 | `slot_board_schematic.pdf` | Schematic |
+| [`slot_board.glb`](slot_board.glb) | Full-color 3D model (glTF 2.0 binary) |
 | `fab/slot_board_gerbers.zip` | Gerbers + Excellon drill, ready to upload (e.g. JLCPCB: 4 layers, 1.6 mm, 1 oz) |
 | `fab/slot_board_bom.csv`, `fab/slot_board_cpl.csv` | BOM and pick-and-place positions |
 | `drc_report.txt` | KiCad DRC result |

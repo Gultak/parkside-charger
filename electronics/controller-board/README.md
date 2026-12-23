@@ -12,6 +12,8 @@ switches the 24 V for the slot chains, and runs one I²C channel to each of up t
 | **Inner layer 1** (In1) | **Inner layer 2** (In2) |
 | ![Inner layer 1](img/pcb_inner1.png) | ![Inner layer 2](img/pcb_inner2.png) |
 
+3D model (glTF binary): **[`controller_board.glb`](controller_board.glb)**
+
 **Why 4 layers?** This board has no switching converter (the 5 V regulator is a module), so
 2 layers would do. It uses 4 because the 32 slot I²C lines fan out from two TSSOP muxes on a
 compact board: with GND planes inside, they route on the outer layers without stitching a
@@ -23,6 +25,7 @@ ground pour around them, and the 24 V band stays separate. The extra cost is sma
 | `controller_board.kicad_dru` | Custom DRC rules: JLCPCB (labtroll/KiCad-DesignRules) + thermal spokes, generated |
 | `pcl.kicad_sym`, `pcl.pretty/` | Custom symbols and the ESP32-C6 D1 socket footprint (holes from the module's own drill file) |
 | `controller_board_schematic.pdf` | Schematic |
+| [`controller_board.glb`](controller_board.glb) | Full-color 3D model (glTF 2.0 binary) |
 | `fab/controller_board_gerbers.zip`, `fab/*_bom.csv`, `fab/*_cpl.csv` | Gerbers, BOM and pick-and-place positions |
 | `drc_report.txt` | KiCad DRC result |
 | `tools/design.py`, `tools/layout.py` | Source: **edit these, then run `/usr/bin/python3 tools/build.py`** |

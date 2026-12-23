@@ -12,6 +12,7 @@ verdict** for every slot to Home Assistant.
 | Controller board (3D) | Slot board (3D) |
 |---|---|
 | ![Controller board 3D](electronics/controller-board/img/pcb_3d_top.png) | ![Slot board 3D](electronics/slot-board/img/pcb_3d_top.png) |
+| 3D model: **[`controller_board.glb`](electronics/controller-board/controller_board.glb)** | 3D model: **[`slot_board.glb`](electronics/slot-board/slot_board.glb)** |
 
 | | |
 |---|---|
