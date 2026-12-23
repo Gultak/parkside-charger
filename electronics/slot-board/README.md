@@ -7,13 +7,13 @@ hole** at (40.5, 25) gives screwdriver access to the module's rear mounting scre
 
 | 3D Top | 3D Bottom |
 |---|---|
-| ![3D top view](img/pcb_3d_top.png) | ![3D bottom view](img/pcb_3d_bottom.png) |
+| [![3D top view](img/pcb_3d_top.png)](https://gultak.github.io/parkside-charger/?board=slot) | [![3D bottom view](img/pcb_3d_bottom.png)](https://gultak.github.io/parkside-charger/?board=slot&view=bottom) |
 | **Top (parts side) with silkscreen** | **Bottom copper** |
 | ![Top side with silkscreen](img/pcb_top_silkscreen.png) | ![Bottom copper, coloured by net](img/pcb_bottom.png) |
 | **Inner layer 1** (In1) | **Inner layer 2** (In2) |
 | ![Inner layer 1](img/pcb_inner1.png) | ![Inner layer 2](img/pcb_inner2.png) |
 
-3D model (glTF binary): **[`slot_board.glb`](slot_board.glb)**
+Interactive 3D viewer: **[Open in browser](https://gultak.github.io/parkside-charger/?board=slot)** · Download: [`slot_board.glb`](slot_board.glb)
 
 **Why 4 layers?** Two would work electrically, but the LTC4162 is a 1.5 MHz buck converter
 switching several amps: a solid GND plane directly under the top layer keeps the hot loop small,

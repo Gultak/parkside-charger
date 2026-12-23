@@ -6,13 +6,13 @@ switches the 24 V for the slot chains, and runs one I²C channel to each of up t
 
 | 3D Top | 3D Bottom |
 |---|---|
-| ![3D top view](img/pcb_3d_top.png) | ![3D bottom view](img/pcb_3d_bottom.png) |
+| [![3D top view](img/pcb_3d_top.png)](https://gultak.github.io/parkside-charger/?board=controller) | [![3D bottom view](img/pcb_3d_bottom.png)](https://gultak.github.io/parkside-charger/?board=controller&view=bottom) |
 | **Top (parts side) with silkscreen** | **Bottom copper** |
 | ![Top side with silkscreen](img/pcb_top_silkscreen.png) | ![Bottom copper, coloured by net](img/pcb_bottom.png) |
 | **Inner layer 1** (In1) | **Inner layer 2** (In2) |
 | ![Inner layer 1](img/pcb_inner1.png) | ![Inner layer 2](img/pcb_inner2.png) |
 
-3D model (glTF binary): **[`controller_board.glb`](controller_board.glb)**
+Interactive 3D viewer: **[Open in browser](https://gultak.github.io/parkside-charger/?board=controller)** · Download: [`controller_board.glb`](controller_board.glb)
 
 **Why 4 layers?** This board has no switching converter (the 5 V regulator is a module), so
 2 layers would do. It uses 4 because the 32 slot I²C lines fan out from two TSSOP muxes on a
